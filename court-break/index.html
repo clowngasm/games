@@ -1111,7 +1111,7 @@ const CUPS = {
       shots: ['Keep Off the Grass', 'Hedge Trimmer', 'Edging Shears'],
       tip: 'The Groundsman guards the net like it’s the lawn. Go over, or go around.',
       say: {
-        hi: 'Sir, your socks are 0.2 inches off regulation white.',
+        hi: 'Your socks are 0.2 inches off regulation white.',
         re: 'I measured the socks again. Worse.',
         win: 'The lawn thanks you for leaving.',
         lose: 'You left a divot. I’ll be naming it after you.'
@@ -1323,7 +1323,7 @@ const CUPS = {
         hi: 'I lead. I have led since the chandelier was candles.',
         re: 'You came back for the second dance. They all do.',
         win: 'You stepped on my foot. And the baseline.',
-        lose: 'At last. A partner who can keep time.'
+        lose: 'At last. A partner who can count.'
       }
     },
     {
@@ -1331,7 +1331,7 @@ const CUPS = {
       tip: 'She taught me everything I know. Then she called it out. Every 15, 30 and 40 changes the court, so read the surface.',
       say: {
         hi: 'Stand up straight, dear. And bend your knees.', re: 'Back for the trophy, or for lunch?', win: 'Close, dear. Your backhand is still a little sloppy. Again?',
-        lose: 'Oh, well played. That one was in. I checked.'
+        lose: 'That one was in. I checked. Twice.'
       },
       moves: [
         { n: 'That Flat Serve', lean: 0, tag: 'PACE', p: 21, alt: { tag: 'FLOAT' } },
@@ -1581,11 +1581,11 @@ const FIELD = Object.fromEntries(
 const TABCUT = 0.25;
 const TAB = [
   {
-    n: 'Room & Board', owed: 10, say: ['For staying under my roof while you train, dear.', 'You do eat, dear.'],
-    gift: 'A garden gnome', txt: 'He has a tiny racket. She says he was always there.'
+    n: 'Room & Board', owed: 10, say: ['For living under my roof while you swing at bugs. Think of it as an HOA fee.', 'You do eat, dear.'],
+    gift: 'A garden gnome', txt: 'He has a tiny racket. She has the receipt.'
   },
   {
-    n: 'Attic Racket Rental', owed: 20, say: ['You thought that cracked frame was free, dear?', 'It’s a vintage frame, dear. Vintage is by the week.'],
+    n: 'Attic Racket Rental', owed: 20, say: ['You thought a vintage attic frame came with free mileage?', 'It’s a vintage frame, dear. Vintage is by the week.'],
     gift: 'Porch lights', txt: 'She likes to see who’s hovering.'
   },
   {
@@ -1698,11 +1698,11 @@ const TOYS = {
     }
   ],
   2: [
-    { id: 'broom', n: 'Clay brush', x: 0.16, fx: 'dust', say: [['henri', 'Four hours. FOUR HOURS, and you touch the brush.'], ['fuzzy', 'Achoo. I’m felt. It never comes out.']] },
+    { id: 'broom', n: 'Clay brush', x: 0.16, fx: 'dust', say: [['henri', 'Four hours. FOUR HOURS, and you touch the brush.'], ['fuzzy', 'Achoo. It’s in the strings now. It never comes out.']] },
     { id: 'can', n: 'Watering can', x: 0.84, fx: 'drip', say: [['gran', 'You’re watering dirt, dear.'], ['fuzzy', 'It’s clay. It’s thirsty. Apparently.']] }
   ],
   3: [
-    { id: 'glass', n: 'Glass wall', x: 0.16, fx: 'ping', say: [['fuzzy', 'Ping! Forty-seven floors up. Maybe don’t.'], ['gran', 'Fingerprints, dear.']] },
+    { id: 'glass', n: 'Glass wall', x: 0.16, fx: 'ping', say: [['fuzzy', 'Ping! Forty-seven floors up. Do not drop this racket.'], ['gran', 'Fingerprints, dear.']] },
     {
       id: 'vend', n: 'Vending machine', x: 0.84, fx: 'vend', coin: 5,
       say: [['fuzzy', 'It gave you $5 change. You didn’t put anything in!'], ['fuzzy', 'Empty. It says it is sorry. It sounds sorry.']]
@@ -1710,7 +1710,7 @@ const TOYS = {
   ],
   4: [
     { id: 'chair', n: 'Umpire chair', x: 0.17, fx: 'squeak', say: [['marcus', 'WHO is making that noise? Oil it. Oil YOU.'], ['fuzzy', 'Again! Do it again! He’s twitching.']] },
-    { id: 'berry', n: 'Strawberry bowl', x: 0.84, fx: 'hop', say: [['gran', 'Nine dollars for six strawberries. In my day it was six for nine.'], ['fuzzy', 'One of those is a tennis ball. Painted. I know them.']] }
+    { id: 'berry', n: 'Strawberry bowl', x: 0.84, fx: 'hop', say: [['gran', 'Nine dollars for six strawberries. In my day it was six for nine.'], ['fuzzy', 'One of those is a tennis ball. Painted. Don’t swing me at it.']] }
   ],
   5: [
     { id: 'funnel', n: 'Ship funnel', x: 0.16, fx: 'toot', say: [['fuzzy', 'TOOOOT. Somewhere, a lighthouse feels judged.'], ['gran', 'Was that the boat, dear, or the buffet?']] },
@@ -1718,11 +1718,11 @@ const TOYS = {
   ],
   6: [
     { id: 'grate', n: 'Subway grate', x: 0.17, fx: 'rumble', say: [['fuzzy', 'That’s the Q train. Or lunch.'], ['gran', 'I lost a hat to one of those in 1961.']] },
-    { id: 'flash', n: 'Flashing camera', x: 0.84, up: 14, fx: 'flash', say: [['fuzzy', 'You blinked. That’s the one they’ll print.'], ['gran', 'Stand up straight, dear.']] }
+    { id: 'flash', n: 'Flashing camera', x: 0.84, up: 14, fx: 'flash', say: [['fuzzy', 'You blinked. I looked great. Nobody will ever know.'], ['gran', 'Stand up straight, dear.']] }
   ],
   7: [
     { id: 'cooler', n: 'Ice pop cooler', x: 0.17, fx: 'chill', say: [['fuzzy', 'Ahh. Nobody shut the lid. Ever.'], ['gran', 'Close it, dear. You’re cooling the whole country.']] },
-    { id: 'bleacher', n: 'Sun-bleached bleacher', x: 0.82, fx: 'creak', say: [['fuzzy', 'Hot! Hot! I don’t even have a bottom and that was HOT!'], ['gran', 'It used to be green, dear. So did I.']] }
+    { id: 'bleacher', n: 'Sun-bleached bleacher', x: 0.82, fx: 'creak', say: [['fuzzy', 'Hot! Hot! Keep the handle off it! Some of us live here!'], ['gran', 'It used to be green, dear. So did I.']] }
   ],
   9: [
     { id: 'gong', n: 'Belltower gong', x: 0.5, fx: 'gong', say: [['fuzzy', 'Did the lightning do that, or did you?'], ['fuzzy', 'Something upstairs just put down a teacup.']] }
@@ -1744,10 +1744,10 @@ for (const r of TIERS[MANOR].rooms) {
 
 // Plain-English help for each shot tag. The first time a tag shows up, Fuzzy explains it once per career
 const HINT = {
-  PACE: 'Fast ball! Absorb it with a Slice or Counterpunch!',
-  FLOAT: 'Sitting up! Crush it with a big attack!',
-  NET: 'At the net! Lob over or Pass right by!',
-  DEEP: 'Way back! Catch them with a Drop Shot or Quick Turn!'
+  PACE: 'Fast ball! Slice or Counterpunch it. I’ll hold the frame together!',
+  FLOAT: 'Sitting up! Crush it with a big attack. I’ll hang on!',
+  NET: 'At the net! Lob over or Pass right by. I’ll steer!',
+  DEEP: 'Way back! Drop Shot or Quick Turn. I’ll land it softly!'
 };
 
 // Pro Shop: one free prep between matches
@@ -1759,7 +1759,7 @@ const TIPS = {
   ],
   GEAR: [
     'Ask Fuzzy: how do rackets and gear work?',
-    'Your <b>racket</b> gives you a bonus in every match, and it stays with you all career, cracks and all. <b>Gear</b> adds more bonuses that work by themselves. You pick a new piece after winning rounds 1 and 2!'
+    'Your <b>racket</b> gives you a bonus in every match, and it stays with you all career, cracks and all. I’d know. <b>Gear</b> adds more bonuses that work by themselves. You pick a new piece after winning rounds 1 and 2!'
   ]
 };
 
@@ -1811,7 +1811,7 @@ const TALK = {
   },
   marcus: {
     won: 'I’ve asked for a recount of last time. Of the wind, mostly.', lost: 'You’re back. And so is the noise. Lovely.',
-    streak: 'Nobody beats me this often. Statistically, it’s the weather.', win: 'Order is restored.', lose: '…Good match. I’ll deny I said that.'
+    streak: 'Nobody beats me this often. Statistically, it’s the weather.', win: 'Order is restored.', lose: 'There was a draft. The club will deny it.'
   }
 };
 
@@ -1846,6 +1846,7 @@ const OOPS = n => {
    A choice is ['?', [[button, trait, [reply lines]], [button, trait, [reply lines]]]]. A fourth entry in an answer is the line to show instead of saying the button's words
    Scene ids: t1m<round> plays before a match at Sunnybrook, t1w<round> after winning it, t1end after the final. The other cups use c<cup> instead of t1, and c<cup>s when you arrive (see sid)
    nest1 to nest5 play before each nest side mission, nest_sting and nest_cure around the Hornet Club Tournament
+   free: its choice is only for show, with no perk, because no match follows
    extra: a side story, or an ending. The Story menu only lists it once you have seen it
    until: a line that goes once that cup's badge is won. {n}: how many badges came before this scene's cup. half, seven and road play on the Badge Map, by number of badges
    More options: fx (flash, woozy, sparks) and sfx (a sound from snd). A cast entry can end with how high it floats */
@@ -1859,7 +1860,7 @@ const SCENES = {
       ['', 'Grandma’s attic. Nobody has been up here since the stairs got steeper.', { bg: 'attic', cast: [['hero0', 0.5]] }],
       ['hero', 'Lamp. Lamp. Smaller lamp… Hey. An old wooden racket.', { cast: [['hero', 0.5]], e: '!' }],
       ['hero', 'Cracked. Wrapped in tape. Basically a giant bug swatter!', { pose: 'up', mood: 'happy' }],
-      ['gran', 'Oh, that old thing? Must be from before the war. Or before my knees gave out.', { bg: 'house', cast: [['hero', 0.46], ['gran', 0.12], ['nest', 0.88]] }],
+      ['gran', 'Oh, that old thing? That’s thirty years of attic storage, dear. I kept the receipts.', { bg: 'house', cast: [['hero', 0.46], ['gran', 0.12], ['nest', 0.88]] }],
       ['gran', 'Just don’t break it on the hornets.'],
       ['hero', 'Okay, hornets. Nothing personal.', { mood: 'focus' }]
     ]
@@ -1869,10 +1870,13 @@ const SCENES = {
     l: [
       ['', 'THWACK! The nest hits the lawn, and the hornets decide to move out.', { e: '!' }],
       ['hero', 'That felt amazing. That clean thwack… I want to hear it again!', { pose: 'up', mood: 'happy', e: '♪' }],
+      ['fuzzy', 'Again! Do it again! Nobody’s swung this thing in thirty years!', { cast: [['hero', 0.46], ['gran', 0.12], ['fuzzy0', 0.66, 1, 24], ['nest0', 0.88]], mood: 'happy' }],
+      ['hero', 'Grandma, did that tennis ball just talk?', { e: '?' }],
+      ['gran', 'What tennis ball, dear?', { cast: [['hero', 0.46], ['gran', 0.12], ['nest0', 0.88]] }],
       ['gran', 'You know, dear, there’s a tennis club just down the road. It’s not a good one.'],
       ['', 'Sunnybrook Club. The net has a hole in it. The Sunnybrook Open starts this weekend.', { bg: 'board', cast: [['hero', 0.2]] }],
-      ['coach', 'Deliveries go round the back.', { cast: [['hero', 0.2], ['coach', 0.8, 1]] }],
-      ['hero', 'I’m here to play.'],
+      ['coach', 'Badminton’s on Thursdays.', { cast: [['hero', 0.2], ['coach', 0.8, 1]] }],
+      ['hero', 'I’m here to play tennis.'],
       ['coach', 'With what? Let me see your…', { e: '!' }]
     ]
   },
@@ -1891,7 +1895,7 @@ const SCENES = {
           forgiving: 'Big sweet spot. Smart choice for someone who doesn’t like missing.'
         }
       ],
-      ['coach', 'I don’t take students. So, why are you entering this weekend?', { e: '?' }],
+      ['coach', 'I take students for the paycheck. I don’t take them seriously. So why are you entering?', { e: '?' }],
       [
         '?',
         [
@@ -1902,7 +1906,7 @@ const SCENES = {
       ['', 'A player in very white whites stops at the gate and covers one ear.', { cast: [['hero', 0.1], ['coach', 0.9, 1], ['marcus', 0.5, 1]] }],
       ['marcus', 'Is that a racket, or did something die in it? Try not to leave splinters on Court 1.', { mood: 'focus' }],
       ['hero', 'Who was that?', { cast: [['hero', 0.2], ['coach', 0.8, 1]], e: '?' }],
-      ['coach', 'Marcus. Captain over at Emerald Lawn. Comes here to feel tall. Ignore him.'],
+      ['coach', 'Marcus. Captain of some club with a hedge. Comes here to feel tall. Ignore him.'],
       ['coach', 'You’ve never even served before? Fine. One weekend. We start with getting it in the box.'],
       ['coach', 'Forget fancy tricks. Cover the court and win.', { pose: 'up' }]
     ]
@@ -1933,8 +1937,8 @@ const SCENES = {
   t1m1: {
     t: 'Sunnybrook Open: Semifinal', n: 'Lunch reservation', bg: 'locker', cast: [['hero1', 0.2], ['nina', 0.8, 1]],
     l: [
-      ['nina', 'You’re the one who knocked down the wall? Cute. I thought you were the ball-boy.', { mood: 'focus' }],
-      ['nina', 'I have a lunch reservation. Two, actually. So I’m finishing this at the net.', { mood: 'focus' }],
+      ['nina', 'You’re the one who knocked down the wall? Cute. I thought you were looking for the putting green.', { mood: 'focus' }],
+      ['nina', 'My lunch table overlooks it. Both tables do. So I’m finishing this at the net.', { mood: 'focus' }],
       ['coach', 'Psst. Stay calm. You don’t need fancy trick shots yet.', { cast: [['hero1', 0.2], ['coach', 0.8, 1]] }],
       ['coach', 'Just keep your Block up and hit clean through the ball.']
     ]
@@ -1988,11 +1992,13 @@ const SCENES = {
       ['coach', 'I know who used to swing it. Best doubles partner I ever had.', { e: '...' }],
       ['hero', 'What happened?'],
       ['coach', '1994 happened.', { mood: 'sad' }],
+      ['hero', 'Why’d you stop playing?', { e: '?' }],
+      ['coach', 'Bad knee. Definitely the knee. Don’t ask which one.'],
       [
         '?',
         [
           ['We don’t have to talk about it.', 'grinder', [['coach', 'Good. Let’s talk about Shields.', { mood: 'happy' }]]],
-          ['Wow. Who won?', 'showman', [['coach', 'That depends who you ask. Shields. We’re talking about Shields.', { mood: 'happy' }]]]
+          ['So who won in 1994?', 'showman', [['coach', 'That depends who you ask. Shields. We’re talking about Shields.', { mood: 'happy' }]]]
         ]
       ],
       ['coach', 'On the tour, everyone fights behind a guard: Shields. Slamming into them wastes energy.'],
@@ -2001,12 +2007,12 @@ const SCENES = {
     ]
   },
   c2m0: {
-    t: 'Red Clay Resort: Quarterfinal', n: 'The good broom', bg: 'resort', cast: [['hero2', 0.2], ['sweeper', 0.8, 1]],
+    t: 'Red Clay Resort: Quarterfinal', n: 'Three doors down', bg: 'resort', cast: [['hero2', 0.2], ['sweeper', 0.8, 1]],
     l: [
       ['', 'Red Clay Resort. Five stars, according to a sign that is missing two of them.'],
-      ['sweeper', 'Ah, finally. The new ball-boy. You’ll want the wide broom.', { mood: 'happy' }],
+      ['sweeper', 'Oh, thank goodness. The bowling alley’s three doors down.', { mood: 'happy' }],
       ['hero', 'I’m your opponent.', { e: '...' }],
-      ['sweeper', '…So no broom?', { mood: 'sad' }]
+      ['sweeper', '…In those shoes?', { mood: 'sad' }]
     ]
   },
   c2m1: {
@@ -2017,7 +2023,7 @@ const SCENES = {
         '?',
         [
           ['I can rally all day too.', 'grinder', [['euro', 'All day? My friend. We have not even discussed the evening.', { mood: 'happy' }]]],
-          ['I’m booked on the 2:15.', 'showman', [['euro', 'Then we will start with dessert.', { mood: 'focus' }]]]
+          ['Loser buys dinner.', 'showman', [['euro', 'My friend. I have already ordered.', { mood: 'focus' }]]]
         ]
       ]
     ]
@@ -2098,7 +2104,7 @@ const SCENES = {
       ['kenjiro', 'I am your opponent. I am also the line caller. It saves a salary.', { mood: 'focus' }],
       ['hero', 'I haven’t hit anything yet.'],
       ['kenjiro', 'Out.'],
-      ['coach', 'Psst. The official rulebook says the caller can’t also play. Trouble is, nobody’s seen the rulebook since 1994.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }]
+      ['coach', 'Psst. Pretty sure the line judge isn’t supposed to also be playing. Nobody’s filed the complaint form because he’s the one holding it.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }]
     ]
   },
   c3end: {
@@ -2110,7 +2116,7 @@ const SCENES = {
       ['marcus', 'I watched the replay. Clearly the wind.', { cast: [['hero2', 0.2], ['marcus', 0.8, 1]], mood: 'focus' }],
       ['hero', 'We’re indoors.'],
       ['marcus', '…There was a fan.', { e: '...' }],
-      ['marcus', 'Do come to Emerald Lawn. MY lawn. There is a dress code, and your racket violates four of them.', { mood: 'focus', until: 4 }]
+      ['marcus', 'Do come to MY club. There is a dress code, and your racket violates four of them.', { mood: 'focus', until: 4 }]
     ]
   },
   world: {
@@ -2126,16 +2132,18 @@ const SCENES = {
       ['coach', 'Good. Forget I said anything. I’ve already said too much.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }],
       ['coach', 'Short on money? The Sunnybrook Open is always free.'],
       ['gran', 'Speaking of money, dear, I’ve started a little tab.', { cast: [['hero2', 0.2], ['coach', 0.8, 1], ['gran', 0.5]], mood: 'happy', e: '!' }],
+      ['gran', 'Think of it as an investment. I do.'],
       ['coach', '…I’ll be in the shed.', { cast: [['hero2', 0.2], ['coach', 0.94], ['gran', 0.5]], pose: 'run', e: '!' }],
       ['hero', 'Do you two know each other?', { cast: [['hero2', 0.24], ['gran', 0.76, 1]], e: '?' }],
-      ['gran', 'Who, dear?']
+      ['gran', 'Who, dear?'],
+      ['gran', '…He owes me for scones.', { e: '...' }]
     ]
   },
   c4s: {
     t: 'Emerald Lawn Club', n: 'The dress code', bg: 'lawn', cast: [['hero2', 0.2], ['groundsman', 0.8, 1]],
     l: [
       ['', 'Emerald Lawn. The grass has a waiting list. So does the car park.'],
-      ['groundsman', 'Ball-boys use the other gate.'],
+      ['groundsman', 'Ping-pong is in the basement, dear. Bring your own paddle next time.'],
       ['hero', 'I’m playing. I’ve got {n} badges.'],
       ['groundsman', 'So I see. They clash.', { mood: 'focus' }],
       ['groundsman', 'You may enter. The racket will need to be described as “heritage”.']
@@ -2149,7 +2157,7 @@ const SCENES = {
         '?',
         [
           ['Sorry about the library.', 'grinder', [['prep', 'It’s fine. Nobody was reading. We just stand in there.', { mood: 'happy' }]]],
-          ['Wait till you hear the next one.', 'showman', [['prep', 'I’m going to need a note from Matron.', { mood: 'focus' }]]]
+          ['What page did it land on?', 'showman', [['prep', '“Barbarian.” We all looked at each other.', { mood: 'focus' }]]]
         ]
       ]
     ]
@@ -2176,7 +2184,7 @@ const SCENES = {
     l: [
       ['', 'For the first time in club history, somebody claps before being told to.', { pose: 'up', mood: 'happy', e: '!' }],
       ['marcus', 'There was a gust. At the net. Low. You wouldn’t have felt it.', { mood: 'hurt' }],
-      ['ann', 'The trophy goes to… is this right? {oops}. Of, it says here, “attic”.', { cast: [['hero2', 0.5]] }]
+      ['ann', 'The trophy goes to… is this right? {oops}. Or, it says here, “attic”.', { cast: [['hero2', 0.5]] }]
     ]
   },
   half: {
@@ -2229,10 +2237,10 @@ const SCENES = {
     t: 'Cruise Ship Deck', n: 'Man overboard', bg: 'ship', cast: [['hero2', 0.2], ['barnaby', 0.8, 1]],
     l: [
       ['ann', 'This is your captain’s microphone. The winner is {oops}! Lifeboats are to your left. That part is unrelated.'],
-      ['', 'Somebody hands {name} a badge, a paper umbrella, and a mop.', { cast: [['hero2', 0.5]], e: '...' }],
-      ['coach', 'They think you’re crew.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }],
-      ['hero', 'I just won their tournament.'],
-      ['coach', 'You also mopped very well.', { mood: 'happy' }],
+      ['', 'Somebody hands {name} a badge, a paper umbrella, and a shuffleboard stick.', { cast: [['hero2', 0.5]], e: '...' }],
+      ['coach', 'They think you won the shuffleboard.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }],
+      ['hero', 'I won the tennis.'],
+      ['coach', 'Say nothing. Shuffleboard comes with dessert.', { mood: 'happy' }],
       ['', 'The ship’s radio crackles. “Marcus here. That was SEA wind. It counts double. Over.”', { cast: [['hero2', 0.5]] }]
     ]
   },
@@ -2280,9 +2288,9 @@ const SCENES = {
     l: [
       ['', 'Forty thousand people go quiet. A train goes by underneath. Then the place explodes.', { cast: [['hero2', 0.5]], pose: 'up', mood: 'happy', e: '!' }],
       ['sal', 'Everybody! Boo louder! That’s how we say congratulations!', { cast: [['hero2', 0.2], ['sal', 0.8, 1]], mood: 'happy' }],
-      ['', 'The front page the next morning: LOCAL BALL-BOY WANDERS ONTO COURT.', { cast: [['hero2', 0.5]], e: '...' }],
+      ['', 'The front page the next morning: LOST PICKLEBALLER WANDERS ONTO COURT.', { cast: [['hero2', 0.5]], e: '...' }],
       ['marcus', 'Subway draft. Ask any engineer.', { cast: [['hero2', 0.2], ['marcus', 0.8, 1]], mood: 'focus' }],
-      ['marcus', '…That last backhand, though. Who taught you that?', { e: '?' }],
+      ['marcus', 'That backhand is far too loud. Who taught you that?', { e: '?' }],
       ['hero', 'My coach. And, weirdly, my grandma.'],
       ['', 'Somewhere behind the press box, Coach drops a full tray of nachos.', { e: '!' }]
     ]
@@ -2291,9 +2299,9 @@ const SCENES = {
     t: 'Sky-Blue Down Under', n: 'Bit warm', bg: 'beach', cast: [['hero2', 0.2], ['koala', 0.8, 1]],
     l: [
       ['', 'Down Under. The court is sky blue. So is the sky. It’s hard to tell which one is hotter.'],
-      ['koala', 'G’day! You here to fix the fence?', { mood: 'happy' }],
+      ['koala', 'G’day! You lost? The mini-golf course closed at four.', { mood: 'happy' }],
       ['hero', 'I have {n} World Tour badges.'],
-      ['koala', 'Beauty. So you’ll have your own tools, then.', { mood: 'happy' }]
+      ['koala', 'Beauty. So you’ll have your own putter, then.', { mood: 'happy' }]
     ]
   },
   c7m0: {
@@ -2326,10 +2334,10 @@ const SCENES = {
     ]
   },
   c7end: {
-    t: 'Sky-Blue Down Under', n: 'Seven', bg: 'beach', cast: [['hero2', 0.2], ['bruce', 0.8, 1]],
+    t: 'Sky-Blue Down Under', n: 'It’s melted', bg: 'beach', cast: [['hero2', 0.2], ['bruce', 0.8, 1]],
     l: [
       ['bruce', 'So that’s ice pops on me. Grab a seat. Not that one, it’s melted.', { mood: 'happy', pose: 'up', e: '!' }],
-      ['ann', 'Your champion, {oops}! Fence is still broken, by the way.', { cast: [['hero2', 0.5]] }]
+      ['ann', 'Your champion, {oops}! Mini-golf reopens at nine, by the way.', { cast: [['hero2', 0.5]] }]
     ]
   },
   seven: {
@@ -2357,9 +2365,9 @@ const SCENES = {
       ],
       ['hero', 'Ow—hey, why is the lawnmower the size of a stadium?', { e: '?' }],
       ['hero', 'Wait… who are you? Do I know you?', { cast: [['hero2', 0.24], ['fuzzy', 0.74, 1]], e: '?' }],
-      ['fuzzy', 'Oh, finally. Do you know how hard it is to teach footwork to someone who thinks you’re a floating tennis ball?', { mood: 'focus' }],
+      ['fuzzy', 'Oh, finally. Do you know how tiring it is living inside a cracked attic racket, feeding you Shields, and watching nobody else notice me?', { mood: 'focus' }],
       ['hero', 'FUZZY?!', { pose: 'up', e: '!' }],
-      ['fuzzy', 'In the felt. Look—when you’re six feet tall, I’m just a bright little blur yelling ‘Block!’ in your peripheral vision.', { mood: 'happy' }],
+      ['fuzzy', 'You think an amateur beats pros with that backhand? I’m the reason the frame works. Show a little respect.', { mood: 'happy' }],
       ['fuzzy', 'Welcome to my actual scale. Now straighten your grip before the queen sends her bouncers.']
     ]
   },
@@ -2393,12 +2401,12 @@ const SCENES = {
     t: 'Champions Road', n: 'The eighth badge', bg: 'manor', cast: [['hero2', 0.2], ['coach', 0.8, 1]], extra: 1,
     l: [
       ['', 'Eight badges. The World Tour map unfolds one more time, all by itself.', { bg: 'board', cast: [['hero2', 0.2], ['coach', 0.8, 1]], e: '!' }],
-      ['coach', 'Champions Road. It ends at Phantom Manor. Empty for years. They say the courts move.'],
+      ['coach', 'Champions Road. It ends at Phantom Manor. Empty since the nineties, till somebody bought it last quarter.'],
       ['', 'A long drive, a rusty gate, and a house that definitely had fewer windows a moment ago.', { bg: 'manor' }],
       ['coach', 'I know this place.', { e: '...' }],
       ['hero', 'You’ve been here?', { e: '?' }],
-      ['coach', 'Dinner. Once. 1993. It went very well.', { mood: 'sad' }],
-      ['coach', 'You go ahead. I’ll… guard the car.']
+      ['coach', 'Dinner. Once. 1993. …There may have been dancing.', { mood: 'sad' }],
+      ['coach', 'You go ahead. That’s a lot of stairs, and I’ve got the knee.']
     ]
   },
   c9m0: {
@@ -2407,14 +2415,14 @@ const SCENES = {
       ['', 'The door opens before {name} knocks. Then it opens again.'],
       ['butler', 'Good evening. May I take your coat, your badges, and your confidence?'],
       ['hero', 'Is the owner in?', { e: '?' }],
-      ['butler', 'Madam is upstairs. Madam is always upstairs. Do wipe your feet, the floor is about to be a tennis court.']
+      ['butler', 'Madam is upstairs. We came with the deed. Neither of us is happy about the closing costs.']
     ]
   },
   c9m1: {
     t: 'Phantom Manor: The Conservatory', n: 'It grows back', bg: 'glass', cast: [['hero2', 0.2], ['gardener', 0.8, 1]], extra: 1,
     l: [
       ['', 'The foyer folds itself up. When it’s done, there is moss.'],
-      ['gardener', 'Forty years I’ve weeded this room. Every night it wins.', { mood: 'sad' }],
+      ['gardener', 'Forty years I’ve weeded this room. She bought the house back and didn’t even update the dental plan.', { mood: 'sad' }],
       [
         '?',
         [
@@ -2427,9 +2435,9 @@ const SCENES = {
   c9m2: {
     t: 'Phantom Manor: The Ballroom', n: 'The second dance', bg: 'hall', cast: [['hero2', 0.2], ['dancer', 0.8, 1]], extra: 1,
     l: [
-      ['dancer', 'She used to dance here with a young man in a green cap. Terrible footwork. Lovely smile.', { mood: 'happy' }],
+      ['dancer', 'She used to dance here with a young man in a green cap. Terrible footwork. Worse hat.', { mood: 'happy' }],
       ['hero', 'A green cap?', { e: '?' }],
-      ['dancer', 'Until the match. She called one out. He never danced again.', { mood: 'sad' }],
+      ['dancer', 'Until the match. She called one out. He’s limped ever since. The leg varies.', { mood: 'sad' }],
       ['dancer', 'Now, the floor changes step every turn. Do try to keep up.', { mood: 'focus' }]
     ]
   },
@@ -2441,32 +2449,56 @@ const SCENES = {
       ['', 'The figure turns around, and pulls down a pair of reading glasses.', { cast: [['hero2', 0.2], ['boss', 0.76, 1]], fx: 'bolt', sfx: 'thunder' }],
       ['hero', 'GRANDMA?!', { pose: 'up', e: '!' }],
       ['gran', 'Took you long enough, dear. Your backhand is still a little sloppy, and you’re swinging too hard on clay.'],
-      ['gran', 'I used to live here before I downsized—fewer stairs.'],
-      ['', 'Somebody is running up those stairs, badly.', { cast: [['hero2', 0.12], ['boss', 0.84, 1]], e: '...' }],
+      ['gran', 'I lost this place in the nineties, dear. Bought it back last quarter. Amazing what compound interest and a firm late-fee policy can do.'],
+      ['hero', 'And the butler? The gardener? The dancer?', { e: '?' }],
+      ['gran', 'They came haunted with the mansion, dear. It was in the listing.'],
+      ['', 'Somebody is running up the tower stairs, on two perfectly good knees.', { cast: [['hero2', 0.12], ['boss', 0.84, 1]], e: '...' }],
       ['coach', '—WAIT. Don’t tell me she still hits that flat serve—', { cast: [['hero2', 0.1], ['coach', 0.5], ['boss', 0.88, 1]], mood: 'hurt', e: '!' }],
-      ['gran', 'Hello, Coach. Still lying to kids about why you retired?'],
+      ['gran', 'Hello, Coach. Still blaming the knee?'],
       ['coach', '…You called my forehand out on match point in 1994, and you know it was on the line.', { mood: 'hurt' }],
       ['gran', 'It was two inches wide, darling.'],
+      ['hero', 'Wait. You were on the same TEAM?', { e: '!' }],
+      ['coach', 'The other team was already shaking my hand.', { mood: 'sad' }],
+      ['gran', 'I have standards, dear.'],
       ['hero', 'Then the star on the handle…', { e: '?' }],
       ['gran', 'I scratched that, so we’d know which racket was mine. He kept borrowing it.'],
+      ['hero', 'And the crack?', { e: '?' }],
+      ['coach', '…After the call, the net post and I had a disagreement.', { e: '...' }],
+      ['gran', 'With MY racket.'],
       ['gran', 'Now step off my court—my grandchild and I have a championship to finish.', { cast: [['hero2', 0.2], ['boss', 0.76, 1]], mood: 'focus' }],
-      ['hero', 'Wait—that was rent money! What did you even spend it on?', { e: '!' }],
-      ['gran', 'Property taxes on a haunted mansion are brutal, dear. Now grab your racket—I didn’t raise your rent just to watch you lose in the final.']
+      ['hero', 'Wait—my rent money went into that?', { e: '!' }],
+      ['gran', 'Equity, dear. I’m teaching you personal finance. Now pick up your racket before I adjust the escrow.'],
+      ['fuzzy', 'For the record, I’m not insured for haunted mansions. Or grandmothers.', { cast: [['hero2', 0.2], ['fuzzy0', 0.44, 0, 22], ['boss', 0.76, 1]] }],
+      [
+        '?',
+        [
+          ['You’re getting my best backhand.', 'grinder', [['gran', 'Lovely, dear. I don’t accept backhands as payment.', { mood: 'focus' }]]],
+          ['When I win, you owe ME rent.', 'showman', [['gran', 'If, dear. Read your lease.', { mood: 'focus' }]]]
+        ]
+      ]
     ]
   },
   c9end: {
-    t: 'World Champion', n: 'Two inches', bg: 'tower', cast: [['hero2', 0.2], ['boss', 0.76, 1]], extra: 1,
+    t: 'World Champion', n: 'Two inches', bg: 'tower', cast: [['hero2', 0.2], ['boss', 0.76, 1]], extra: 1, free: 1,
     l: [
       ['', 'GAME. The storm stops, as if somebody had called it.', { fx: 'flash', e: '!' }],
-      ['gran', 'Well. THAT is a backhand.', { mood: 'happy' }],
+      ['gran', 'Well. That backhand was up to code.', { mood: 'happy' }],
       ['', 'Grandma hands over the championship trophy. Then she looks around for somewhere to put her tea.', { cast: [['hero2', 0.2], ['boss', 0.76, 1]] }],
-      ['gran', 'And you had better take this. The official World Tour rulebook. I’ve been using it as a coaster.'],
-      ['coach', 'You’ve had it since 1994?!', { cast: [['hero2', 0.1], ['coach', 0.5], ['boss', 0.88, 1]], e: '!' }],
-      ['gran', 'Page twelve, darling. “A ball touching any part of the line is good.”', { e: '...' }],
-      ['gran', '…I may have been standing at an angle.'],
+      ['gran', 'Keep the trophy, dear. And stop looking at the baseline like it owes you an apology.'],
+      ['coach', 'That forehand in ’94 was on the line. You know it, I know it, the bell knows it.', { cast: [['hero2', 0.1], ['coach', 0.5], ['boss', 0.88, 1]], e: '!' }],
+      ['gran', 'It was two inches wide, darling. I simply didn’t want to ruin dinner by telling you twice.'],
+      ['gran', '…Though I suppose the lighting up here is terrible.', { e: '...' }],
       ['coach', '…', { e: '...' }],
       ['gran', 'Fine. I’ll buy you coffee. You’re still paying for the scones.', { mood: 'happy' }],
+      ['fuzzy', 'World Champion, huh? Cool. I’ll be inside the handle. Wake me when you get a sponsor.', { cast: [['hero2', 0.36], ['fuzzy0', 0.64, 1, 20]] }],
       ['ann', 'Ladies and gentlemen, your new World Champion… {oops}!', { cast: [['hero2', 0.5]], pose: 'up', mood: 'happy', e: '!' }],
+      [
+        '?',
+        [
+          ['Same time Tuesday, Coach?', 'grinder', [['coach', 'Tuesday. Bring cash. The knee isn’t cheap.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]], mood: 'happy' }]]],
+          ['It’s pronounced {name}.', 'showman', [['ann', 'That’s what we said. {oops}!']]]
+        ]
+      ],
       ['', 'At the back of the crowd, a player in very white whites licks a finger and holds it up to check the wind.', { cast: [['marcus', 0.5]], pose: 'up', e: '...' }]
     ]
   }
@@ -12785,7 +12817,7 @@ function lesson() {
       return has('split')
         ? card(
             'split',
-            'Hi, I’m Fuzzy! Never played before? Easy. That swarm stings for 6. Green is Block, so play Split Step first.'
+            'Hi, I’m Fuzzy! I come with the racket. That swarm stings for 6. Green is Block, so play Split Step first.'
           )
         : has('fh')
           ? card('fh', 'Now your first swing ever! Red is Damage. The yellow number is the Stamina it costs.')
@@ -12797,7 +12829,7 @@ function lesson() {
     return (
       next(1, 'Your Metronome lives here. F is Forehand, B is Backhand. Play the 3 beats in order!', 'met')
       || [
-        () => card('bh', 'Metronome! Any attack is now free and hits 50% harder. After it, you get a new pattern.'),
+        () => card('bh', 'Metronome! This one’s on me: any attack is free and hits 50% harder. Then you get a new pattern.'),
         () => card('fh', 'Last beat: F. An off-beat card would just hold your place.'),
         () => card('bh', 'F is done! Now B is flashing, so play a Backhand.'),
         () => card('fh', 'The flashing beat is F. A +1 on a card means it fits.')
@@ -12808,7 +12840,7 @@ function lesson() {
     return !game.ctr
       ? card('dtl', `${hint('FLOAT')} This card is a COUNTER!`)
       : has('split')
-        ? card('split', 'Two Shields cracked, Coach’s shot cut in half, and +1 Boost for you! Block the rest.')
+        ? card('split', 'Two Shields cracked, Coach’s shot cut in half, and +1 Boost from me! Block the rest.')
         : end('Nothing gets through. End your turn.');
   }
   if (game.turn === 2) {
@@ -13188,7 +13220,7 @@ function ask(opts) {
   const b = $('cho');
   d.style.visibility = 'hidden';
   $('sk').style.visibility = 'hidden';
-  b.innerHTML = opts.map((o, i) => `<button class="btn" id="a${i}">${o[0]}</button>`).join('');
+  b.innerHTML = opts.map((o, i) => `<button class="btn" id="a${i}">${esc(tx(o[0]))}</button>`).join('');
   b.style.display = 'grid';
   opts.forEach(
     ([t, trait, reply], i) =>
@@ -13197,7 +13229,8 @@ function ask(opts) {
         if (!sceneState || !sceneState.ask) return;
         beep(760, 0.06);
         sceneState.ask = false;
-        const first = !sceneState.again && !game.picks[sceneState.id];
+        const perk = !sceneState.s.free;
+        const first = perk && !sceneState.again && !game.picks[sceneState.id];
         if (first) {
           game.choose(sceneState.id, trait);
           store();
@@ -13205,10 +13238,10 @@ function ask(opts) {
         b.style.display = 'none';
         b.innerHTML = '';
         d.style.visibility = $('sk').style.visibility = '';
-        sceneState.l.splice(sceneState.i + 1, 0, opts[i][3] || ['hero', t], ...reply, [
+        sceneState.l.splice(sceneState.i + 1, 0, opts[i][3] || ['hero', t], ...reply, ...(perk ? [[
           '',
           `${PERKS[trait].n}: ${PERKS[trait][isOpener(sceneState.id) ? 'open' : 'match']}`
-        ]);
+        ]] : []));
         advance();
         d.focus({ preventScroll: true });
       })
@@ -13658,7 +13691,7 @@ const tabBox = () => {
     ? `<div class="tab"><h3>Grandma’s Tab <span>$${TABSUM - game.tab} owed</span></h3>`
         + `<div class="bar" role="img" aria-label="$${paid} of $${fee.owed} paid"><i style="width:${(100 * paid) / fee.owed}%"></i></div>`
         + `<p><b>Fee ${i + 1} of ${TAB.length}: ${fee.n}.</b> $${paid} of $${fee.owed} paid. She takes ${TABCUT * 100}% of every prize.</p><p class="q">“${excuse(i)}”</p></div>`
-    : '<div class="tab"><h3>Grandma’s Tab <span>Paid</span></h3><p>All four fees. She checked it twice, then hung the receipt on the fridge.</p></div>';
+    : '<div class="tab"><h3>Grandma’s Tab <span>Paid</span></h3><p>All four fees. She checked it twice, then called a man about a house.</p></div>';
 };
 
 // Her excuse for a cut. Some fees are charged before the thing they are for has happened
@@ -14521,7 +14554,7 @@ function callGran() {
     const p = game.phone(x);
     if (!p) return;
     stopped(
-      'gran', p.cut ? excuse(p.fees[0]) : 'I’m fine, dear. The yard is fine. Eat something.', p.cut ? `$${p.cut} off the Tab` : 'Good talk',
+      'gran', p.cut ? excuse(p.fees[0]) : 'I’m fine, dear. The yard is fine. Shorten your backhand. Eat something.', p.cut ? `$${p.cut} off the Tab` : 'Good talk',
       `${giftRow(p.fees)}<p>${p.cut ? `$${TABSUM - game.tab} to go. ` : ''}${lunch}</p>`
     );
   };
@@ -15074,9 +15107,11 @@ let pinned = 0;
 const pinState = t =>
   game.stage !== 'tour' && t === game.t ? 'now' : game.badge(t) ? 'won' : t === HIVE ? (game.hive > 4 ? 'open' : 'lock') : game.open(t) ? 'open' : 'lock';
 
-// The eighth badge and the end of the road stay a secret until you have been told
+// A venue you can't enter yet has no name. The eighth badge and the end of the road stay a secret until you have been told
+const HIDDEN = '????';
+
 const pinName = t =>
-  t === HIVE && !game.seen.includes('nest_sting') ? '???' : t === MANOR && game.badges < 8 ? '????' : t === MANOR && !game.seen.includes('road') ? 'Champions Rd' : TIERS[t].s;
+  pinState(t) === 'lock' || (t === HIVE && !game.seen.includes('nest_sting')) ? HIDDEN : t === MANOR && !game.seen.includes('road') ? 'Champions Rd' : TIERS[t].s;
 
 const pinNow = () =>
   game.stage !== 'tour'
@@ -15098,7 +15133,7 @@ const worldMap = () => {
         const s = pinState(t);
         const n = pinName(t);
         const art = s === 'lock' ? '<u></u>' : `<img src="${t === MANOR ? kitArt('gongb') : badgeArt(t)}" alt="">`;
-        return `<button class="pin p-${s}" id="pn${t}" style="left:${PINS[t][0]}%;top:${PINS[t][1]}%" aria-label="${n.startsWith('???') ? 'Unknown venue' : TIERS[t].n}, ${{ won: 'won', now: 'you are here', open: 'open', lock: 'locked' }[s]}">${art}<span>${n}</span></button>`;
+        return `<button class="pin p-${s}" id="pn${t}" style="left:${PINS[t][0]}%;top:${PINS[t][1]}%" aria-label="${n === HIDDEN ? 'Unknown venue' : TIERS[t].n}, ${{ won: 'won', now: 'you are here', open: 'open', lock: 'locked' }[s]}">${art}<span>${n}</span></button>`;
       })
       .join('')
     + '</div><div id="node"></div>'
@@ -15111,21 +15146,28 @@ const pips = n => `<span class="dif" role="img" aria-label="${n} of 5">${[1, 2, 
 const nodeCard = t => {
   const s = pinState(t);
   const T = TIERS[t];
-  const say = x => `<div class="node"><b class="nn">${pinName(t).startsWith('???') ? pinName(t) : pinName(t) === T.s ? T.n : 'Champions Road'}</b><p>${x}</p></div>`;
+  const say = x => `<div class="node"><b class="nn">${pinName(t) === HIDDEN ? HIDDEN : pinName(t) === T.s ? T.n : 'Champions Road'}</b><p>${x}</p></div>`;
   if (t === HIVE) {
     if (s === 'lock') return say('Nobody on tour will say where this one is.');
     if (!game.seen.includes('nest_sting')) return say('One stray hornet followed you home, and it looks angry.') + (game.stage === 'tour' ? '<button class="btn wide" id="sting">Look closer</button>' : '');
   }
   if (t === MANOR && s === 'lock') return say('Win all 8 cups first. Until then, nobody will say a word about this one.');
+  // Only what opens it. Everything it names is on the map by then
+  if (s === 'lock') {
+    return say(
+      game.un < 2
+        ? 'Win the Sunnybrook Open first.'
+        : `Opens with ${OPENS} of these badges: ${FIRST.map(x => TIERS[x].s).join(', ')}. You have ${FIRST.filter(x => game.badge(x)).length}.`
+    );
+  }
   const f = game.rival(game.rounds(t) - 1, t);
   const veil = t === MANOR && !game.seen.includes(sid(MANOR, 'm3'));
   const [a, b] = game.payRange(t);
   const fee = game.fee(t);
   const beaten = game.rec[f.id]?.w || game.badge(t);
   const w = game.twistAt(t);
-  const have = FIRST.filter(x => game.badge(x)).length;
   const cell = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  const hot = game.stage === 'tour' && s !== 'lock';
+  const hot = game.stage === 'tour';
   return (
     `<div class="node" style="${strip(T.surf)}"><div class="nh"><img src="${veil ? surl('boss0') : surl(f.id)}" style="--c:${COL[f.id]}" alt=""><div><b class="nn">${T.n}</b>`
     + `<p class="riv">${veil ? 'Somebody in white' : f.n}: <b class="${beaten ? 'yes' : 'no'}">${beaten ? 'beaten' : 'not beaten'}</b></p>`
@@ -15133,7 +15175,7 @@ const nodeCard = t => {
     + `<dl class="cells">${cell('Prize', t === HIVE ? 'None' : `$${a} to $${b}`)}${cell('Entry', fee ? '$' + fee : 'Free')}${cell('Difficulty', pips(game.rough(t)))}${cell('Par', `${T.par} turns`)}</dl>`
     + `${game.stage !== 'tour' ? '' : `<p class="sx">${t === MANOR ? 'Champions Road. The floor changes with every room.' : SURF[T.surf].txt}</p>`}`
     + `${w ? `<p class="sx"><b>${w.n}.</b> ${w.txt}</p>` : ''}${STEP[game.lvl(t)].drop && RARE.some(k => !game.has(k)) ? '<p class="sx">The trophy comes with a rare piece of gear.</p>' : ''}`
-    + `${s === 'lock' ? `<p class="lk">${game.un < 2 ? 'Win the Sunnybrook Open first.' : `Opens with ${OPENS} of these badges: ${FIRST.map(x => TIERS[x].s).join(', ')}. You have ${have}.`}</p>` : s === 'now' ? '<p class="lk">You’re here.</p>' : game.stage !== 'tour' ? '<p class="lk">Finish this cup first.</p>' : ''}</div>`
+    + `${s === 'now' ? '<p class="lk">You’re here.</p>' : game.stage !== 'tour' ? '<p class="lk">Finish this cup first.</p>' : ''}</div>`
     + (hot
       ? t === HIVE
         ? '<button class="btn wide" id="sting">Get stung again</button>'
