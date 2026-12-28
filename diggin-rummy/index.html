@@ -794,7 +794,7 @@ function endDig(){
   if(S.divesLeft<=0){S.won=false;keepBest();setState('GAME_OVER');sfx.bad();save();return render()}
   startDive();bump('lan');if(got)bump('quota');later(S.boss?1700:500,()=>banner(S.divesLeft===1?'Last dig!':S.divesLeft+' digs left'));return}
  const beat=S.boss&&!S.cleared;
- if(beat&&S.stratum===WIN_STRATUM&&!S.endless){S.won=true;S.cleared=true;collect(2);keepBest();setState('GAME_OVER');save();return iris(()=>playStory('end',()=>{render();sfx.gem(6)}))}
+ if(beat&&S.stratum===WIN_STRATUM&&!S.endless){S.won=true;S.cleared=true;recordFound(2);keepBest();setState('GAME_OVER');save();return iris(()=>playStory('end',()=>{render();sfx.gem(6)}))}
  setState('SHOP');if(!S.cleared){S.cleared=true;S.pending++;S.gift=!!S.boss;S.saved=saving(fire('onInterest',{cap:5}).cap);S.gold+=S.saved;S.rolls=0;rollPaint()}
  while(S.bones>=BONES_PER_TRICK){S.bones-=BONES_PER_TRICK;S.pending++}rollTricks();rollToys();save();
  if(beat&&!S.endless)iris(()=>playStory('pal'+worldOf(S.stratum),()=>render()));else render();
@@ -831,8 +831,8 @@ function leaveShop(descend){
 const KEY='diggin-rummy-1';
 /* Collection: every toy and trick ever owned, kept across runs. 1 is found, 2 is in the pack when the Golden Bone came home. */
 let found={};try{found=JSON.parse(localStorage.getItem(KEY+'-found'))||{}}catch(e){}
-function collect(level=1){if(tut!=null)return;let n=0;for(const id of[...S.relics,...Object.keys(S.tricks)])if((found[id]||0)<level){found[id]=level;n++}if(n)try{localStorage.setItem(KEY+'-found',JSON.stringify(found))}catch(e){}}
-function save(){collect();if(scene==='title'||tut!=null||S.state==='ANIMATING_DIG')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function recordFound(level=1){if(tut!=null)return;let n=0;for(const id of[...S.relics,...Object.keys(S.tricks)])if((found[id]||0)<level){found[id]=level;n++}if(n)try{localStorage.setItem(KEY+'-found',JSON.stringify(found))}catch(e){}}
+function save(){recordFound();if(scene==='title'||tut!=null||S.state==='ANIMATING_DIG')return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 // Saves from the first version used 3/6/12 HP soil and could hold a hand with no Meld.
 function migrate(s){if(s.v===3){ // five layers became five worlds of four levels
   s.v=4;s.made={};s.state='GAME_OVER';s.stratum=s.endless?21:(s.stratum-1)*4+1;s.pending=0;startStratum();return}
@@ -1705,7 +1705,7 @@ $('school').onclick=()=>{toggleHelp(false);startSchool()};
 /* ============================== BOOT ============================== */
 paintMute();scene='title';
 try{schooled=localStorage.getItem(KEY+'-school2')==='1'}catch(e){}
-if(load())collect(S.won&&!S.endless?2:1);else newRun();
+if(load())recordFound(S.won&&!S.endless?2:1);else newRun();
 resize();render();showTitle();
 const ro=new ResizeObserver(()=>{resize();render()});ro.observe($('shaft'));ro.observe($('hand'));
 document.fonts?.ready.then(()=>{dirty=true;render()});
