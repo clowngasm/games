@@ -438,7 +438,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 .meet #meet{padding-bottom:calc(16px + var(--sab))}
 /* narrow phones: the three round buttons keep their full size, the score box gives way. Hub tabs are a full 44px */
 .ic{flex:none}.tabs button{min-height:44px}#pn9 span{margin-right:-14px}
-@media(max-width:400px){#top{gap:6px;padding-inline:8px}#top .ic{margin-inline:1px}#btim{width:46px}#sb{margin:0 2px;padding-inline:8px;font-size:16px}#sb b{font-size:21px}#hp{margin-left:3px}#hp.many i{width:11px;height:11px}#hand .n8 .nm{padding-inline:0;letter-spacing:-.2px}}
+@media(max-width:400px){#top{gap:6px;padding-inline:8px}#top .ic{margin-inline:1px}#btim{width:46px}#sb{margin:0 2px;padding-inline:8px;font-size:16px}#sb b{font-size:21px}#hp{margin-left:3px}#hp.many i{width:11px;height:11px}#hand .n8 .nm{padding-inline:2px;letter-spacing:-.4px}#hand .n8 .num .pr:has(small) svg{display:none}#hand .n8 .ctr{font-size:12px;letter-spacing:-.3px}}
+/* the shot box on a low court. tiny: even without its hint it doesn't fit, so only the shot, its name and small labels stay */
+#intent .v{flex-wrap:wrap}#intent.tiny .d{display:none!important}#intent.tiny>span:last-child:has(.chip){gap:4px!important}#intent.tiny .chip{font-size:14px;line-height:15px;padding:1px 4px}#intent.tiny:has(.chip:nth-child(4)) b{display:none}
+/* nothing peeks out half covered: the score gives way to the map and to Fuzzy, and so does the shot box on the lowest courts */
+#court.short #score{padding-block:1px 2px}#court.short #score span{display:none}#court.short:has(#tip[style*=flex]) #score,#court:has(#tip[style*=flex]) #score[style*=bottom]{visibility:hidden!important}
+@media(max-height:680px){#court.short:has(#tip[style*=flex]:not(.slim)) :is(#intent,#tail){visibility:hidden}}
 /* a phone on its side is shorter than the match screen, so the page scrolls instead of hiding End turn */
 @media(max-height:539px){body{overflow-y:auto}}
 </style></head><body>
@@ -2114,7 +2119,11 @@ const SCENES = {
       ['', 'Back at Sunnybrook, there’s a new map on the board. It covers up the lunch menu.'],
       ['coach', 'One badge. Most people stop at none. From here, you pick where to go.', { mood: 'happy' }],
       ['coach', 'The first few clubs let you in for free. After that they charge, and the prizes get big enough to argue about.'],
-      ['coach', 'Eight badges opens Champions Road. Nobody will tell you what’s at the end of it. I’ve asked.'],
+      ['coach', 'And eight badges opens up… you know.', { cast: [['hero2', 0.2], ['coach', 0.6, 1]], mood: 'focus', e: '...' }],
+      ['hero', 'I don’t know.', { e: '?' }],
+      ['coach', 'You know.', { cast: [['hero2', 0.2], ['coach', 0.4, 1]], mood: 'focus', e: '!' }],
+      ['hero', 'Coach, I really don’t.', { e: '...' }],
+      ['coach', 'Good. Forget I said anything. I’ve already said too much.', { cast: [['hero2', 0.2], ['coach', 0.8, 1]] }],
       ['coach', 'Short on money? The Sunnybrook Open is always free.'],
       ['gran', 'Speaking of money, dear, I’ve started a little tab.', { cast: [['hero2', 0.2], ['coach', 0.8, 1], ['gran', 0.5]], mood: 'happy', e: '!' }],
       ['coach', '…I’ll be in the shed.', { cast: [['hero2', 0.2], ['coach', 0.94], ['gran', 0.5]], pose: 'run', e: '!' }],
@@ -4081,6 +4090,8 @@ class Game {
   }
 
   enter(t) {
+    // Grandma's hornets come first
+    if (this.nestUp) return false;
     if (this.stage !== 'tour' || !TIERS[t] || !this.open(t) || this.cash < this.fee(t)) return false;
     this.cash -= this.fee(t);
     this.startTour(t);
@@ -4184,7 +4195,7 @@ class Game {
     this.eq = this.wall.includes(k) ? k : '';
   }
 
-  // ---- side missions: optional, and they never cost Endurance. The reward is given in the same step that ends the fight, so a refresh can't repeat it ----
+  // ---- side missions: they never cost Endurance, but no cup starts while a nest is up, see enter(). The reward is given in the same step that ends the fight, so a refresh can't repeat it ----
   // The first two badges offer a nest right after the trophy (nest). From the Badge Map, a call to Grandma or Sunnybrook, the next one waits until it falls (nestUp).
   // They come with your 1st, 2nd, 4th, 5th and 7th badge, always in order
   get nestUp() {
@@ -4841,13 +4852,6 @@ class Game {
 const okDeck = d => Array.isArray(d) && d.length > 0 && d.every(c => CARDS[c]);
 const okGear = g => Array.isArray(g) && g.every(k => KIT[k]);
 const okRun = s => okDeck(s.deck) && [0, 1, 2, 3].includes(s.m) && s.st && 'brk' in s.st && s.hp > 0;
-
-const okFight = f =>
-  f
-  && ['hand', 'draw', 'disc', 'out'].every(k => Array.isArray(f[k]) && f[k].every(c => CARDS[c]))
-  && (f.pow || []).every(c => CARDS[c])
-  && f.me
-  && f.op;
 
 // A saved battle that can go on: cards in hand, and both players still have HP
 const okLive = f => !!f && Array.isArray(f.hand) && f.khp > 0 && f.fhp > 0;
@@ -5806,6 +5810,7 @@ function beeFan(g, x, y, q, h) {
 // Shading: parts are painted in marker colours, then every pixel gets a warm light, a base or a cool shadow tone from where it sits in its part. Light comes from the front and above
 const PART = ['', 'skin', 'hair', 'shirt', 'trim', 'short', 'band', 'shoe', 'rk'];
 const MK = (n, t = 0) => `#0${n}0${t}fd`;
+const MARKER = /^#0(\d)0(\d)fd$/;
 const rgb = h => {
   h = h.length < 5 ? h.replace(/[^#]/g, '$&$&') : h;
   return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -5842,19 +5847,14 @@ function ramp(h, skin) {
   return (ramps[key] = [b, hi, lo, mixc(hi, [255, 255, 255], 0.65)]);
 }
 
-function shade(a, L, hx, hy) {
+// parts, tones: what sprite() painted on each pixel. Never work that out from the canvas: some browsers (Brave, private Firefox) slightly change the colours a page reads back, and the markers then show as blue specks
+function shade(a, L, hx, hy, parts, tones) {
   const W = 38;
   const n = W * 44;
   const m = new Uint8Array(n);
-  const x4 = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     if (a[i * 4 + 3]) {
-      if (a[i * 4 + 2] === 253 && a[i * 4] < 9 && a[i * 4 + 1] < 4) {
-        m[i] = a[i * 4];
-        x4[i] = a[i * 4 + 1];
-      } else {
-        m[i] = 9;
-      }
+      m[i] = parts[i];
     }
   }
   // eyes, mouth and cheeks sit on the skin, and trim sits on the shirt: neither starts a new part
@@ -5881,7 +5881,7 @@ function shade(a, L, hx, hy) {
   for (let i = W; i < n - W; i++) {
     const c = m[i];
     if (!own[i] || own[i] === 9) continue;
-    let t = x4[i];
+    let t = tones[i];
     if (!t) {
       const l = run(i, -1, c);
       const r = run(i, 1, c);
@@ -5948,9 +5948,20 @@ function sprite(id, pose = 'idle', mood = '', f = 0) {
   c.width = 38;
   c.height = 44;
   const g = c.getContext('2d');
+  // which part and tone each pixel belongs to. 9: a finished colour, shade() leaves it alone
+  const parts = new Uint8Array(38 * 44);
+  const tones = new Uint8Array(38 * 44);
   const px = (x, y, w, h, k) => {
     g.fillStyle = k;
     g.fillRect(x, y, w, h);
+    const [, part, tone] = MARKER.exec(k) || [0, 9, 0];
+    const right = Math.min(38, Math.ceil(x + w));
+    for (let row = Math.max(0, Math.floor(y)); row < Math.min(44, Math.ceil(y + h)); row++) {
+      for (let i = Math.max(0, Math.floor(x)); i < right; i++) {
+        parts[row * 38 + i] = part;
+        tones[row * 38 + i] = tone;
+      }
+    }
   };
   const X = 16;
   const sad = mood === 'sad';
@@ -6166,7 +6177,7 @@ function sprite(id, pose = 'idle', mood = '', f = 0) {
   // tones, then the crisp outline
   const im = g.getImageData(0, 0, 38, 44);
   const a = im.data;
-  shade(a, { ...own, rk: gold ? '#ffd21f' : who === 'hero' ? FCOL[me().frame][0] : own.rk }, X, hy);
+  shade(a, { ...own, rk: gold ? '#ffd21f' : who === 'hero' ? FCOL[me().frame][0] : own.rk }, X, hy, parts, tones);
   const s = new Uint8Array(38 * 44);
   for (let i = 0; i < s.length; i++) {
     s[i] = a[i * 4 + 3] > 0;
@@ -7580,6 +7591,9 @@ const blinks = (o, t) => {
   const e = (t + o) % 3700;
   return e < 120 || ((t + o) % 11100 < 3700 && e > 260 && e < 370) ? 2 : 0;
 };
+
+// Where a breaking shield splits, top to bottom, in its own pixels
+const CRACK = [[7, 0], [5, 3], [8, 6], [5, 9], [7, 14]];
 
 // Finished shield pictures. Cleared when the pixel font arrives, so none keeps the fallback font
 let pics = {};
@@ -9452,22 +9466,11 @@ class Stage {
         g.translate(-W / 2, -H / 2);
       }
       if (s) {
+        // the crack down the middle, closed around the left half or the right half. The outer edge leaves room for the ink outline
+        const edge = s < 0 ? -3 : 16;
         g.beginPath();
-        [
-          [0, 0],
-          [7, 0],
-          [5, 3],
-          [8, 6],
-          [5, 9],
-          [7, 14],
-          [0, 14]
-        ].forEach(([i, j]) => g.lineTo((s < 0 ? i : i) * q, j * q));
-        if (s > 0) {
-          g.lineTo(0, 14 * q);
-          g.lineTo(0, 0);
-          g.rect(0, 0, 13 * q, 14 * q);
-        }
-        g.clip(s > 0 ? 'evenodd' : 'nonzero');
+        [[edge, -3], [7, -3], ...CRACK, [7, 17], [edge, 17]].forEach(([i, j]) => g.lineTo(i * q, j * q));
+        g.clip();
       }
       const r = (i, j, w, l, c) => {
         g.fillStyle = c;
@@ -9526,13 +9529,7 @@ class Stage {
         g.strokeStyle = '#fff';
         g.lineWidth = q * 0.8;
         g.beginPath();
-        [
-          [7, 0],
-          [5, 3],
-          [8, 6],
-          [5, 9],
-          [7, 14]
-        ].forEach(([i, j]) => g.lineTo(i * q, j * q));
+        CRACK.forEach(([i, j]) => g.lineTo(i * q, j * q));
         g.stroke();
       }
       g.restore();
@@ -9809,11 +9806,14 @@ class Stage {
       this.crowd(f, t, 0);
     }
     const bg = up ? this.bg : this.full;
-    g.drawImage(bg, 0, 0);
-    if (this.shake) {
-      g.drawImage(bg, Math.round(sx * this.d), Math.round(sy * this.d));
-    }
-    g.setTransform(this.d, 0, 0, this.d, Math.round(sx * this.d), Math.round(sy * this.d));
+    const ox = Math.round(sx * this.d);
+    const oy = Math.round(sy * this.d);
+    g.drawImage(bg, ox, oy);
+    // a shake uncovers a thin strip on up to two sides. Only those get painted again, not the whole court
+    const strip = (x, y, w, l) => w > 0 && l > 0 && g.drawImage(bg, x, y, w, l, x, y, w, l);
+    strip(ox > 0 ? 0 : bg.width + ox, 0, Math.abs(ox), bg.height);
+    strip(0, oy > 0 ? 0 : bg.height + oy, bg.width, Math.abs(oy));
+    g.setTransform(this.d, 0, 0, this.d, ox, oy);
     if (up) {
       this.crowd(g, t, 1);
     }
@@ -10000,12 +10000,34 @@ try {
 // A phone call or a trip to another app can pause the sound, and not every browser calls that 'suspended'
 const wakeAudio = () => ac.state !== 'running' && ac.resume();
 
+// Many hits at once would add up until a phone speaker crackles. loudness() gives a new sound the volume that is still free:
+// all of it as a rule, less when the others are loud, 0 to leave it out. The same sound twice within SAME seconds plays once
+const LOUD = 0.9;
+const VOICES = 24;
+const SAME = 0.03;
+let playing = [];
+
+function loudness(id, t, d, v) {
+  playing = playing.filter(p => p.end > ac.currentTime);
+  if (playing.length >= VOICES || playing.some(p => p.id === id && Math.abs(p.t - t) < SAME)) return 0;
+  // every sound fades from v to almost nothing, so the total can only peak at the moment one starts
+  const at = (p, s) => (s < p.t || s >= p.end ? 0 : p.v * (0.0005 / p.v) ** ((s - p.t) / (p.end - p.t)));
+  const starts = [t, ...playing.map(p => p.t).filter(s => s > t && s < t + d)];
+  const free = Math.min(...starts.map(s => LOUD - playing.reduce((n, p) => n + at(p, s), 0)));
+  const vol = Math.min(v, free);
+  if (vol < 0.004) return 0;
+  playing.push({ id, t, end: t + d, v: vol });
+  return vol;
+}
+
 function beep(f, d = 0.08, type = 'square', v = 0.05, to = f, at = 0) {
   if (mute) return;
   try {
     ac = ac || new AudioContext();
     wakeAudio();
     const t = ac.currentTime + at;
+    v = loudness(type + Math.round(f), t, d, v);
+    if (!v) return;
     const o = ac.createOscillator();
     const n = ac.createGain();
     o.type = type;
@@ -10035,6 +10057,8 @@ function hiss(d, v, f, type = 'bandpass', to = f, at = 0, q = 0.8) {
       }
     }
     const t = ac.currentTime + at;
+    v = loudness('hiss' + type + Math.round(f), t, d, v);
+    if (!v) return;
     const o = ac.createBufferSource();
     const b = ac.createBiquadFilter();
     const n = ac.createGain();
@@ -10051,11 +10075,82 @@ function hiss(d, v, f, type = 'bandpass', to = f, at = 0, q = 0.8) {
   } catch {}
 }
 
-// How each floor sounds. pitch: of a hit. type: its wave. thud: extra low end. bounce: [from, to, length, wave, volume]
+// How each floor sounds. pitch, type, len, vol: the main note of a hit. hit: what is layered on it. bounce: the ball touching down.
+// Both are lists of sounds: tone = beep(from, length, wave, volume, to, delay), grit = hiss(length, volume, filter, filter type, to, delay)
 const VOICE = {
-  hard: { pitch: 1, type: 'square', thud: 0, bounce: [330, 190, 0.05, 'triangle', 0.035] },
-  clay: { pitch: 0.7, type: 'triangle', thud: 1, bounce: [150, 62, 0.09, 'triangle', 0.085] },
-  carpet: { pitch: 1.4, type: 'square', thud: 0, bounce: [1180, 760, 0.032, 'square', 0.03] }
+  hard: {
+    pitch: 1, type: 'square', len: 0.07, vol: 0.06,
+    hit: { tone: [[1200, 0.02, 'triangle', 0.05]] },
+    bounce: { tone: [[330, 0.05, 'triangle', 0.035, 190]] }
+  },
+  // a thud in the dirt
+  clay: {
+    pitch: 0.7, type: 'triangle', len: 0.1, vol: 0.1,
+    hit: { tone: [[115, 0.12, 'sine', 0.13, 48]], grit: [[0.07, 0.05, 700, 'lowpass', 260]] },
+    bounce: { tone: [[150, 0.09, 'triangle', 0.085, 62]], grit: [[0.08, 0.035, 900, 'bandpass', 350]] }
+  },
+  // a snap under a roof
+  carpet: {
+    pitch: 1.4, type: 'square', len: 0.07, vol: 0.06,
+    hit: { tone: [[1680, 0.02, 'triangle', 0.05]] },
+    bounce: { tone: [[1180, 0.032, 'square', 0.03, 760]] }
+  },
+  // hardly a bounce, then the ball skids through the blades
+  grass: {
+    pitch: 0.85, type: 'triangle', len: 0.06, vol: 0.1,
+    hit: { grit: [[0.05, 0.06, 2600, 'highpass', 1600]] },
+    bounce: { tone: [[230, 0.035, 'triangle', 0.05, 140]], grit: [[0.13, 0.07, 3800, 'bandpass', 1700]] }
+  },
+  // hollow planks over a hull
+  deck: {
+    pitch: 0.92, type: 'triangle', len: 0.08, vol: 0.09,
+    hit: { tone: [[262, 0.1, 'sine', 0.09, 240]] },
+    bounce: { tone: [[440, 0.07, 'sine', 0.08, 415], [880, 0.03, 'triangle', 0.03, 830]] }
+  },
+  // bare concrete, and the slap coming back off the buildings
+  night: {
+    pitch: 1.12, type: 'square', len: 0.06, vol: 0.055,
+    hit: { tone: [[1340, 0.02, 'triangle', 0.05]], grit: [[0.04, 0.05, 2200, 'bandpass', 1300], [0.04, 0.02, 1700, 'bandpass', 1000, 0.12]] },
+    bounce: { tone: [[290, 0.045, 'square', 0.035, 150], [270, 0.045, 'square', 0.014, 140, 0.11]], grit: [[0.025, 0.05, 2200, 'bandpass', 1300]] }
+  },
+  // a high kick into the open air
+  sky: {
+    pitch: 1.2, type: 'sine', len: 0.09, vol: 0.1,
+    hit: { tone: [[900, 0.05, 'sine', 0.035, 1350]] },
+    bounce: { tone: [[400, 0.09, 'sine', 0.075, 680]] }
+  },
+  // a leaf that gives like a drum skin, and rustles
+  leaf: {
+    pitch: 1.05, type: 'triangle', len: 0.09, vol: 0.09,
+    hit: { tone: [[190, 0.1, 'triangle', 0.06, 270]], grit: [[0.05, 0.025, 5200, 'highpass', 4200]] },
+    bounce: { tone: [[210, 0.06, 'triangle', 0.075, 310], [310, 0.07, 'triangle', 0.035, 230, 0.06]], grit: [[0.09, 0.04, 5200, 'highpass', 4200]] }
+  },
+  // a click on stone that rings down the hall
+  marble: {
+    pitch: 1.25, type: 'triangle', len: 0.06, vol: 0.09,
+    hit: { tone: [[2090, 0.16, 'sine', 0.03, 2080]] },
+    bounce: { tone: [[1568, 0.03, 'triangle', 0.06, 1500], [2350, 0.2, 'sine', 0.025, 2340], [1568, 0.03, 'triangle', 0.018, 1500, 0.13]] }
+  },
+  // wet, and a little unpleasant
+  moss: {
+    pitch: 0.6, type: 'sine', len: 0.11, vol: 0.13,
+    hit: { grit: [[0.1, 0.09, 1100, 'bandpass', 320]] },
+    bounce: { tone: [[260, 0.07, 'sine', 0.06, 90]], grit: [[0.12, 0.09, 1200, 'bandpass', 300, 0.015]] }
+  },
+  // sprung parquet: knock, knock
+  ballroom: {
+    pitch: 0.96, type: 'triangle', len: 0.07, vol: 0.09,
+    hit: { tone: [[620, 0.035, 'triangle', 0.05, 560]] },
+    bounce: { tone: [[540, 0.035, 'triangle', 0.065, 470], [400, 0.045, 'triangle', 0.04, 350, 0.055]] }
+  }
+};
+const layers = ({ tone = [], grit = [] }) => {
+  for (const [f, d, type, v, to, at] of tone) {
+    beep(f, d, type, v, to, at);
+  }
+  for (const l of grit) {
+    hiss(...l);
+  }
 };
 let voice = VOICE.hard;
 
@@ -10072,24 +10167,13 @@ const snd = {
     beep(330, 0.05, 'triangle', 0.06, 210);
   },
   item: () => [660, 990].forEach((f, i) => beep(f, 0.07, 'triangle', 0.07, f, i * 0.06)),
-  // every hit takes on the sound of the floor: thuddy on clay, snappy on the carpet
+  // every hit takes on the sound of the floor: thuddy on clay, snappy on the carpet. h: a forehand, or a hit that lands
   hit: h => {
     const v = voice;
-    beep((h ? 520 : 360) * v.pitch, v.thud ? 0.1 : 0.07, v.type, v.thud ? 0.1 : 0.06, 150 * v.pitch);
-    if (v.thud) {
-      beep(115, 0.12, 'sine', 0.13, 48);
-      hiss(0.07, 0.05, 700, 'lowpass', 260);
-    } else {
-      beep(1200 * v.pitch, 0.02, 'triangle', 0.05);
-    }
+    beep((h ? 520 : 360) * v.pitch, v.len, v.type, v.vol, 150 * v.pitch);
+    layers(v.hit);
   },
-  bounce: () => {
-    const [f, to, d, type, vol] = voice.bounce;
-    beep(f, d, type, vol, to);
-    if (voice.thud) {
-      hiss(0.08, 0.035, 900, 'bandpass', 350);
-    }
-  },
+  bounce: () => layers(voice.bounce),
   win: () => [523, 659, 784, 1047].forEach((f, i) => beep(f, 0.12, 'square', 0.05, f, i * 0.08)),
   lose: () => [392, 330, 262].forEach((f, i) => beep(f, 0.16, 'square', 0.05, f, i * 0.13)),
   crack: () => {
@@ -10110,7 +10194,8 @@ const snd = {
     [[620, 0.06, 0.34], [934, 0.05, 0.28], [1711, 0.035, 0.2], [2387, 0.022, 0.14]].forEach(([f, v, d]) => beep(f, d, 'square', v, f * 0.995, 0.09));
   },
   // a good serve
-  nice: () => [880, 1175].forEach((f, i) => beep(f, 0.09, 'square', 0.06, f, i * 0.07)), // a full block rings high, a partial one thuds low. Shop: upgrade climbs, cut snips down, ice shimmers
+  nice: () => [880, 1175].forEach((f, i) => beep(f, 0.09, 'square', 0.06, f, i * 0.07)),
+  // a full block rings high, a partial one thuds low. Shop: upgrade climbs, cut snips down, ice shimmers
   block: full => {
     beep(full ? 520 : 300, 0.09, 'triangle', 0.09, full ? 780 : 170);
     if (full) {
@@ -10336,10 +10421,14 @@ function openSave(s) {
 }
 
 // What to try when a career won't open as it is: leave the match, the pending rewards and the cup, keep everything you own
-const calmSave = s => ({
-  ...s, t: s.un > 1 ? 4 : 1, m: 0, stage: s.un > 1 ? 'tour' : 'hub',
-  fight: null, kit: null, draft: null, clinic: null, refill: null, event: null, next: null, pay: null, trips: {}, draws: {}, cal: null, rec: {}
-});
+// Something that isn't a career at all gives null, never a made-up one
+const calmSave = s =>
+  isObj(s)
+    ? {
+        ...s, t: s.un > 1 ? 4 : 1, m: 0, stage: s.un > 1 ? 'tour' : 'hub',
+        fight: null, kit: null, draft: null, clinic: null, refill: null, event: null, next: null, pay: null, trips: {}, draws: {}, cal: null, rec: {}
+      }
+    : null;
 
 // The saved career, or null
 function load() {
@@ -10606,7 +10695,7 @@ function place() {
   sc.style.cssText =
     (game.drill || game.side ? 'display:none;' : '')
     + (out ? `top:auto;bottom:9px;right:${$('map').offsetWidth + 21}px` : '');
-  el.classList.remove('tight');
+  el.classList.remove('tight', 'tiny');
   el.style.maxWidth = '';
   let w = el.offsetWidth;
   let h = el.offsetHeight;
@@ -10623,6 +10712,11 @@ function place() {
     // no room for everything: leave out the hint, a tap still shows it
     if (h > courtStage.h - 10 || (game.side && game.aims && h > courtStage.head('me')[1] - 8)) {
       el.classList.add('tight');
+      w = el.offsetWidth;
+      h = el.offsetHeight;
+    }
+    if (h > courtStage.h - 10) {
+      el.classList.add('tiny');
       w = el.offsetWidth;
       h = el.offsetHeight;
     }
@@ -10669,10 +10763,16 @@ function place() {
     }
   }
   put($('tail'), o);
+  boxAt = [el.offsetWidth, el.offsetHeight].join();
 }
 
+// The size the shot box had when place() last ran. hud() places it on every change, so this only has to catch the rest,
+// such as the font arriving late. Off the court, or at a size that is already placed, there is nothing to do
+let boxAt = '';
+
 new ResizeObserver(() => {
-  if ($('intent').style.opacity > 0) {
+  const el = $('intent');
+  if (mode === 'play' && el.style.opacity > 0 && el.offsetWidth && [el.offsetWidth, el.offsetHeight].join() !== boxAt) {
     place();
   }
 }).observe($('intent'));
@@ -11040,7 +11140,7 @@ function fitNames() {
   const room = l[0].parentNode.clientWidth - 6;
   $('hand').style.setProperty(
     '--nf',
-    Math.max(12, Math.min(innerWidth > 700 ? 19 : 18, Math.floor((room / w) * 200) / 2)) + 'px'
+    Math.max(l.length > 7 ? 11 : 12, Math.min(innerWidth > 700 ? 19 : 18, Math.floor((room / w) * 200) / 2)) + 'px'
   );
 }
 
@@ -11255,6 +11355,18 @@ function dragEnd(e) {
   hand();
   spring($('hand').children[d.i], d.dx, d.dy + (ui.sel < 0 ? 0 : 16), d.rot);
 }
+
+// Lets go of a dragged card or a held lane. Phones don't always send pointercancel when you leave mid-drag, and a drag that never ends would block the next one
+const letGo = () => {
+  dragEnd(null);
+  if (ui.press !== null) {
+    ui.press = null;
+    point(null);
+  }
+};
+
+document.addEventListener('visibilitychange', () => document.hidden && letGo());
+addEventListener('pagehide', letGo);
 
 /* ---------- Fuzzy’s hints ---------- */
 
@@ -11771,13 +11883,36 @@ function serveMeter() {
     const mark = bar.lastChild;
     const msg = e.querySelector('.key');
     const ms = B.ms * (calm ? 1.6 : 1);
-    const t0 = _p() + (card ? 180 : 250);
     msg.style.height = msg.offsetHeight + 'px';
     let x = 0;
     let end = false;
+    let run = card ? -180 : -250;
+    let last = _p();
+    const settle = () => finish(card ? game.plainZone() : 'safe');
+    const quit = () => {
+      end = true;
+      // a meter that was replaced leaves the new one's alone
+      if (ui.finishMeter === settle) {
+        ui.finishMeter = null;
+      }
+      removeEventListener('keydown', key, true);
+      removeEventListener('keyup', key, true);
+    };
+    // like the Swing Meter, the clock only runs while you can see the bar: it waits behind Help and in a background tab
     const draw = () => {
-      if (!e.isConnected || end) return;
-      const t = (Math.max(0, _p() - t0) / ms) % 2;
+      if (end) return;
+      if (!e.isConnected || game !== g || mode !== 'play') {
+        quit();
+        e.remove();
+        // a new Serve Meter in the same match answers for this one
+        return void ((game !== g || mode !== 'play') && done());
+      }
+      const n = _p();
+      if (!$('ov').className) {
+        run += Math.min(50, n - last);
+      }
+      last = n;
+      const t = (Math.max(0, run) / ms) % 2;
       x = t > 1 ? 2 - t : t;
       if (B.ease) {
         x = x * x * (3 - 2 * x);
@@ -11789,10 +11924,7 @@ function serveMeter() {
     $('sgo').focus({ preventScroll: true });
     // the zone under the marker as last drawn is the one you get. It is saved before anything else happens
     const finish = async k => {
-      end = true;
-      ui.finishMeter = null;
-      removeEventListener('keydown', key, true);
-      removeEventListener('keyup', key, true);
+      quit();
       game.srv.hit = k;
       store();
       const o = game.serve(k);
@@ -11872,15 +12004,11 @@ function serveMeter() {
     };
     // nothing counts until the marker moves, so a double tap on Play ball can't serve for you
     const hit = () => {
-      if (end || $('ov').className || _p() < t0) return;
+      if (end || $('ov').className || run < 0) return;
       finish(game.serveZone(x));
     };
     const key = v => {
-      if (!e.isConnected) {
-        removeEventListener('keydown', key, true);
-        removeEventListener('keyup', key, true);
-        return;
-      }
+      if (!e.isConnected) return;
       if ((v.key !== ' ' && v.key !== 'Enter') || $('ov').className) return;
       const a = document.activeElement;
       if (a && a.tagName === 'BUTTON' && a.id !== 'sgo') return;
@@ -11891,11 +12019,7 @@ function serveMeter() {
     };
     addEventListener('keydown', key, true);
     addEventListener('keyup', key, true);
-    ui.finishMeter = () => {
-      if (!end && e.isConnected) {
-        finish(card ? game.plainZone() : 'safe');
-      }
-    };
+    ui.finishMeter = settle;
     // hit on the way down, not on release. A click with no pointer behind it comes from a screen reader
     $('sgo').onpointerdown = v => {
       if (!v.button) {
@@ -11984,9 +12108,12 @@ function sweep(id) {
       e.style.left = Math.max(w, Math.min(courtStage.w - w, hx)) + 'px';
       e.style.top = Math.max(e.offsetHeight + 6, Math.min(courtStage.h - 8, hy - 8)) + 'px';
     };
+    const settle = () => finish('clean');
     const quit = () => {
       end = true;
-      ui.finishMeter = null;
+      if (ui.finishMeter === settle) {
+        ui.finishMeter = null;
+      }
       removeEventListener('pointerdown', tap, true);
       for (const k of ['keydown', 'keyup']) {
         removeEventListener(k, key, true);
@@ -12052,7 +12179,7 @@ function sweep(id) {
       if (!first && f >= 1) return finish(swingZone(id, 1, lo));
       requestAnimationFrame(draw);
     };
-    ui.finishMeter = () => finish('clean');
+    ui.finishMeter = settle;
     addEventListener('pointerdown', tap, true);
     for (const k of ['keydown', 'keyup']) {
       addEventListener(k, key, true);
@@ -12757,17 +12884,17 @@ function tutor() {
       learned(game.move.tag, tutState.keep);
     }
     tutState.k = k;
-    b.innerHTML = `${fuzzy()}<span>${txt}</span><div>${s && s.act === 'next' ? '<button class="btn" id="tn">Next</button>' : ''}<button class="sk" id="ts">Skip</button></div>`;
+    b.innerHTML = `${fuzzy()}<span>${txt}</span><div>${s && s.act === 'next' ? '<button class="btn" id="tn">Next</button>' : ''}${tutState.keep?.stage === 'new' && game.drill === 1 ? '' : '<button class="sk" id="ts">Skip</button>'}</div>`;
     if ($('tn')) {
       $('tn').onclick = () => {
         tutState.seen++;
         beep(660, 0.05);
       };
     }
-    $('ts').onclick = () => {
+    on('ts', () => {
       tutState.after = tutState.skip;
       endDrill();
-    };
+    });
   }
   if (!s || !s.el) {
     a.style.background = '#0000';
@@ -14403,7 +14530,7 @@ function callGran() {
     pan(
       `<h2>Call Grandma</h2>${talk('gran', 'idle', '', n ? 'Oh good, dear. Something is buzzing again.' : fee ? 'Are you calling about the money, dear?' : 'You’re all paid up, dear. I checked twice.', '#e8d6f4')}`
         + sums.map((x, i) => `<button class="fr evc" id="p${i}"><b>Pay $${x}</b>${x === all ? 'That settles the whole Tab.' : x === left ? `That pays off ${fee.n}.` : `Every dollar you have, towards ${fee.n}.`} ${lunch}</button>`).join('')
-        + (n ? `<button class="fr evc" id="hn"><b>Deal with the ${NESTS[n].n}</b>A side mission in her yard. Losing it costs nothing.</button>` : '')
+        + (n ? `<button class="fr evc" id="hn"><b>Deal with the ${NESTS[n].n}</b>A fight in her yard. It has to come down before your next cup.</button>` : '')
         + `<button class="fr evc" id="hi"><b>Just say hi</b>${lunch}</button><div class="acts"><button class="btn alt" id="bk">Back</button></div>`
     )
   );
@@ -14728,7 +14855,7 @@ function sideQuest(next, call) {
   if (!k) return next();
   const n = NESTS[k];
   const bonus = !early ? `$${NESTPAY} ${tabLv(game.tab) < TAB.length ? 'off Grandma’s Tab' : 'from Grandma'}` : '+1 Endurance for your next tournament';
-  // from the pre-cup stop, going there is your pick
+  // from the pre-cup stop, going there is your pick. There is no way past a nest: it waits here until you fight it
   const go = () => {
     if (game.stopDue && call) {
       if (!game.phoneNest()) return;
@@ -14744,17 +14871,11 @@ function sideQuest(next, call) {
     ov(
       pan(
         `<h2>${NESTSAY[k].t}</h2>${talk(n.id, 'idle', '', 'Bzzzzzzzz.', '#cdeed0')}<p><b>${n.n}.</b> ${n.rule}</p><p>`
-          + `<b>Side mission.</b> Knock it down to win ${game.items.length < SLOTS ? '1 random Sideline Bag item' : bonus}. Losing or skipping costs nothing.</p>`
-          + `<div class="acts"><button class="btn" id="go">Knock it down</button>`
-          + `<button class="btn alt" id="ny">${early ? 'Skip' : 'Not now'}</button></div>`
+          + `<b>Nest battle.</b> Knock it down to win ${game.items.length < SLOTS ? '1 random Sideline Bag item' : bonus}. Losing costs no Endurance, but it has to come down before your next cup.</p>`
+          + `<div class="acts"><button class="btn" id="go">Knock it down</button></div>`
       )
     );
     onw('go', go);
-    onw('ny', () => {
-      game.skipSide();
-      store();
-      next();
-    });
   };
   scene(n.id, show);
 }
@@ -14790,9 +14911,10 @@ function sideEnd(w) {
     pan(
       `<h2>${w ? 'Nest down!' : 'The nest wins this one'}</h2>`
         + `${talk(face, w ? 'up' : 'idle', w ? 'happy' : 'sad', w ? s.win : s.lose, '#ffb35c')}`
-        + `${w ? got[p.kind]() : '<p>You didn’t lose any Endurance.</p>'}`
-        + `<div class="acts"><button class="btn" id="go">Continue</button>`
-        + `${w ? '' : '<button class="btn alt" id="ag">Try again</button>'}</div>`
+        + `${w ? got[p.kind]() : '<p>You didn’t lose any Endurance. The nest is still up.</p>'}`
+        // on the road you may go and change your racket first. Right after a trophy there is nowhere else to go
+        + `<div class="acts">${w ? '' : '<button class="btn" id="ag">Try again</button>'}`
+        + `${w ? '<button class="btn" id="go">Continue</button>' : from === 'trophy' ? '' : `<button class="btn alt" id="go">${from === 'hub' ? 'To the hub' : 'Back to the Badge Map'}</button>`}</div>`
     ),
     'late'
   );
@@ -14954,7 +15076,7 @@ const pinState = t =>
 
 // The eighth badge and the end of the road stay a secret until you have been told
 const pinName = t =>
-  t === HIVE && !game.seen.includes('nest_sting') ? '???' : t === MANOR && !game.seen.includes('road') ? 'Champions Rd' : TIERS[t].s;
+  t === HIVE && !game.seen.includes('nest_sting') ? '???' : t === MANOR && game.badges < 8 ? '????' : t === MANOR && !game.seen.includes('road') ? 'Champions Rd' : TIERS[t].s;
 
 const pinNow = () =>
   game.stage !== 'tour'
@@ -14976,7 +15098,7 @@ const worldMap = () => {
         const s = pinState(t);
         const n = pinName(t);
         const art = s === 'lock' ? '<u></u>' : `<img src="${t === MANOR ? kitArt('gongb') : badgeArt(t)}" alt="">`;
-        return `<button class="pin p-${s}" id="pn${t}" style="left:${PINS[t][0]}%;top:${PINS[t][1]}%" aria-label="${n === '???' ? 'Unknown venue' : TIERS[t].n}, ${{ won: 'won', now: 'you are here', open: 'open', lock: 'locked' }[s]}">${art}<span>${n}</span></button>`;
+        return `<button class="pin p-${s}" id="pn${t}" style="left:${PINS[t][0]}%;top:${PINS[t][1]}%" aria-label="${n.startsWith('???') ? 'Unknown venue' : TIERS[t].n}, ${{ won: 'won', now: 'you are here', open: 'open', lock: 'locked' }[s]}">${art}<span>${n}</span></button>`;
       })
       .join('')
     + '</div><div id="node"></div>'
@@ -14989,12 +15111,12 @@ const pips = n => `<span class="dif" role="img" aria-label="${n} of 5">${[1, 2, 
 const nodeCard = t => {
   const s = pinState(t);
   const T = TIERS[t];
-  const say = x => `<div class="node"><b class="nn">${pinName(t) === '???' ? '???' : pinName(t) === T.s ? T.n : 'Champions Road'}</b><p>${x}</p></div>`;
+  const say = x => `<div class="node"><b class="nn">${pinName(t).startsWith('???') ? pinName(t) : pinName(t) === T.s ? T.n : 'Champions Road'}</b><p>${x}</p></div>`;
   if (t === HIVE) {
     if (s === 'lock') return say('Nobody on tour will say where this one is.');
     if (!game.seen.includes('nest_sting')) return say('One stray hornet followed you home, and it looks angry.') + (game.stage === 'tour' ? '<button class="btn wide" id="sting">Look closer</button>' : '');
   }
-  if (t === MANOR && s === 'lock') return say('Eight badges open this road. Nobody will say what’s at the end of it.');
+  if (t === MANOR && s === 'lock') return say('Win all 8 cups first. Until then, nobody will say a word about this one.');
   const f = game.rival(game.rounds(t) - 1, t);
   const veil = t === MANOR && !game.seen.includes(sid(MANOR, 'm3'));
   const [a, b] = game.payRange(t);
@@ -15015,6 +15137,8 @@ const nodeCard = t => {
     + (hot
       ? t === HIVE
         ? '<button class="btn wide" id="sting">Get stung again</button>'
+        : game.nestUp
+          ? '<button class="btn wide" id="ent">Hornets first: go to Grandma’s</button>'
         : `<button class="btn wide" id="ent" ${game.cash < fee ? 'disabled' : ''}>${game.cash < fee ? `You need $${fee}` : `${game.badge(t) ? 'Defend this badge' : 'Go there'}${fee ? ` for $${fee}` : ''}`}</button>`
           + (game.cash < fee ? '<p class="sx">Short on cash? Defend a badge with free entry to earn the fee.</p>' : '')
       : '')
@@ -15041,6 +15165,7 @@ function openMap() {
 
 // Pay the fee, arrive, then make your stop
 function goTo(t) {
+  if (game.stage === 'tour' && game.nestUp) return sideQuest(calendar);
   if (!game.enter(t)) return;
   note = '';
   beat = '';
@@ -15126,7 +15251,7 @@ function payday() {
     note = '';
     store();
     // a nest you haven't heard about yet: Grandma calls right away
-    news(() => (game.nestUp && !game.seen.includes(NESTS[game.nestUp].id) ? sideQuest(calendar) : calendar()));
+    news(() => (game.nestUp ? sideQuest(calendar) : calendar()));
   };
   onw('go', () => (game.clinic ? servePick(out) : out()));
 }
@@ -15283,6 +15408,8 @@ ${from(2, `<h3>Status cards${L(2)}</h3>` + `<p>Some rival shots put a Status car
     $('htim').textContent = `Timing: ${auto ? 'Auto' : 'On'}`;
   };
   on('bk', back);
+  // not on the Timing button, where Space in the middle of a serve would switch it to Auto
+  $('bk').focus({ preventScroll: true });
 }
 
 /* ---------- input ---------- */
@@ -15473,6 +15600,7 @@ $('pile').onclick = () => {
 };
 $('bhelp').onclick = () => {
   if (!tutState) {
+    letGo();
     help(shut);
   }
 };
