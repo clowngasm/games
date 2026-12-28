@@ -1,6 +1,6 @@
 # Court Break
 
-A tennis roguelike deckbuilder. It is one HTML file with no build step and nothing to install: open `court-break.html` in a browser. It saves your career in that browser.
+A tennis roguelike deckbuilder. It is one HTML file with no build step and nothing to install: [play it here](https://clowngasm.github.io/games/court-break/), or open `index.html` in a browser. It saves your career in that browser.
 
 ## Controls
 
