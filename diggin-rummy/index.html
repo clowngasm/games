@@ -223,6 +223,14 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 #tt::after{content:"";position:absolute;left:var(--x);border:11px solid transparent;margin-left:-11px}#tt.up::after{bottom:-20px;border-top-color:var(--cream)}#tt.down::after{top:-20px;border-bottom-color:var(--cream)}
 #ttring{position:fixed;z-index:129;border-radius:16px;pointer-events:none;box-shadow:0 0 0 4px #ffe27a,0 0 18px 6px #ffe27a88;animation:ttr .6s infinite alternate}@keyframes ttr{to{box-shadow:0 0 0 7px #ffe27a,0 0 24px 10px #ffe27a66}}
 .sws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px 10px;font:17px var(--disp);min-height:48px;padding:7px 4px;border-radius:13px;background:#ecd5ab;color:#3b1c0e}.sw i{position:relative;width:50px;height:28px;border-radius:14px;background:#b9a48a}.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}.sw[aria-checked=true] i{background:#2f8f5b}.sw[aria-checked=true] i::after{transform:translateX(22px)}
+/* Jeli mode: undo, level picker and boss taps */
+#jbar{grid-area:re;justify-self:end;align-self:center;display:flex;gap:6px}.JELI #relics{margin-right:154px}#jbar[hidden],#poke[hidden]{display:none}#jbar button{min-width:44px;height:44px;padding:0 9px;border-radius:14px;background:#2a120ce6;color:#ffd9ee;box-shadow:0 0 0 2px #ff9fd0a0;display:flex;align-items:center;justify-content:center;gap:6px;font:16px/1 var(--disp)}#jbar svg{width:24px;height:24px}#jbar span{display:none}#jbar button:disabled{opacity:.45}#jbar button:active:not(:disabled){transform:translateY(2px)}
+#pen button.none,#pen button.mini{flex:none}@media(max-width:480px){#pen[data-n="4"]{gap:2px}#pen[data-n="4"] button{width:22px}}@media(max-width:350px){#pen[data-n="4"] button{width:18.5px;font-size:15px}}
+#poke{position:absolute;z-index:2;display:flex;align-items:flex-end;justify-content:center;border-radius:22px}#poke b{flex:none;background:#ff7fbf;color:#3b0f26;border-radius:12px;padding:5px 10px;font-size:15px;line-height:1;white-space:nowrap;box-shadow:0 2px 0 #8a2a5c;margin-bottom:3px}#poke:active b{transform:translateY(2px);box-shadow:none}
+.row.jrow{margin-top:10px}.jrow .btn{white-space:nowrap;padding-inline:8px}#jov{z-index:210}#jov .box{width:min(460px,100%)}#jov p{margin:0 0 12px;font-size:16px}#jin{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin-top:12px}#jin button{height:54px;border-radius:13px;background:var(--cream);color:#3b1c0e;font:22px/1 var(--disp);display:flex;align-items:center;justify-content:center;gap:3px}#jin svg{width:30px;height:32px}
+#jbadge{position:absolute;left:10px;bottom:10px;background:#ff7fbf;color:#3b0f26;border-radius:14px;padding:8px 12px;font:17px/1 var(--disp);box-shadow:0 3px 0 #8a2a5c;animation:tipin .3s both}#jbadge[hidden]{display:none}
+@media(min-width:820px) and (min-height:521px) and (min-aspect-ratio:1/1){#jbar span{display:block}.JELI #relics{margin-right:290px}}
+@media(max-height:520px) and (orientation:landscape){#jbar button{height:36px}}
 /* title, story and transitions */
 #stage{position:fixed;inset:0;z-index:200;overflow:hidden;background:#1a0d08;cursor:pointer}#stage[hidden]{display:none}#stage canvas{position:absolute;inset:0;width:100%;height:100%}
 #logo{position:absolute;left:0;right:0;top:max(3.5vh,14px);text-align:center;font:clamp(64px,min(21vw,17vh),150px)/.82 var(--disp);color:#ffc53d;-webkit-text-stroke:0;text-shadow:0 2px 0 #fff2c4,0 4px 0 #d9851a,0 8px 0 #7a3a10,0 12px 0 #3b170a,0 18px 24px #0008}
@@ -272,7 +280,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <button class="badge" id="mute" aria-label="Sound"></button>
  </header>
  <section id="shaft" aria-label="The shaft"><canvas id="cv"></canvas>
-  <div id="cols"></div><button id="trait" hidden></button><div id="banner" aria-live="polite"></div><div id="lcard"></div><div id="tally" hidden></div>
+  <div id="cols"></div><button id="trait" hidden></button><button id="poke" hidden><b>Tap! -2%</b></button><div id="banner" aria-live="polite"></div><div id="lcard"></div><div id="tally" hidden></div>
   <button id="surface" hidden></button>
  </section>
  <section id="table" aria-label="The card table">
@@ -281,7 +289,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <div id="hand"></div>
   <div id="piles"><button class="pile" id="deck" aria-label="Draw from deck"></button><button class="pile" id="disc" aria-label="Drop pile"></button><div id="pen"></div></div>
   <button id="dig"></button>
-  <div id="relics"></div>
+  <div id="relics"></div><div id="jbar" hidden><button data-j="peek" id="jpeek" aria-label="Peek at the next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 12Q12-1 22.500 12 12 25 1.500 12Z"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg><span>Peek</span></button><button data-j="undo" id="jundo" aria-label="Undo last move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 4 9l5 5M4 9h10a5 5 0 0 1 0 11h-4"/></svg><span>Undo</span></button><button data-j="levels" id="jretry" aria-label="Retry a level"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.500-5.400M18 2v5h-5"/></svg><span>Retry</span></button></div>
  </section>
 </main>
 <div id="peek" role="tooltip" hidden></div>
@@ -301,7 +309,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <li><b>Barking:</b> leftovers also make the dog bark, which breaks rocks. More than 10 points of leftovers makes a bigger bark.</li>
   <li><b>No leftovers at all</b> means a double dig, and hidden gems sparkle.</li>
   <li><b>New Match:</b> every extra Match you make in a dig gives 2 more draws.</li>
-  <li><b>The pen</b> holds 3 cards for any later dig. Tap one to play it without using a draw, then drop a card. With 11 cards, drop one first, or swap. Cards you dig up go there.</li>
+  <li><b>The pen</b> holds <span id="penn">3</span> cards for any later dig. Tap one to play it without using a draw, then drop a card. With 11 cards, drop one first, or swap. Cards you dig up go there.</li>
   <li><b>View deck:</b> the button with two cards shows where all 52 cards are.</li>
   <li><b>Signs:</b> matched cards that fit a column's sign dig double there. The star sign likes painted cards.</li>
   <li><b>Golden cards</b> dig double. <b>Rainbow cards</b> fit any suit. Paint lasts all run. You can have 8 rainbow cards. After that, new ones turn golden.</li>
@@ -318,12 +326,13 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
  </ul></details>
  <div class="row"><button class="btn" id="helpok">Got it</button><button class="btn alt" id="coll">Collection</button><button class="btn alt" id="school">Puppy School</button><button class="btn alt" id="replay">Story</button><button class="btn alt" id="restart">Restart run</button></div>
 </aside>
-<div id="stage" hidden><canvas id="sc"></canvas><h1 id="logo" aria-label="Diggin' Rummy"></h1><div id="menu"></div><div id="cap" aria-live="polite"></div><button id="skipstory">Skip</button></div><div id="iris" hidden></div>
+<div id="stage" hidden><canvas id="sc"></canvas><h1 id="logo" aria-label="Diggin' Rummy"></h1><div id="menu"></div><div id="jbadge" role="status" hidden></div><div id="cap" aria-live="polite"></div><button id="skipstory">Skip</button></div><div id="iris" hidden></div>
 <div id="ring" hidden></div><div id="teach" role="dialog" aria-label="Puppy School" aria-live="polite" hidden></div>
 <div class="ov" id="grad" hidden><div class="box" role="dialog" aria-label="Puppy School finished" id="gradin"></div></div>
 <div id="tip" hidden></div>
 <div id="ttring" hidden></div><div id="tt" role="status" hidden><span></span><p></p><div><button class="btn" id="ttok">OK</button><button id="ttoff">Turn off tips</button></div></div>
 <div class="ov" id="collov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="collh"><div class="row dhead"><h2 id="collh" class="grow">Collection</h2><button class="btn" id="collx">Close</button></div><div id="collin"></div><p id="collsay" aria-live="polite"></p></div></div>
+<div class="ov" id="jov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="jh"><div class="row dhead"><h2 id="jh" class="grow">Retry a level</h2><button class="btn" data-j="close">Close</button></div><p>You get back what you had when it began, and a new shaft to dig.</p><button class="btn" style="width:100%" data-j="again" id="jagain"></button><div id="jin"></div></div></div>
 <div class="ov" id="deckov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="deckh"><div class="row dhead"><h2 id="deckh" class="grow">Your 52 cards</h2><button class="btn" id="deckx">Close</button></div><div id="deckin"></div></div></div>
 <div class="ov" id="shop" hidden><div class="box" role="dialog" aria-label="Kennel Shop"><div class="awn"></div><div id="shopin"></div></div></div>
 <div class="ov" id="over" hidden><div class="box" role="dialog" aria-label="Run over" style="width:min(440px,100%);text-align:center" id="overin"></div></div>
@@ -341,7 +350,8 @@ const fmt=n=>n>=10000?(n/1000).toFixed(n<100000?1:0)+'k':String(Math.round(n));
 // CARD_CHIPS: chips per melded card (plus its rank). BARK: blast damage per Deadwood point.
 const toughness=st=>FIRM*(st>2?1:st>1?.85:.45)*TOUGH**(st-1), hpFor=(type,st)=>Math.round(SOIL[type].hp*toughness(st)*(isBoss(st)?BOSS_SOIL:1));
 let FIRM=12.5, TOUGH=1.235, BOSS_SOIL=.6; // soil at level 1, how fast it hardens per level, and softer soil above a boss
-const MATCH_DRAWS=2, BONES_PER_TRICK=3, PEN=3, MAX_TRICK=5;
+const MATCH_DRAWS=2, BONES_PER_TRICK=3, MAX_TRICK=5;
+let PEN=3; // 4 in Jeli mode
 const LOOT={bone:{name:'Bone',v:0},card:{name:'Buried card',v:0},ore:{name:'Gold ore',v:10},nugget:{name:'Gold nugget',v:25},topaz:{name:'Topaz',v:20},sapphire:{name:'Sapphire',v:30},ruby:{name:'Ruby',v:50},duck:{name:'Quackers',v:25}};
 const SPARE_DRAW_BONUS=1, FLOOR_BONUS=10;
 const quotaFor=s=>s===1?120:Math.round((140+s*18)/10)*10, goalRowFor=s=>isBoss(s)?99:10+stepOf(s);
@@ -512,11 +522,13 @@ let tut=null,schooled=false; // tut = current Puppy School step, null in a norma
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 
 function newRun(){
+ undos=[];
  S={v:5,cap:RAIN_MAX,brushes:0,rolls:0,made:{},tricks:{},golden:[],rainbow:[],pen:[],grow:{},help:{},paid:{},swap:null,bones:1,pending:0,sort:S?.sort||'rank',state:'GAME_OVER',stratum:1,gold:0,relics:[],stats:{earned:0,best:0,gems:0,gins:0},endless:false};
  startStratum();
 }
 function startStratum(){
- S.earned=0;S.depth=0;S.floor=false;S.badge=shuffle([0,1,2,3,4]);S.lastTrait=S.trait;S.trait=pickTrait();S.extraTrait=S.endless&&S.trait?pickTrait():null;S.flagCol=null;S.cleared=false;S.gift=false;S.last=null;S.divesLeft=S.divesMax=fire('onLevelStart',{digs:DIVES}).digs;
+ recordStart();
+ S.peeked=false;S.earned=0;S.depth=0;S.floor=false;S.badge=shuffle([0,1,2,3,4]);S.lastTrait=S.trait;S.trait=pickTrait();S.extraTrait=S.endless&&S.trait?pickTrait():null;S.flagCol=null;S.cleared=false;S.gift=false;S.last=null;S.divesLeft=S.divesMax=fire('onLevelStart',{digs:DIVES}).digs;
  S.boss=isBoss(S.stratum)&&tut==null?{hp:0,max:0,turn:0}:null;if(S.boss)S.boss.hp=S.boss.max=Math.round(bossOf(S.stratum).hp*toughness(S.stratum)*(S.endless?1.200:1)),S.divesLeft=S.divesMax=S.divesMax+(bossOf(S.stratum).digs||0);
  S.grid=makeGrid(S.stratum);fire('onGrid',{grid:S.grid});startDive();
 }
@@ -525,9 +537,9 @@ function deal(){let e;const away=new Set([...S.pen,...S.grid.flat().filter(t=>t.
 function startDive(){
  if(S.boss){S.boss.used=0;const o=S.boss.spot;do S.boss.spot=rnd(COLS);while(S.boss.spot===o)}
  drawFrom='deal'; setState('PLAYING');
- const x=fire('onDiveStart',{lantern:BASE_LANTERN});
+ const x=fire('onDiveStart',{lantern:BASE_LANTERN+(jeli&&tut==null?JELI_DRAWS:0)});
  S.lantern=S.lanternMax=x.lantern;deal();
- S.sel=null;S.fresh=null;S.auto=true;S.haul={};S.cave=false;S.lost=0;S.bonus=0;S.risk=false;S.offers=null;S.trickOffers=null;S.leaving=false;S.turns=0;S.fed=[];S.found=[];S.bought=false;S.sold=false;
+ S.peek=null;S.sel=null;S.fresh=null;S.auto=true;S.haul={};S.cave=false;S.lost=0;S.bonus=0;S.risk=false;S.offers=null;S.trickOffers=null;S.leaving=false;S.turns=0;S.fed=[];S.found=[];S.bought=false;S.sold=false;
  dog.col=dog.col??2;dog.row=-1;dog.dig=0;dog.jump=0;dog.climb=null;foe.calm=0;dirty=true;save();render();if(S.boss&&S.boss.turn>0&&(bossOf(S.stratum).hearts||twist()==='hide'))later(900,bossTip);
 }
 const quotaMet=(extra=0)=>S.boss?S.boss.hp<=0:S.earned+extra>=quotaFor(S.stratum)||S.depth>=goalRowFor(S.stratum);
@@ -645,7 +657,7 @@ function currentPlay(){
 /* ============================== ACTIONS ============================== */
 function draw(from){
  if(S.state!=='PLAYING'||S.hand.length>HAND||S.lantern<=0)return;
- drawFrom=from;const id=(from==='deck'?S.deck:S.discard).pop();if(id==null)return;
+ if(!(from==='deck'?S.deck:S.discard).length)return;mark();drawFrom=from;const id=(from==='deck'?S.deck:S.discard).pop();
  S.lantern--;if(S.boss)S.boss.used=(S.boss.used||0)+1;S.hand.push(id);S.fresh=id;S.sel=null;S.risk=false;sfx.snap();save();render();
 }
 /* The pen keeps up to three cards for any later dig. Tap a card in it to play it, or save one there instead of dropping it. */
@@ -657,12 +669,12 @@ function tapPen(i){
   if(S.sel==null){$('prompt').classList.remove('nudge');void $('prompt').offsetWidth;$('prompt').classList.add('nudge');sfx.tick();return tip(id==null?'Tap a card in your hand first. Then save it here.':`Drop a card first. Then tap the ${label(id)} to play it.`,true)}
   if(id==null)return discard(S.sel,true);
   // swap: the hand still has one card too many, so a drop comes next
-  const out=S.sel;$('tip').hidden=true;S.pen[i]=out;S.hand.splice(S.hand.indexOf(out),1,id);feedJar(id);S.auto=S.auto!==false;S.fresh=id;S.sel=null;S.risk=false;drawFrom='pen';sfx.gem(2);save();render();return}
+  mark();const out=S.sel;$('tip').hidden=true;S.pen[i]=out;S.hand.splice(S.hand.indexOf(out),1,id);feedJar(id);S.auto=S.auto!==false;S.fresh=id;S.sel=null;S.risk=false;drawFrom='pen';sfx.gem(2);save();render();return}
  if(id==null)return tip('Save a card here instead of dropping it. It waits for any later dig.',true);
- S.pen.splice(i,1);S.hand.push(id);feedJar(id);S.fresh=id;S.sel=null;S.risk=false;drawFrom='pen';sfx.gem(2);save();render();
+ mark();S.pen.splice(i,1);S.hand.push(id);feedJar(id);S.fresh=id;S.sel=null;S.risk=false;drawFrom='pen';sfx.gem(2);save();render();
 }
 function discard(id,keep){
- if(S.state!=='PLAYING'||S.hand.length<=HAND||id==null||keep&&S.pen.length>=PEN)return;$('tip').hidden=true;
+ if(S.state!=='PLAYING'||S.hand.length<=HAND||id==null||keep&&S.pen.length>=PEN)return;mark();$('tip').hidden=true;
  flyToPile(id,keep);S.hand.splice(S.hand.indexOf(id),1);(keep?S.pen:S.discard).push(id);S.sel=null;S.fresh=null;S.risk=false;sfx.snap(.8);
  const p=evaluate(S.hand);S.turns++;
  if(p.melds.length>S.matches){const n=(p.melds.length-S.matches)*MATCH_DRAWS;S.matches=p.melds.length;S.lantern+=n;if(tut==null){banner('New Match! +'+n+' draws');hearts(dog.col,-1,5);$('lan').classList.add('look')}sfx.gem(3)}
@@ -689,7 +701,7 @@ function pressDig(){
   for(let c=0;c<COLS;c++){let r=0;while(r<ROWS&&S.grid[r][c].hp<=0)r++;for(let k=r;k<Math.min(ROWS,r+3);k++)unhide(k,c)}}
  save();render();
 }
-function pickColumn(c){if(S.state!=='TARGET_COLUMN')return;const p=evaluate(S.hand);setState('ANIMATING_DIG');runDig(c,p)}
+function pickColumn(c){if(S.state!=='TARGET_COLUMN')return;mark();const p=evaluate(S.hand);setState('ANIMATING_DIG');runDig(c,p)}
 function unhide(r,c){const t=S.grid[r][c];if(t.hidden&&t.loot){t.hidden=false;dirty=true;burst(r,c,'#9fe3ff',8)}}
 
 let recall=false,digPower=0,token=0;
@@ -803,7 +815,7 @@ const rollToys=()=>{S.offers=shuffle(RELICS.filter(r=>!S.relics.includes(r.id)).
 // One paint offer per level. Showing other toys does not bring more paint.
 const rollPaint=()=>{const kind=rainFull()||Math.random()<.5?'gold':'rainbow',done=kind==='gold'?golden:rainbow;S.paint={kind,cards:shuffle([...Array(52).keys()].filter(c=>!done(c))).slice(0,3)}};
 const PAINT_PRICE=25;
-function buyPaint(id){const p=S.paint;if(!p||!p.cards.includes(id)||S.gold<paintCost())return;S.gold-=paintCost();S.brushes=(S.brushes||0)+1;paintCard(id,p.kind);S.paint={kind:p.kind,cards:[],did:id};sfx.gem(5);save();render()}
+function buyPaint(id){const p=S.paint;if(!p||!p.cards.includes(id)||S.gold<paintCost())return;mark();S.gold-=paintCost();S.brushes=(S.brushes||0)+1;paintCard(id,p.kind);S.paint={kind:p.kind,cards:[],did:id};sfx.gem(5);save();render()}
 /* An awake boss patches every hole, so each dig has to break through again. Grumble mixes in rock. */
 const patchType=r=>S.boss&&bossOf(S.stratum).id==='grumble'?r%2?'rock':'clay':r%2?'clay':'soft';
 function patch(){let k=0;for(let r=BOSS_ROW-1;r>=0;r--)for(let c=0;c<COLS;c++){const t=S.grid[r][c];if(t.hp>0)continue;
@@ -811,19 +823,20 @@ function patch(){let k=0;for(let r=BOSS_ROW-1;r>=0;r--)for(let c=0;c<COLS;c++){c
  if(k){sfx.dirt();dirty=true;foe.hurt=0;later(500,()=>banner(bossOf(S.stratum).id==='grumble'?'Patched with rock!':'Hole patched!'))}}
 function sellHaul(){if(S.sold)return;const v=haulValue();S.gold+=v;S.earned+=v;S.stats.earned+=v;S.sold=true;if(v)sfx.cash()}
 function rollTricks(){S.trickOffers=S.pending>0?shuffle(TRICKS.filter(t=>(S.tricks[t.id]||0)<MAX_TRICK).map(t=>t.id)).slice(0,3):null;if(S.trickOffers&&!S.trickOffers.length){S.pending=0;S.trickOffers=null}}
-function learn(id,el){if(!(S.pending>0)||!S.trickOffers.includes(id))return;celebrate(el,trickById(id));S.tricks[id]=(S.tricks[id]||0)+1;S.pending--;sfx.yip();rollTricks();save();render()}
+function learn(id,el){if(!(S.pending>0)||!S.trickOffers.includes(id))return;mark();celebrate(el,trickById(id));S.tricks[id]=(S.tricks[id]||0)+1;S.pending--;sfx.yip();rollTricks();save();render()}
 function nextLayer(){iris(()=>{S.stratum++;startStratum();keepBest();const w=worldOf(S.stratum),k=S.endless?'':isBoss(S.stratum)?'boss'+w:stepOf(S.stratum)===0?'open'+w:'';const go=()=>{clearHand();render();showLayer();bossTip()};STORY[k]?playStory(k,go):go()})}
 const resale=id=>Math.floor((S.paid[id]??relicById(id).price)/2);
 function forget(id){S.relics=S.relics.filter(x=>x!==id);delete S.help[id];delete S.grow[id];delete S.paid[id]}
 /* With a full pack, picking a toy first asks which one goes back. The money from the old toy counts toward the new one. */
 function buy(id,el,out){const r=relicById(id),c=S.gift?0:cost(r.price);if(S.relics.includes(id)||S.gold+(out?resale(out):S.relics.length>=MAX_RELICS?Math.max(...S.relics.map(resale)):0)<c)return;
  if(S.relics.length>=MAX_RELICS&&!out){S.swap=id;sfx.tick();return render()}
- if(out){S.gold+=resale(out);forget(out)}S.gold-=c;S.paid[id]=c||cost(r.price)/2;S.gift=false;S.swap=null;celebrate(el,r);S.relics.push(id);sfx.yip();save();render()}
+ mark();if(out){S.gold+=resale(out);forget(out)}S.gold-=c;S.paid[id]=c||cost(r.price)/2;S.gift=false;S.swap=null;celebrate(el,r);S.relics.push(id);sfx.yip();save();render()}
 const rollCost=()=>cost(10)*2**(S.rolls||0),paintCost=()=>cost(PAINT_PRICE+10*(S.brushes||0));
-function reroll(){if(S.gold<rollCost())return;S.gold-=rollCost();S.rolls=(S.rolls||0)+1;rollToys();sfx.whoosh();save();render()}
-function sellRelic(id){S.gold+=resale(id);forget(id);sfx.cash();save();render()}
+function reroll(){if(S.gold<rollCost())return;mark();S.gold-=rollCost();S.rolls=(S.rolls||0)+1;rollToys();sfx.whoosh();save();render()}
+function sellRelic(id){mark();S.gold+=resale(id);forget(id);sfx.cash();save();render()}
 function leaveShop(descend){
- if(S.leaving)return;if(!descend)return S.divesLeft>0&&!S.boss&&startDive();
+ if(S.leaving)return;if(!descend){if(S.divesLeft>0&&!S.boss){mark();startDive()}return}
+ if(irisBusy)return;mark();
  S.leaving=true;S.gold+=S.divesLeft*SPARE_DIVE_BONUS;nextLayer();
 }
 
@@ -888,7 +901,7 @@ function grouped(p){
 }
 const hiRow=()=>Math.max(0,...proj.map(q=>q.row));
 function render(){
- document.body.className=S.state+(tut!=null?' SCHOOL':'');
+ document.body.className=S.state+(tut!=null?' SCHOOL':'')+(jeli?' JELI':'');
  const st=S.state,playing=st==='PLAYING',p=shown=(st==='ANIMATING_DIG'&&S.play)||currentPlay();
  if(S.auto)S.hand=grouped(p);
  theme();
@@ -902,7 +915,7 @@ function render(){
  $('left').className=p.cave?'bad':'';
  $('left').innerHTML=`<span class="top"><span>Leftovers <b>${p.points}</b></span><span class="roof">${p.gin?'Double!':ROOF(p.cave)+(p.cave?'max '+p.max:'Safe!')}</span></span><span class="gauge"><em class="${p.gin?'on':''}">x2</em><span class="bar"><i style="width:${Math.min(100,p.points/(p.max*2.8)*100)}%"></i><u style="left:${100/2.8}%"></u></span></span>`;
  const over=S.hand.length>HAND;
- $('prompt').textContent=st==='TARGET_COLUMN'?'Where should we dig?':st==='ANIMATING_DIG'?'Dig dig dig!':!playing?'':
+ $('prompt').textContent=st==='TARGET_COLUMN'?'Where should we dig?':st==='ANIMATING_DIG'?S.boss?.hp===0?'You did it!':'Dig dig dig!':!playing?'':
   over?(S.sel!=null?tut!=null?`Drop the ${label(S.sel)} on the pile`:`Drop ${label(S.sel)}, or ${S.pen.length<PEN?'save':'swap'} it`:'Tap a card to drop'):
   S.lantern<=0?'No draws left. Dig!':S.sel!=null?'Tap where it should go':p.cave?(S.lantern<=3&&tut==null?`Get to ${p.max} or the roof falls!`:'Draw a card'):p.gin?'Zero leftovers! Dig!':tut!=null?'Draw or dig!':'Dig, or draw for more';
  // hand
@@ -929,7 +942,7 @@ function render(){
  if(S.fresh!=null)later(700,()=>{cardEls.forEach(e=>e.classList.remove('new'))});
  // piles + buttons
  const can=playing&&!over&&S.lantern>0;
- $('deck').disabled=!can;$('deck').className='pile'+(can?' hot':'');$('deck').innerHTML=`<svg viewBox="0 0 48 48"><path d="M10 20a6 6 0 1 1 7-7l18 18a6 6 0 1 1-7 7Z" fill="#fff2d8"/></svg><small>${can?'Draw':'Deck'}</small>`;
+ $('deck').disabled=!can;$('deck').className='pile'+(can?' hot':'');$('deck').innerHTML=`<svg viewBox="0 0 48 48"><path d="M10 20a6 6 0 1 1 7-7l18 18a6 6 0 1 1-7 7Z" fill="#fff2d8"/></svg><small>${can?'Draw':'Deck'}</small>`;if(S.peek!=null&&S.deck[S.deck.length-1]===S.peek&&playing){$('deck').innerHTML=`<span class="card ${paintOf(S.peek)}">${cardHTML(S.peek)}</span><small>${can?'Draw':'Next'}</small>`}$('deck').setAttribute('aria-label',S.peek!=null&&S.deck[S.deck.length-1]===S.peek&&playing?'Draw the '+label(S.peek)+' from the deck':'Draw from deck');
  const top=S.discard[S.discard.length-1];
  $('disc').disabled=!(can&&top!=null)&&!(playing&&over);$('disc').className='pile'+(playing&&(over?S.sel!=null:can&&top!=null)?' hot':'');
  $('disc').innerHTML=(top!=null?`<span class="card">${cardHTML(top)}</span>`:'')+`<small>${over?'Drop':can&&top!=null?'Take':'Pile'}</small>`;
@@ -942,7 +955,7 @@ function render(){
  // columns
  [...$('cols').children].forEach((b,c)=>{const q=proj[c],on=st==='TARGET_COLUMN',read=canReadSigns();b.tabIndex=on||read?0:-1;
   b.innerHTML=on?columnLabel(q,c):'';b.setAttribute('aria-label',read?`Column ${c+1} sign: ${LIKES[S.badge[c]]}`:`Dig column ${c+1}, down to row ${q?q.row:0}`)});
- renderShop();renderOver();teach();tipTick();
+ renderShop();renderOver();renderJeli();teach();tipTick();
 }
 const BONE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20a6 6 0 1 1 7-7l18 18a6 6 0 1 1-7 7Z" fill="#fff2d8" stroke="#6b4a2a" stroke-width="2"/></svg>';
 const FLAG='<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M4 1v17" stroke="#fff" stroke-width="2.500"/><path d="M5 1l13 5-13 5Z" fill="#ffd23e"/></svg>';
@@ -954,9 +967,9 @@ const columnLabel=(q,c)=>{const win=toFlag(q.row),floor=toFloor(q.row)&&!shown.c
 const paintOf=id=>(golden(id)?'golden ':'')+(rainbow(id)?'rainbow ':'');
 const miniCard=(id,attr='')=>`<button class="mini ${paintOf(id)}s${suit(id)}" ${attr} aria-label="${label(id)}"><b>${RANK[rank(id)]}</b>${SUIT[suit(id)]}</button>`;
 function renderPen(){const over=S.hand.length>HAND,play=S.state==='PLAYING',held=S.sel!=null,room=S.pen.length<PEN,e=$('pen');
- e.className=!play?'rest':over?held?'hot':'rest':S.pen.length?S.lantern<=0&&shown?.cave?'play help':'play':'';
+ e.dataset.n=tut!=null?3:Math.max(PEN,S.pen.length);e.className=!play?'rest':over?held?'hot':'rest':S.pen.length?S.lantern<=0&&shown?.cave?'play help':'play':'';
  e.dataset.l=!play||!over&&!S.pen.length||over&&!held?'Pen':!over?'Play':room?'Save':'Swap';
- e.innerHTML=[0,1,2].map(i=>S.pen[i]!=null?miniCard(S.pen[i],`data-pen="${i}"`):`<button class="none" data-pen="${i}" aria-label="Empty pen spot">+</button>`).join('')}
+ e.innerHTML=[...Array(tut!=null?3:Math.max(PEN,S.pen.length)).keys()].map(i=>S.pen[i]!=null?miniCard(S.pen[i],`data-pen="${i}"`):`<button class="none" data-pen="${i}" aria-label="Empty pen spot">+</button>`).join('')}
 const clearHand=()=>{cardEls.forEach(e=>e.remove());cardEls.clear();wasMatched=new Set();drawFrom='deal'};
 function flyToPile(id,keep){const e=cardEls.get(id);if(!e||reduced||!e.animate)return;const a=e.getBoundingClientRect(),b=$(keep?'pen':'disc').getBoundingClientRect(),g=e.cloneNode(true);g.className='card '+paintOf(id);g.style.cssText=`position:fixed;left:${a.left}px;top:${a.top}px;z-index:70;pointer-events:none`;document.body.append(g);
  g.animate([{transform:'none'},{transform:`translate(${(b.left-a.left)/2}px,${(b.top-a.top)/2-50}px) rotate(10deg)`},{transform:`translate(${b.left-a.left}px,${b.top-a.top}px) rotate(0)`}],{duration:260,easing:'ease-in'}).onfinish=()=>g.remove()}
@@ -1012,7 +1025,7 @@ function renderOver(){
  <h2>${S.won?'The burrow glows again!':'Nap time!'}</h2>
  <p style="font-size:17px">${S.won?'What a good dog, Pocky.':`Pocky got to level ${S.stratum} of ${WIN_STRATUM}${S.boss?`. ${bossOf(S.stratum).name} was tough!`:'.'} Try a new mix of tricks?`}</p>
  <p style="line-height:1.8">Total earned <b>$${S.stats.earned}</b><br>${S.won?`Deepest dig <b>${S.stats.best} rows</b><br>`:''}Treasures found <b>${S.stats.gems}</b></p>
- <div class="row"><button class="btn grow" data-a="new">${S.won?'New run':'Try again'}</button>${S.won?'<button class="btn alt grow" data-a="endless">Keep digging</button>':''}</div>`;
+ <div class="row"><button class="btn grow" data-a="new">${S.won||jeli?'New run':'Try again'}</button>${S.won?'<button class="btn alt grow" data-a="endless">Keep digging</button>':''}</div>`;
 }
 let banT,tipT;
 /* ============================== TOOLTIPS ==============================
@@ -1024,6 +1037,8 @@ const gemTile=()=>{const b=$('cv').getBoundingClientRect();for(const kind of['ru
 const signSpot=()=>{const b=$('cv').getBoundingClientRect(),z=Math.min(tw*.44,34);return{left:b.left+gx+2.5*tw-z/2,top:b.top+gy-z*.4,width:z,height:z}};
 const inHand=()=>S.state==='PLAYING'&&S.hand.length<=HAND,picking=()=>S.state==='SHOP'&&S.pending>0,shopping=()=>S.state==='SHOP'&&!S.pending;
 const TIPS=[
+ {id:'jeli',when:()=>jeli&&S.state==='PLAYING',at:'#jbar',say:()=>'Jeli mode! Peek at the next card once per level, undo a move, or retry any level.'},
+ {id:'jpoke',when:()=>canPoke(),at:'#poke',say:()=>`Tap ${bossOf(S.stratum).name}! Each tap takes away 2% health. You get ${POKES} taps a fight.`},
  {id:'goal2',when:()=>S.state==='PLAYING'&&!S.boss,at:'#quota',say:()=>`Fill this bar or reach the flag in ${S.divesMax||DIVES} digs. Spare digs pay $${SPARE_DIVE_BONUS} each!`},
  {id:'draw',when:()=>inHand()&&S.turns<1&&S.lantern>0,at:'#deck',say:()=>'Look for a Match: 3 of a number, or 3 in a row of one suit. Tap to draw!'},
  {id:'drop',when:()=>S.state==='PLAYING'&&S.hand.length>HAND&&S.sel==null,at:'#hand',say:()=>'Now tap a card you do not need.'},
@@ -1055,7 +1070,7 @@ function hideTip(){tipNow=null;$('tt').hidden=$('ttring').hidden=true}
 function doneTip(){if(tipNow){seen.push(tipNow.id);saveTips()}hideTip()}
 function tipTick(){
  if(!S)return;if(tipNow&&!scene&&!irisBusy&&!tipNow.when())doneTip();
- if(!tipsOn||scene||irisBusy||tut!=null||deckOpen()||collOpen()||!$('help').hidden||!$('grad').hidden||!$('tip').hidden||performance.now()<cardT||document.querySelector('.prize'))return tipNow&&hideTip();
+ if(!tipsOn||scene||irisBusy||tut!=null||deckOpen()||collOpen()||!$('jov').hidden||!$('help').hidden||!$('grad').hidden||!$('tip').hidden||performance.now()<cardT||document.querySelector('.prize'))return tipNow&&hideTip();
  const t=tipNow||TIPS.find(t=>!seen.includes(t.id)&&t.when());if(!t)return;
  const e=typeof t.at==='string'?document.querySelector(t.at):null,a=e?e.getBoundingClientRect():typeof t.at==='function'?t.at():null;if(!a||!a.width)return hideTip();
  const T=$('tt'),R=$('ttring');
@@ -1427,10 +1442,10 @@ function iris(cb){
  e.animate([big,nil],{duration:300,easing:'cubic-bezier(.3,.9,.5,1)',fill:'forwards'}).onfinish=a=>{try{cb()}finally{a.target.cancel();
   setTimeout(()=>{e.animate([nil,big],{duration:460,easing:'ease-in'}).onfinish=()=>{e.hidden=true;irisBusy=false}},60)}}
 }
-function openStage(k){scene=k;stage.hidden=false;$('banner').className='';for(const[id,s]of[['logo','title'],['menu','title'],['cap','story'],['skipstory','story']])$(id).hidden=k!==s;$('logo').style.display=k==='title'?'':'none';$('menu').style.display=k==='title'?'':'none';$('tip').hidden=true}
+function openStage(k){scene=k;$('jbadge').hidden=true;stage.hidden=false;$('banner').className='';for(const[id,s]of[['logo','title'],['menu','title'],['cap','story'],['skipstory','story']])$(id).hidden=k!==s;$('logo').style.display=k==='title'?'':'none';$('menu').style.display=k==='title'?'':'none';$('tip').hidden=true}
 function closeStage(){scene=null;stage.hidden=true;last=0}
 function showTitle(){
- openStage('title');let n=0;$('logo').innerHTML=["Diggin'",'Rummy'].map(w=>'<span>'+[...w].map(l=>`<i style="animation-delay:${n++*45}ms">${l}</i>`).join('')+'</span>').join('');
+ openStage('title');boneTaps=0;showBadge();let n=0;$('logo').innerHTML=["Diggin'",'Rummy'].map(w=>'<span>'+[...w].map(l=>`<i style="animation-delay:${n++*45}ms">${l}</i>`).join('')+'</span>').join('');
  const run=hasRun(),b=+(flag('-best')||0);
  $('menu').innerHTML=`<button class="btn" data-m="play">${run?'Continue':'Play'}</button><div class="two">${run?'<button class="btn alt" data-m="new">New adventure</button>':''}${Object.keys(found).length?'<button class="btn alt" data-m="coll">Collection</button>':''}</div>${b>1||flag('-won')?`<p>${flag('-won')?'★ Golden Bone found':'Best: level '+b}</p>`:''}`;
 }
@@ -1442,7 +1457,7 @@ function playStory(k,done){tale=STORY[k];taleDone=done;taleI=-1;openStage('story
 function turnPage(){taleI++;const p=tale[taleI];taleT=performance.now();const C=$('cap');C.className=p[0]==='boss'||p[0]==='pal'?'talk':'';C.innerHTML=(C.className?`<b>${BOSSES[p[3]].name}</b>`:'')+p[1]+(p[2]?`<br><button class="btn" style="margin-top:12px;width:100%">${p[2]}</button>`:taleI?'':'<small>Tap to turn the page</small>');C.style.animation='none';void C.offsetWidth;C.style.animation='';
  ({roll:()=>sfx.tick(),fall:()=>sfx.whoosh(),hero:()=>sfx.bark(),cold:()=>sfx.whoosh(),boss:()=>sfx.bonk(),open:()=>sfx.hop(),pal:()=>sfx.gem(4),found:()=>sfx.gem(2),scarf:()=>sfx.gem(5),party:()=>sfx.yip(),night:()=>sfx.gem(2)}[p[0]]||(()=>{}))()}
 function endStory(){iris(()=>{closeStage();const d=taleDone;taleDone=null;d&&d()})}
-stage.onclick=e=>{if(scene!=='story'||irisBusy)return;if(e.target.id==='skipstory')return endStory();if(performance.now()-taleT<350)return;sfx.snap();taleI<tale.length-1?turnPage():endStory()};
+stage.onclick=e=>{if(scene==='title')return tapBone(e);if(scene!=='story'||irisBusy)return;if(e.target.id==='skipstory')return endStory();if(performance.now()-taleT<350)return;sfx.snap();taleI<tale.length-1?turnPage():endStory()};
 
 /* Painted backdrops are drawn once per size and reused. */
 function back(kind,w,h,draw){const k=kind+w+'x'+h;if(!backs[k]){const e=document.createElement('canvas');e.width=w*DPR;e.height=h*DPR;const c=e.getContext('2d');c.scale(DPR,DPR);draw(c);backs={...(Object.keys(backs).length>5?{}:backs),[k]:e}}return backs[k]}
@@ -1479,7 +1494,7 @@ function paintStage(now){
  c.setTransform(DPR,0,0,DPR,0,0);const t=reduced?1500:now,T=reduced?9:Math.max(0,now-taleT)/1000,z=Math.min(w/390,h/620,1.900),put=e=>c.drawImage(e,0,0,w,h),dg=(x,y,s,a,o)=>drawDog(c,x,y-16*s,s,a,{t,...o}),bone=(x,y,s,a=0,G=1)=>{glow(c,x,y,s*(1.700+Math.sin(t/400)*.12),'255,205,90',.85*G);const im=whoImg.bone;if(im.naturalWidth){c.save();c.translate(x,y);c.rotate(a);c.drawImage(im,-s/2,-s*.5,s,s*1.040);c.restore()}};
  const k=scene==='title'?'title':tale[Math.max(0,taleI)][0];
  if(k==='title'){const gl=h*.55;put(back('night',w,h,c=>nightBack(c,w,h,gl)));const wide=w>h,bx0=wide?w*.8:w/2;
-  bone(bx0,h*(wide?.84:.92),88*z,Math.sin(t/900)*.12);
+  const by0=h*(wide?.84:.92),bt=now-boneT,wob=reduced?0:bt<420?Math.sin(bt/38)*.16*(1-bt/420):jeli?Math.sin(t/230)*.06:0;boneAt={x:bx0,y:by0,r:Math.max(40,50*z)};c.save();c.translate(bx0,by0);c.scale(1+wob,1-wob);bone(0,0,88*z,Math.sin(t/900)*.12);c.restore();
   if(wide)kennel(c,w*.15,gl,2*z);const s=2.100*z*(h<450?.8:1);const p=t%6400,hop=p>5200&&p<5900?Math.sin((p-5200)/700*Math.PI)*20*z:0;
   drawWho(c,'duck',w/2-(wide?170:125)*z,gl+3,44*z,t);drawWho(c,'pip',w/2+(wide?170:138)*z,gl+3,50*z,t);dg(w/2-8*z,gl-hop+2,s,0,{happy:1,mouth:hop?1:0,air:hop>0,eye:hop?'happy':0,head:Math.sin(t/1100)*.12})}
  const W3=tale&&scene!=='title'?tale[Math.max(0,taleI)][3]:0,big=(id,x,y,s,hop=0)=>drawWho(c,id,x,y,s,t,hop),heartsAt=(x,y,n)=>{for(let i=0;i<n;i++){const a=(t/1700+i/n)%1;c.globalAlpha=1-a;c.fillStyle=['#ff7d92','#ffb3bd','#ffe27a'][i%3];c.font=`${(20+i%3*7)*z}px sans-serif`;c.textAlign='center';c.fillText('♥\uFE0E',x+(i-n/2)*16*z+Math.sin(a*6+i)*8,y-a*h*.2)}c.globalAlpha=1};
@@ -1621,6 +1636,45 @@ const collOpen=()=>!$('collov').hidden;
 function toggleColl(on){if(on===collOpen()||on&&tut!=null)return;if(on){toggleHelp(false);paintColl()}$('collov').hidden=!on;$('tip').hidden=true;sfx.tick();(on?$('collx'):scene==='title'?$('menu').querySelector('[data-m=coll]'):$('howto'))?.focus({preventScroll:true})}
 $('coll').onclick=()=>toggleColl(true);$('collx').onclick=()=>toggleColl(false);$('collov').onclick=e=>{if(e.target===$('collov'))toggleColl(false)};
 
+/* ============================== JELI MODE ==============================
+   A secret helper mode. Tap the Golden Bone on the title screen 26 times to switch it on or off.
+   It adds undo, a retry for every level, 10 boss taps a fight that take 2% of full health each, one look at the
+   next card per level, 2 more draws per dig, and a fourth pen spot. */
+const BONE_TAPS=26,POKE=.02, POKES=10, JELI_DRAWS=2,MAX_UNDO=60;
+let jeli=false,boneTaps=0,boneT=-9e9,boneAt=null,undos=[],poking=false,starts={};
+try{jeli=localStorage.getItem(KEY+'-jeli')==='1';starts=JSON.parse(localStorage.getItem(KEY+'-levels'))||{}}catch(e){}
+const setPen=()=>{PEN=jeli?4:3;$('penn').textContent=PEN};setPen(); // a fourth card stays playable after Jeli mode is switched off
+function showBadge(text='Jeli mode'){const b=$('jbadge');b.hidden=!text||!jeli&&text==='Jeli mode';b.textContent=text}
+function tapBone(e){if(!boneAt||irisBusy||e.target.closest('button'))return;const b=stage.getBoundingClientRect();if(Math.hypot(e.clientX-b.left-boneAt.x,e.clientY-b.top-boneAt.y)>boneAt.r)return;
+ boneT=performance.now();sfx.step(Math.min(16,boneTaps>>1));if(++boneTaps<BONE_TAPS)return;
+ boneTaps=0;jeli=!jeli;undos=[];setPen();try{localStorage.setItem(KEY+'-jeli',jeli?'1':'0')}catch(e){}showBadge(jeli?'Jeli mode is on!':'Jeli mode is off');jeli?sfx.gem(5):sfx.whoosh();render()}
+/* What Pocky had when each level of this run began. Kept with Jeli mode off too, so it works for a run already underway. */
+const keepStarts=()=>{try{localStorage.setItem(KEY+'-levels',JSON.stringify(starts))}catch(e){}};
+function recordStart(){if(tut!=null)return;const{grid,deck,hand,discard,last,play,offers,trickOffers,boss,found,paint,...had}=S,n=S.stratum,k={};for(const i in starts)if(+i<n&&+i>n-40)k[i]=starts[i];k[n]=JSON.stringify(had);starts=k;keepStarts()}
+/* Called just before a move changes anything. */
+function mark(){poking=false;if(!jeli||tut!=null)return;undos.push({s:JSON.stringify(S),starts});if(undos.length>MAX_UNDO)undos.shift()}
+const calmNow=()=>jeli&&tut==null&&!scene&&!irisBusy&&S.state!=='ANIMATING_DIG';
+function standBy(){token++;recall=true;poking=false;Object.assign(dog,{row:-1,dig:0,jump:0,climb:null,bark:0,sad:0});cheer=0;foe.calm=0;$('banner').className='';$('tip').hidden=true;$('tally').hidden=true;dirty=true}
+function undo(){if(!calmNow()||!undos.length)return;const u=undos.pop(),n=S.stratum,seen=S.peeked;standBy();S=JSON.parse(u.s);if(S.stratum===n)S.peeked||=seen;starts=u.starts;keepStarts();if(S.state==='TARGET_COLUMN')S.state='PLAYING';S.sel=S.fresh=null;S.risk=S.leaving=false;drawFrom='discard';sfx.whoosh();save();render()}
+const canRetry=n=>n===S.stratum||!!starts[n];
+function retry(n){if(!calmNow()||!canRetry(n))return;$('jov').hidden=true;iris(()=>{mark();standBy();if(starts[n])S=JSON.parse(starts[n]);S.state='GAME_OVER';S.stratum=n;S.won=false;clearHand();startStratum();showLayer();bossTip()})}
+const pokesLeft=()=>POKES-(S.boss?.pokes||0),canPoke=()=>calmNow()&&S.state==='PLAYING'&&awake()&&pokesLeft()>0;
+/* The top card of the deck stays face up until it is drawn. */
+const canPeek=()=>jeli&&tut==null&&S.state==='PLAYING'&&!S.peeked&&S.deck.length>0;
+function peekDeck(){if(!calmNow()||!canPeek())return;S.peeked=true;S.peek=S.deck[S.deck.length-1];sfx.gem(2);save();render()}
+/* A row of taps counts as one move, so one undo takes it all back. */
+function poke(){if(!canPoke())return;if(!poking){mark();poking=true}const b=S.boss,was=twist(),x=foeX(),y=gy+BOSS_ROW*th,d=Math.min(b.hp,Math.ceil(b.max*POKE));b.hp-=d;b.pokes=(b.pokes||0)+1;foe.hurt=performance.now()+260;sfx.bonk();$('tip').hidden=true;floats.push({x:x+(Math.random()-.5)*tw,y:y+th*.6,t:'-'+fmt(d),col:'#ffb3dc',big:1,l:1});chips(x,y+th*1.500,24,7,'#ffb3dc',10);
+ if(b.hp>0){save();render();if(twist()!==was)bossTip();return}
+ S.play=currentPlay();S.spare=0;digPower=0;recall=true;foe.calm=cheer=performance.now()+2500;foe.calm-=2500;setState('ANIMATING_DIG');banner('You did it!');sfx.gem(5);hearts(2,BOSS_ROW,16);render();later(1300,endDig)}
+function openLevels(){if(!calmNow())return;const n=S.stratum;$('jagain').textContent=`Retry ${isBoss(n)?bossOf(n).name:'level '+n}`;$('jin').innerHTML=Object.keys(starts).map(Number).filter(i=>i<n).map(i=>`<button data-j="${i}" aria-label="Retry level ${i}${isBoss(i)?', '+bossOf(i).name:''}">${isBoss(i)?WHO[bossOf(i).id]:''}${i}</button>`).join('');$('jov').hidden=false;$('tip').hidden=true;sfx.tick();$('jagain').focus({preventScroll:true})}
+function renderJeli(){const on=jeli&&tut==null,st=S.state,bar=$('jbar'),p=$('poke');bar.hidden=!on;$('jpeek').disabled=!canPeek();$('jundo').disabled=!undos.length||st==='ANIMATING_DIG';$('jretry').disabled=st==='ANIMATING_DIG';
+ p.hidden=!(on&&st==='PLAYING'&&awake()&&pokesLeft()>0);if(!p.hidden){p.firstElementChild.textContent=`Tap! ${pokesLeft()} left`;const z=Math.max(72,Math.min(th*4.9,tw*(twist()==='hide'?2:3))),y=gy+BOSS_ROW*th-th*.4;p.style.cssText=`left:${Math.max(0,Math.min(W-z,foeX()-z/2))}px;width:${z}px;top:${y}px;height:${H-y-(framed?20:0)}px`;p.setAttribute('aria-label',`Tap ${bossOf(S.stratum).name} for 2% of its health, ${pokesLeft()} left`)}
+ if(!on)return;const u=`<button class="btn alt grow" data-j="undo" ${undos.length?'':'disabled'}>Undo</button>`;
+ if(st==='SHOP'){const f=$('shopin').querySelector('.foot'),h=`<div class="row jrow">${u}<button class="btn alt grow" data-j="levels">Retry a level</button></div>`;f?f.insertAdjacentHTML('beforebegin',h):$('shopin').insertAdjacentHTML('beforeend',h)}
+ if(st==='GAME_OVER')$('overin').lastElementChild.insertAdjacentHTML('beforebegin',`<div class="row jrow" style="margin-bottom:10px">${u}<button class="btn grow" data-j="again">Retry level ${S.stratum}</button></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(e.target===$('jov'))$('jov').hidden=true;if(!b||b.disabled)return;const j=b.dataset.j;j==='undo'?undo():j==='peek'?peekDeck():j==='levels'?openLevels():j==='again'?retry(S.stratum):j==='close'?$('jov').hidden=true:retry(+j)});
+$('poke').onclick=poke;
+
 /* ============================== INPUT ============================== */
 for(let c=0;c<COLS;c++){const b=document.createElement('button');b.onclick=()=>{hover=-1;canReadSigns()?tapSign(c):pickColumn(c)};b.onpointerenter=e=>{if(e.pointerType==='mouse')hover=c};b.onpointerleave=()=>hover=-1;b.onfocus=()=>{if(b.matches(':focus-visible'))hover=c};b.onblur=()=>hover=-1;$('cols').append(b)}
 $('deck').onclick=()=>draw('deck');
@@ -1638,7 +1692,7 @@ $('left').onclick=()=>{const p=shown;tip(p.gin?'No leftovers at all. That digs t
 $('relics').onclick=e=>{const b=e.target.closest('[data-r]');const t=e.target.closest('[data-t]');if(t){const k=trickById(t.dataset.t);tip(k.name+' level '+S.tricks[k.id]+': '+k.desc)}if(b){const r=relicById(b.dataset.r);tip(r.name+': '+r.desc)}if(e.target.closest('[data-bone]'))tip(`Every ${BONES_PER_TRICK} bones Pocky digs up teach a free trick.`,true)};
 $('shop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.a==='reroll')reroll();else if(d.learn)learn(d.learn,b.closest('.offer'));else if(d.paint)buyPaint(+d.paint);else if(d.out)buy(S.swap,b.closest('.toy'),d.out);else if(d.a==='keep'){S.swap=null;sfx.tick();render()}else if(d.buy)buy(d.buy,b.closest('.offer'));else if(d.sellr)sellRelic(d.sellr);else if(d.a)leaveShop(d.a==='descend')};
-$('over').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='new')iris(()=>{token++;newRun();showLayer()});if(a==='endless'&&!irisBusy){S.endless=true;S.won=false;iris(()=>{S.stratum++;startStratum();showLayer()})}};
+$('over').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='new')iris(()=>{token++;newRun();showLayer()});if(a==='endless'&&!irisBusy){mark();S.endless=true;S.won=false;iris(()=>{S.stratum++;startStratum();showLayer()})}};
 function toggleHelp(on=$('help').hidden){$('help').hidden=!on;$('howto').setAttribute('aria-expanded',on);$('restart').textContent='Restart run';$('restart').dataset.sure=''}
 $('howto').onclick=e=>{e.stopPropagation();toggleHelp()};$('helpok').onclick=()=>toggleHelp(false);
 $('restart').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to restart';return}toggleHelp(false);token++;recall=true;tut=null;HAND=10;newRun();dirty=true};
@@ -1670,7 +1724,7 @@ function peekAt(e){
   if(t.dataset.t){const k=trickById(t.dataset.t);return box(t,k.name,k.desc,'Level '+S.tricks[k.id])}
   return box(t,'Bones',`Every ${BONES_PER_TRICK} bones teach a free trick.`,S.bones+' of '+BONES_PER_TRICK)}
  if(t?.id==='trait'){const w=traits();return w.length?box(t,w.map(x=>x.name).join(' + '),w.map(x=>x.say).join(' ')):awake()?box(t,TWIST_NAME[twist()],bossOf(S.stratum).name+' '+TWISTS[twist()]):null}
- if(t?.id==='pen'){const l=t.dataset.l;return box(t,'The pen',l==='Play'?'Tap a card to play it. It does not use a draw.':l==='Save'?'Tap here to save the card you picked.':l==='Swap'?'Tap a pen card to trade it for the one you picked.':S.pen.length?'Drop a card first. Then you can play these.':'Save up to 3 cards here for any later dig.',S.pen.length+' of '+PEN)}
+ if(t?.id==='pen'){const l=t.dataset.l;return box(t,'The pen',l==='Play'?'Tap a card to play it. It does not use a draw.':l==='Save'?'Tap here to save the card you picked.':l==='Swap'?'Tap a pen card to trade it for the one you picked.':S.pen.length?'Drop a card first. Then you can play these.':'Save up to '+PEN+' cards here for any later dig.',S.pen.length+' of '+PEN)}
  if(e.target.closest?.('#shaft')&&S.badge&&!(dog.dig&&dog.row>=0)){const b=cv.getBoundingClientRect(),z=Math.min(tw*.44,34);for(let k=0;k<COLS;k++){const x=b.left+gx+(k+.5)*tw,y=b.top+gy+z*.12;if(Math.abs(e.clientX-x)<z*.75&&Math.abs(e.clientY-y)<z*.8)return signInfo(k)}}
  return null}
 function peek(e){if(e.pointerType!=='touch')showPeek(peekAt(e))}
@@ -1691,8 +1745,8 @@ addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pid)return;const d
  render()});
 addEventListener('pointercancel',()=>{if(drag){drag.el.classList.remove('drag');drag=null;render()}});
 $('hand').onclick=e=>{const el=e.target.closest('.card');if(el&&!noClick)tapCard(+el.dataset.id)};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||tut!=null)return;if(collOpen()){if(e.key==='Escape')toggleColl(false);return}if(deckOpen()){if(e.key==='Escape')toggleDeck(false);if(e.key==='Tab')e.preventDefault();return}if(e.key==='Escape'){if(!$('help').hidden)toggleHelp(false);else if(S.state==='TARGET_COLUMN')pressDig()}
- if(e.key==='d')draw('deck');if(e.key==='f')$('disc').click();if(e.key==='k')pressDig();if(e.key>='1'&&e.key<='5')pickColumn(+e.key-1)});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||tut!=null)return;if(!$('jov').hidden){if(e.key==='Escape')$('jov').hidden=true;return}if(collOpen()){if(e.key==='Escape')toggleColl(false);return}if(deckOpen()){if(e.key==='Escape')toggleDeck(false);if(e.key==='Tab')e.preventDefault();return}if(e.key==='Escape'){if(!$('help').hidden)toggleHelp(false);else if(S.state==='TARGET_COLUMN')pressDig()}
+ if(e.key==='u')undo();if(e.key==='d')draw('deck');if(e.key==='f')$('disc').click();if(e.key==='k')pressDig();if(e.key>='1'&&e.key<='5')pickColumn(+e.key-1)});
 
 // During Puppy School only the thing being taught can be tapped.
 for(const ev of['pointerdown','click'])document.addEventListener(ev,e=>{
