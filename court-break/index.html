@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Court Break</title>
-<meta name="claude:search" content="Court Break is a single-player roguelike tennis deckbuilder in the style of Slay the Spire, Golf Story and Pokémon. You take a cracked racket from Grandma’s attic on a deadpan world tour for eight trophies, from a run-down green court to clay, a neon dome, a snobby lawn club, a cruise ship and a night stadium. Play cards, aim at three lanes, time serves and big swings, counter shots, break shields, and pay off Grandma’s Tab with your prize money. Pick your own route on a trophy map, take odd jobs between cups and poke things on the sidelines. Pixel chibi players on angled, colourful courts.">
+<meta name="claude:search" content="Court Break is a single-player roguelike tennis deckbuilder in the style of Slay the Spire, Golf Story and Pokémon. You take a cracked racket from Grandma’s attic on a deadpan world tour for eight trophies, from a run-down green court to clay, a neon dome, a snobby lawn club, a cruise ship and a night stadium. Play cards, aim at three lanes, time serves and big swings, counter shots, break shields, and pay off Grandma’s Tab with your prize money. Pick your own route on a trophy map, visit each venue’s pro shop and poke the odd thing on the sidelines. Pixel chibi players on angled, colourful courts.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%231d2440' d='M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z'/%3E%3Cpath fill='%23e4f34a' d='M2 1h4v1h1v4H6v1H2V6H1V2h1z'/%3E%3Cpath fill='%23fff' d='M3 1h1v2H3v1H1V3h2zM5 4h2v1H5v2H4V5h1z'/%3E%3C/svg%3E">
 <!-- Fonts are embedded: file previews block web fonts. Jersey 10 and M PLUS Rounded 1c, SIL Open Font License -->
@@ -32,17 +32,12 @@ button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 #sb{flex:none;margin:0 3px;padding:4px 12px 5px;background:var(--ink);box-shadow:var(--rim);font:400 17px/1 var(--px)}
 #sb span,#sb b{display:block}#sb b{color:var(--ball);font:400 23px/1 var(--px);margin-top:2px}
 #hp{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-left:6px}
-#hp i{width:15px;height:15px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 2px var(--ink),inset -3px -3px 0 #a9bd1c}
-#hp i.x{background:#2c6474;box-shadow:0 0 0 2px var(--ink)}
 #hp span{width:100%;font:400 16px/1 var(--px)}
 #top .sp{flex:1}
 .ic{width:44px;height:44px;border:0;background:#17657b;color:#fff;font:400 21px var(--px);box-shadow:var(--pix)}
 /* court */
 #court{flex:1 1 0;min-height:150px;position:relative;overflow:hidden;box-shadow:0 0 0 3px var(--ink)}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-#intent{position:absolute;padding:5px 10px 6px;border:0;margin:0;text-align:left;font:500 13px/1.25 var(--tx);width:max-content;max-width:210px;transition:opacity .15s}
-#intent b{display:block;font:400 19px/1.1 var(--px)}
-#intent .v{display:flex;gap:10px;font:400 26px/1.15 var(--px)}
 #map .k{background:var(--ball);padding:2px 5px;margin:4px 0 4px -5px}#map .k.wrong{background:#ff9f3d}#map .wait{opacity:.45}#map .go{animation:goal .9s steps(2) infinite}@keyframes goal{50%{opacity:.55}}
 .pr{color:#d02f1f}.co{color:#1767d1}
 /* Guard is green everywhere: cards, court label, HP bar preview. Blue belongs to Backhand */
@@ -76,9 +71,8 @@ button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 /* boost */
 #bst{display:flex;align-items:center;gap:8px;min-height:44px;padding:3px 10px 7px;border:0;margin:3px;color:var(--ink);background:#ffd9a8;font:400 24px/1 var(--px);box-shadow:var(--pix),inset 0 -4px 0 #e0a05c}
 #bst:active{transform:translateY(3px)}#bst:disabled{background:#8fa3ad;box-shadow:var(--pix);cursor:default}
-#bst .t{display:flex;align-items:center;gap:8px}#bst{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}#bst small{font:500 12px/1 var(--tx);white-space:nowrap}
-/* nothing to spend yet: flat and dark, only the way to earn it stays bright */
-#bst.none{background:#1b5566;color:#86a9b4;box-shadow:0 0 0 3px #0a3541}#bst.none small{color:#dcecf0}#bst.none i{background:#0a3541;box-shadow:0 0 0 2px #4d7c8a}
+#bst .t{display:flex;align-items:center;gap:8px}#bst{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px}
+#bst.none{background:#1b5566;color:#86a9b4;box-shadow:0 0 0 3px #0a3541}#bst.none i{background:#0a3541;box-shadow:0 0 0 2px #4d7c8a}
 #bst.l1{background:#ffb23d;box-shadow:var(--pix),inset 0 -4px 0 #d17d0c}
 #bst.l2{background:#ff8a1f;box-shadow:var(--pix),inset 0 -4px 0 #b34d00,0 0 10px 3px #ff8a1f}
 #bst.l3{background:#ff5a3c;color:#fff;box-shadow:var(--pix),0 0 18px 7px #ff7a3c}
@@ -87,10 +81,8 @@ button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
 /* shot tags */
 .ctr{position:absolute;left:0;right:0;top:44px;z-index:1;background:#ffc91f;color:var(--ink);font:400 19px/20px var(--px);box-shadow:0 -2px 0 var(--ink),0 2px 0 var(--ink);}
 @keyframes ctr{50%{color:#ffee6b}}
-/* red: HP Damage right now, with the full hit in brackets while Shields hold it back. Dark tag: Shields this card cracks */
 .card .num small{font-size:.74em;color:#56607c;margin-left:3px}
 .card .num .up{color:#fff;background:#d02f1f;padding:0 5px}
-.card .crk{display:block;flex:none;width:max-content;align-self:center;padding:1px 6px 2px 5px;font-style:normal!important;background:var(--ink);color:#ffd35c;font:400 19px/1 var(--px);white-space:nowrap}
 .card .num.two{flex-direction:column;align-items:center;gap:1px;font-size:23px;line-height:.9}
 .pips{display:inline-flex;gap:5px;margin-left:7px;vertical-align:1px}.pips i{width:9px;height:9px;transform:rotate(45deg);background:#ffc22e;box-shadow:0 0 0 2px var(--ink),inset 2px 2px 0 #fff3b0;transition:background .2s}
 .pips i.x{background:#2b3350;box-shadow:0 0 0 2px var(--ink)}
@@ -143,11 +135,9 @@ em{font-style:normal;display:inline-block;font:400 18px/1 var(--px);padding:3px 
 @media(max-width:700px){.card.n6:not(.n7){margin:0 3px}.n6:not(.n7) .nm{font-size:15px}.n6:not(.n7) .num .pr:has(small) svg{display:none}.n6:not(.n7) .ctr{font-size:15px}.n6:not(.n7) .cost{width:23px;height:23px;line-height:23px;font-size:21px;left:-3px}}
 #ov .lock{padding-block:0}#ov .lock>div{padding-block:9px}#ov .lock>span{align-self:stretch;height:auto;min-height:142px;display:grid;align-items:center}
 @media(max-width:700px){#hand .nm:has(+.num.two){min-height:44px}#hand .num.two{font-size:19px;line-height:.85;padding:0;gap:0}}
-@media(max-width:380px){}
 @media(max-height:680px){#court{min-height:128px}}
 #court.short #map span{display:none}#court.short #map{padding:4px}#court.short #map svg{width:34px;height:58px}
 #bag .all{position:relative}#bag .all::after{content:attr(data-n);position:absolute;right:-7px;bottom:-7px;min-width:21px;font:400 19px/20px var(--px);background:var(--ball);box-shadow:0 0 0 2px var(--ink)}
-#hp.many i{width:13px;height:13px}
 .nm1{display:block;font:400 24px/1.1 var(--px);margin:10px 0 8px}#pn{display:block;width:calc(100% - 6px);margin:0 3px 4px;height:50px;border:0;border-radius:0;padding:0 14px;font:400 28px/1 var(--px);color:var(--ink);background:#eef6ff;user-select:text;-webkit-user-select:text}#pn:focus{outline:4px solid var(--ball);outline-offset:3px}#pn::placeholder{color:#66718c}
 .row.frm{grid-template-columns:64px 1fr}.row.frm .art{background:#2b8fa3;display:grid;place-items:center;overflow:hidden}.row.frm img{height:88px;image-rendering:pixelated;margin:4px 0}
 .row.pick{background:#f4ffb0!important;box-shadow:var(--pix),0 0 0 7px var(--ball)}
@@ -281,17 +271,17 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 #ov.late .pan{animation:rise .12s ease-out .1s both}
 /* pre-match on the live court */
 #meet,#vs{display:none}.meet #meet{display:grid;align-content:center;position:absolute;left:0;right:0;bottom:0;z-index:7;padding:10px 16px 16px;background:#0f4a5c;color:#fff}#meet p{margin:0 auto 8px;width:100%;max-width:560px;font-size:15px;line-height:1.35}#meet .acts{margin:8px auto 0;width:100%;max-width:560px}#meet .btn{color:var(--ink)}
-.meet #vs{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}.meet #map,.meet #bag,.meet #intent{display:none}#meet .snap,.low #vs .snap{display:none}.low #meet .snap{display:table;width:auto;margin:0 auto 10px 0;padding:6px 10px;background:var(--ink);font:400 20px/1.1 var(--px);white-space:nowrap}#vs .snap{position:absolute;right:9px;bottom:9px;margin:0;padding:6px 10px;background:var(--ink);color:#fff;font:400 20px/1.1 var(--px);white-space:nowrap;box-shadow:var(--rim)}
+.meet #vs{display:block;position:absolute;inset:0;z-index:4;pointer-events:none}.meet #map,.meet #bag{display:none}#meet .snap,.low #vs .snap{display:none}.low #meet .snap{display:table;width:auto;margin:0 auto 10px 0;padding:6px 10px;background:var(--ink);font:400 20px/1.1 var(--px);white-space:nowrap}#vs .snap{position:absolute;right:9px;bottom:9px;margin:0;padding:6px 10px;background:var(--ink);color:#fff;font:400 20px/1.1 var(--px);white-space:nowrap;box-shadow:var(--rim)}
 #bant{position:absolute;top:12px;max-width:min(210px,56%);padding:7px 11px;font:400 20px/1.1 var(--px);background:#fff;color:var(--ink);animation:rise .16s steps(4) .12s both}
 .intro{position:absolute;left:0;right:0;top:50%;z-index:6;transform:translateY(-50%);padding:9px;text-align:center;font:400 clamp(30px,8.5vw,52px)/1.05 var(--px);color:#fff;background:var(--ink);box-shadow:0 -4px 0 var(--ball),0 4px 0 var(--ball);pointer-events:none;animation:intro .62s steps(14) both}@keyframes intro{0%{clip-path:inset(-4px 100% -4px 0)}25%,75%{clip-path:inset(-4px 0 -4px 0)}100%{clip-path:inset(-4px 0 -4px 100%)}}
 .card .nm i{font-style:normal;white-space:nowrap}#hand .card .nm{font-size:var(--nf,18px)}
 /* One kit: 3px ink edge with notched corners, 4px lip, 4px drop shadow. Buttons sink 3px */
-.low #bant{font-size:16.5px;line-height:1;top:7px;padding:5px 8px}#intent,#map,#tip,#cs,#bant{box-shadow:var(--pix),inset 0 -4px 0 #d5deea,0 7px 0 #1d244059}#bag button{box-shadow:var(--pix),inset 0 -4px 0 #c4d3e6,0 7px 0 #1d244059}
-.ic{box-shadow:var(--pix),inset 0 -4px 0 #0f4a5c}.ic:active{transform:translateY(3px);box-shadow:var(--pix)}button#intent:active{transform:translateY(3px);box-shadow:var(--pix),inset 0 -1px 0 #d5deea}
+.low #bant{font-size:16.5px;line-height:1;top:7px;padding:5px 8px}#map,#tip,#cs,#bant{box-shadow:var(--pix),inset 0 -4px 0 #d5deea,0 7px 0 #1d244059}#bag button{box-shadow:var(--pix),inset 0 -4px 0 #c4d3e6,0 7px 0 #1d244059}
+.ic{box-shadow:var(--pix),inset 0 -4px 0 #0f4a5c}.ic:active{transform:translateY(3px);box-shadow:var(--pix)}
 .bar::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -4px 0 #1d244038}
 #hand .card{touch-action:none}#hand .card.drag{z-index:20;transition:none;opacity:1;cursor:grabbing}#hand .card.ready{box-shadow:var(--pix),0 0 0 7px var(--ball)}#court.drop::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 0 5px var(--ball)}
 #hw:has(.drag){z-index:20}.dragging #tut,.dragging #ring,.dragging #cs{opacity:0}
-#intent{padding-bottom:10px}#map{padding-bottom:10px}#cs{padding-bottom:12px}
+#map{padding-bottom:10px}#cs{padding-bottom:12px}
 #rally{gap:0 18px;padding:9px 14px 2px}.hb{line-height:1;height:22px;align-items:center}
 @media(max-width:700px){
 #hand{--ch:clamp(140px,22.5vh,184px);height:calc(var(--ch) + 6px)}#hand .card{height:var(--ch);margin:0 3.5px;flex-basis:92px}#hand .card .art{height:calc(var(--ch)*.34);background-size:auto calc(var(--ch)*.52)}#hand .card .nm{line-height:.95;padding-top:4px;min-height:calc(var(--ch)*.355)}#hw{padding:14px 6px 6px}
@@ -300,21 +290,12 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 #chips{flex:1 1 100%}#app:not(.nomet) #chips{flex:1 1 170px}}
 @media(max-width:700px) and (max-height:680px){#stat{min-height:96px}.notac.nomet #stat{min-height:54px}}
 #court:has(#tip[style*=flex]) #map{visibility:hidden}
-/* short courts: while a card or hint is open the shot box folds to its tag, damage and name */
-@media(max-height:680px){#court.short:has(#tip[style*=flex]) #intent b{display:none}}
-#court.short:has(#tip[style*=flex]) #intent>:not(.v):not(b){display:none!important}
-#intent .d{display:block}
-#intent .v{white-space:nowrap}#intent.tight{padding-inline:7px}#intent.tight .v{gap:6px}#intent.tight .chip{font-size:15px;padding:3px 5px}#intent.tight>span:last-child:has(.chip){gap:7px 5px!important}#intent.tight b{font-size:17px}#intent.tight .v{font-size:22px}#intent.tight b+.d{display:none}#intent.tight:not(:has(.d+.d)) b+.d{display:block}
 #court.yard #map{display:none}
-/* aiming: the lanes take the taps, not the shot box */
-#app.aiming #intent{pointer-events:none!important}#app.aiming #court{cursor:crosshair}#app.aiming #cv{touch-action:none}
-#tip.slim>div{flex:0 1 auto}#tip.slim .mbar{flex:1 0 96px;height:11px;max-width:230px;margin:3px 2px}#tip.slim:has(.mbar){gap:12px}#tip.slim{padding:4px 9px 8px!important;font-size:13px;line-height:1.3;bottom:8px}#app.aiming #intent>:not(.v):not(b),#app.aiming #court.short #intent>:not(.v){display:none!important}#app.aiming #court.short #intent b{display:none!important}
+#app.aiming #court{cursor:crosshair}#app.aiming #cv{touch-action:none}
+#tip.slim>div{flex:0 1 auto}#tip.slim .mbar{flex:1 0 96px;height:11px;max-width:230px;margin:3px 2px}#tip.slim:has(.mbar){gap:12px}#tip.slim{padding:4px 9px 8px!important;font-size:13px;line-height:1.3;bottom:8px}
 #hand .card.over{opacity:.9}
-#intent .was{color:#56607c}#intent .v svg.to{width:.62em;height:.62em;margin:0 5px;vertical-align:.02em;color:#56607c}#app.aiming #intent .v{flex-wrap:wrap;gap:2px 9px}#app.aiming #map{visibility:hidden}
-#tail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .15s}
-#score{position:absolute;right:9px;top:9px;min-width:42px;padding:3px 4px 5px;text-align:center;background:var(--ink);color:#fff;font:400 15px/1 var(--px);box-shadow:var(--rim);pointer-events:none}#score small{display:block;font-size:14px;line-height:12px;color:#a9d8e4}#score b{display:block;font:400 27px/22px var(--px);color:var(--ball)}#score .s4{font-size:19px;color:#ffc22e}#score span{display:flex;gap:3px;justify-content:center;margin-top:3px}#score i{width:8px;height:4px;background:#4a5478}#score i.at{background:#fff}#score i.on{background:#ffc22e}
-#score.pop{animation:scp .5s steps(8)}#score.pop b{animation:scb .5s steps(6)}@keyframes scp{25%{transform:scale(1.35);background:#e2402f}60%{transform:scale(1.1)}}@keyframes scb{0%{transform:translateY(-14px) scaleY(.2)}40%{transform:none}}
-.meet #score,.meet #tail{display:none}
+#app.aiming #map{visibility:hidden}
+@keyframes scp{25%{transform:scale(1.35);background:#e2402f}60%{transform:scale(1.1)}}@keyframes scb{0%{transform:translateY(-14px) scaleY(.2)}40%{transform:none}}
 #shop .beat3{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){#shop .beat3{grid-template-columns:repeat(2,minmax(0,1fr))}#shop button{min-height:70px}}
 #bag i.it{width:36px;height:36px;border:3px dashed #ffffff8c;background:#1d244033}#bag button.it{width:36px;height:36px;padding:2px;background:#fff6bf;position:relative}#bag .it img{width:32px;height:32px}#bag button.it::after{content:"";position:absolute;inset:-6px}#bag:has(:nth-child(4)) i.it{width:36px;height:36px}
 @media(max-width:700px){#bag{gap:11px}}#court.short #bag{gap:9px;top:9px}#court.short #bag button,#court.short #bag i.it{width:36px;height:36px;padding:2px}#court.short #bag img{width:32px;height:32px}
@@ -331,11 +312,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 #sw.settled i:not(.got){filter:grayscale(.7) brightness(.75)}#sw.settled i.got{animation:srvhit .2s steps(2) 2}#sw.settled b{animation:pop3 .16s steps(4)}@keyframes pop3{from{transform:scale(1.7)}}
 #sw.crisp b{font-size:38px;color:#ffc91f}#sw.clean.settled b{color:#ffe95c}
 #sw.lead u{animation:lead .125s steps(2) infinite alternate}@keyframes lead{to{background:#ffc91f;scale:1.5 1.2}}#sw.lead div{animation:lead2 .25s steps(4)}@keyframes lead2{50%{filter:brightness(1.35)}}
-/* the shot box fades while you swing */
-#court:has(#sw) #intent,#court:has(#sw) #tail{opacity:.15!important}
 /* the gold crosshair on timed cards */
-.card .tmk{position:absolute;right:2px;top:2px;z-index:2;width:22px;height:22px;margin:0;vertical-align:0}.card.beat .tmk{right:29px}@media(max-width:700px){.card .tmk{width:18px;height:18px}.card.beat .tmk{right:24px}.n7 .tmk{width:15px!important;height:15px!important}}
-.less i .tmk{width:28px;height:28px;margin:5px;display:block}
 #btim{width:50px;padding:0;font:400 20px/.9 var(--px);color:#ffe08a}#btim.on{color:var(--ball)}#btim small{display:block;font-size:15px;color:#fff}
 #bleave,#bswap{display:none}.sand #bleave,.sand #bswap{display:block}.sand #pile{display:none}.sand #foot .btn{font-size:21px;padding-inline:12px}
 /* serves: no button to aim for, the whole screen is one */
@@ -404,9 +381,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 .card .ctr{top:auto;bottom:-13px;z-index:3;pointer-events:none}.card.sel .xn{bottom:9px}
 @media(max-width:700px){#hand{--ic:clamp(32px,calc((var(--ch) - 140px)*.8 + 30px),48px)}#hand .card .art{height:calc(var(--ch)*.84 - 70px);place-items:end center;padding:0 0 3px 13px}#hand .card .art:has(.mbar){padding-bottom:9px}#hand .card .art:not(:has(.wing)){padding-left:0}#hand .card .art img{width:var(--ic);height:var(--ic)}#hand .card .art .mbar{height:6px}#hand .card .nm{min-height:50px}
 #hand .n6:not(.n7) .art img{width:min(var(--ic),40px);height:min(var(--ic),40px)}#hand .n6 .art{height:calc(var(--ch)*.84 - 62px)}#hand .n6 .nm{min-height:42px}#hand .n7 .art img{width:32px;height:32px}#hand .art .wing{width:13px;height:15px;font-size:16px;line-height:15px}#hand .art:has(.mbar) .wing{bottom:8px}.card .ctr{bottom:-10px}
-/* room for the Shield tag under the Damage */
-#hand .card .art{height:calc(var(--ch)*.84 - 78px)}#hand .n6 .art{height:calc(var(--ch)*.84 - 70px)}#hand .card .num{padding:0;font-size:23px}#hand .n7 .num{font-size:18px}#hand .card .num.two{font-size:18px}#hand .num:has(.crk){flex-direction:column;align-items:center;gap:1px}#hand .num.two:has(.crk){flex-flow:row wrap;justify-content:center;gap:1px 4px}#hand .num.two:has(.crk) .pr svg{display:none}#hand .num.two .crk{margin:0 8px}#hand .n7 .num.two small{font-size:.65em;margin-left:1px}#hand .n7 .crk svg{display:inline!important}#hand .n8 .num{font-size:16px}#hand .n8 .num small{font-size:.6em;margin-left:1px}#hand .n7 .num.two{font-size:15px;gap:1px 2px}#hand .n8 .num.two .crk{margin:0}#hand .crk{font-size:17px;padding:1px 5px 2px 4px}#hand .n7 .crk{font-size:15px;padding-inline:3px}}
-@media(max-width:700px) and (max-height:700px){#hand .card .num{font-size:21px}#hand .card.n7 .num{font-size:18px}#hand .card .num.two{font-size:16px}#hand .card .crk{font-size:15px;padding-block:0 1px}}
+#hand .card .art{height:calc(var(--ch)*.84 - 78px)}#hand .n6 .art{height:calc(var(--ch)*.84 - 70px)}#hand .card .num{padding:0;font-size:23px}#hand .n7 .num{font-size:18px}#hand .card .num.two{font-size:18px}#hand .n7 .num.two small{font-size:.65em;margin-left:1px}#hand .n8 .num{font-size:16px}#hand .n8 .num small{font-size:.6em;margin-left:1px}#hand .n7 .num.two{font-size:15px;gap:1px 2px}}
+@media(max-width:700px) and (max-height:700px){#hand .card .num{font-size:21px}#hand .card.n7 .num{font-size:18px}#hand .card .num.two{font-size:16px}}
 @media(min-width:701px){.card .num.two{flex-direction:row;font-size:27px;line-height:1}.card .num{gap:7px}}
 @media(prefers-reduced-motion:reduce){#map .go{animation:none}}
 /* the hub: one phone screen. Strong ink and lime are for what you tap, soft edges for what you read */
@@ -483,14 +459,13 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 #sw .ringb .live{stroke:#fff;stroke-width:3.5}#sw .ringb .edge{stroke:#1d2440;stroke-width:7}#sw.lead .ringb .dot{animation:lead2 .25s steps(4) infinite}
 #sw.settled .ringb circle.got{animation:srvhit .2s steps(2) 2}#sw.crisp .live{stroke:#fff6c0;stroke-width:6}
 #sw .again{animation:none}
-/* Guard against HP: the same two chips in the shot box and in the defense prompts */
+/* Guard against HP: the two chips in the defense prompts */
 .sum{display:flex;gap:5px;margin-top:4px;font:400 18px/1 var(--px);white-space:nowrap}.sum>span{padding:3px 6px 4px;box-shadow:0 0 0 2px var(--ink);color:var(--ink);background:#fff}
-.sum svg{width:.8em;height:.8em;vertical-align:-.06em;margin-right:3px}.sum .au{background:#ffc91f}.up2{color:#a35c00;font-size:.82em;margin-left:3px}#ends .au{color:#ffc91f}#intent.tight .gw{display:none}#intent .chip,#intent .sum{max-width:100%}.sum .bl{background:#b9f3cf;color:#0d5a30}.sum .bl.no{background:#e3e8ef;color:#56607c}.sum .hl{background:#ffd0c8;color:#a3200f}.sum .hl.no{background:#b9f3cf;color:#0d5a30}
-#intent.tight .sum{font-size:16px;margin-top:3px}#intent .dfd{background:#d9ecff}
+.sum svg{width:.8em;height:.8em;vertical-align:-.06em;margin-right:3px}.sum .au{background:#ffc91f}#ends .au{color:#ffc91f}.sum .bl{background:#b9f3cf;color:#0d5a30}.sum .bl.no{background:#e3e8ef;color:#56607c}.sum .hl{background:#ffd0c8;color:#a3200f}.sum .hl.no{background:#b9f3cf;color:#0d5a30}
 /* the defense prompts take the place of the hand, so the court and both HP bars stay in view */
 #def{position:absolute;left:0;right:0;bottom:0;z-index:12;display:flex;flex-direction:column;gap:9px;max-width:460px;margin:auto;padding:10px 14px calc(14px + var(--sab));background:#0e2f3a;color:#fff;box-shadow:0 -3px 0 var(--ink),0 -6px 0 #e4f34a;animation:srvin .18s steps(6)}
 #def h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font:400 26px/1 var(--px)}#def h2 small{font:400 21px/1 var(--px);color:var(--ball);white-space:nowrap}
-#def .sum{margin:0 2px;font-size:21px;flex-wrap:wrap;gap:8px}#def .srvl{margin:0;color:#fff}.card .crk.pay{background:#ffc91f;color:var(--ink);font-size:16px}
+#def .sum{margin:0 2px;font-size:21px;flex-wrap:wrap;gap:8px}#def .srvl{margin:0;color:#fff}
 #def .tm{position:relative;flex:none;height:15px;margin:0 3px;background:#ffe95c;box-shadow:var(--pix)}#def .tm i{position:absolute;right:0;top:0;bottom:0;background:#ff9d00}#def .tm u{position:absolute;inset:0;transform-origin:100% 50%;background:#26404b}
 #def .fld{position:relative;flex:1;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none}
 #def .tc{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);font:400 36px/60px var(--px);text-align:center;box-shadow:0 0 0 3px var(--ink),0 0 0 6px #6f8894;touch-action:none}
@@ -515,22 +490,53 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0}dt{font:400
 .meet #meet{padding-bottom:calc(16px + var(--sab))}
 /* narrow phones: the three round buttons keep their full size, the score box gives way. Hub tabs are a full 44px */
 .ic{flex:none}.tabs button{min-height:44px}#pn9 span{margin-right:-14px}
-@media(max-width:400px){#top{gap:6px;padding-inline:8px}#top .ic{margin-inline:1px}#btim{width:46px}#sb{margin:0 2px;padding-inline:8px;font-size:16px}#sb b{font-size:21px}#hp{margin-left:3px}#hp.many i{width:11px;height:11px}#hand .n8 .nm{padding-inline:2px;letter-spacing:-.4px}#hand .n8 .num .pr:has(small) svg{display:none}#hand .n8 .ctr{font-size:12px;letter-spacing:-.3px}}
-/* the shot box on a low court. tiny: even without its hint it doesn't fit, so only the shot, its name and small labels stay */
-#intent .v{flex-wrap:wrap}#intent.tiny .d{display:none!important}#intent.tiny>span:last-child:has(.chip){gap:4px!important}#intent.tiny .chip{font-size:14px;line-height:15px;padding:1px 4px}#intent.tiny:has(.chip:nth-child(4)) b{display:none}
-/* nothing peeks out half covered: the score gives way to the map and to Fuzzy, and so does the shot box on the lowest courts */
-#court.short #score{padding-block:1px 2px}#court.short #score span{display:none}#court.short:has(#tip[style*=flex]) #score,#court:has(#tip[style*=flex]) #score[style*=bottom]{visibility:hidden!important}
-@media(max-height:680px){#court.short:has(#tip[style*=flex]:not(.slim)) :is(#intent,#tail){visibility:hidden}}
+@media(max-width:400px){#top{gap:6px;padding-inline:8px}#top .ic{margin-inline:1px}#btim{width:46px}#sb{margin:0 2px;padding-inline:8px;font-size:16px}#sb b{font-size:21px}#hp{margin-left:3px}#hand .n8 .nm{padding-inline:2px;letter-spacing:-.4px}#hand .n8 .num .pr:has(small) svg{display:none}#hand .n8 .ctr{font-size:12px;letter-spacing:-.3px}}
 /* a phone on its side is shorter than the match screen, so the page scrolls instead of hiding End turn */
 @media(max-height:539px){body{overflow-y:auto}}
+/* ===== the match screen, top to bottom: header, shot box, court, HP, Stamina and Boost, callouts, hand. Nothing sits on the court but its own labels ===== */
+#hp:empty{display:none}
+#sb{min-width:132px}#sb span,#sb b{display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
+#sb i{font-style:normal}#sb .lives{display:flex;align-items:center;gap:5px;color:#fff}
+#sb .lives u{width:12px;height:12px;border-radius:50%;background:var(--ball);box-shadow:0 0 0 2px #0a3541,inset -3px -3px 0 #a9bd1c}
+#sb .sc{color:var(--ink);background:var(--ball);padding:0 5px}
+#sb.pop{animation:scp .5s steps(8)}@keyframes scp{25%{transform:scale(1.14);background:#e2402f}60%{transform:scale(1.05)}}
+#intent{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;height:46px;margin:0;padding:3px 12px 5px;border:0;text-align:left;position:relative;z-index:1;color:var(--ink);box-shadow:inset 0 -4px 0 #d5deea,0 0 0 3px var(--ink);transition:opacity .15s}
+#intent .it{min-width:0}#intent b,#intent small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#intent b{font:400 22px/1 var(--px)}#intent small{font:500 13px/1.2 var(--tx);color:#44506e}
+#intent .iv{flex:none;display:flex;align-items:center;gap:8px;font:400 31px/1 var(--px);color:#c0261a}#intent .iv.ok{color:#12734a}
+#intent .iv svg{width:.8em;height:.8em;margin-right:4px;vertical-align:-.06em}#intent .iv small{display:flex;align-items:center;font:400 21px/1 var(--px)}#intent .iv small svg{width:.7em;height:.7em;margin:0 0 0 7px}
+.meet #intent{visibility:hidden}.sand #intent{display:none}#app.aiming #intent{pointer-events:none}
+.card .num .held{color:#6a7590}
+.card.beat .art{padding-bottom:0}
+#app:has(#tip[style*=flex] #bok) #stat{visibility:hidden}
+#say{position:relative;flex:none;height:52px;margin-bottom:5px}.sand #say{height:0;margin:0}
+#tip{left:8px;right:8px;bottom:0;padding:5px 10px 8px!important;min-height:44px;font-size:13px!important;line-height:1.25!important;max-width:560px}
+#tip .ln{display:block}#tip b:first-child{font-size:20px!important}#tip .btn{flex:none;min-width:68px;min-height:40px;margin-block:0;padding:3px 12px 6px;font-size:21px}
+#tip .fz{flex:none}#tip .swg{flex:none;width:64px;height:38px}#tip .mbar{flex:1 0 96px;height:13px;max-width:230px;margin:3px}
+#ends{white-space:nowrap}
+@media(max-width:700px){#stat{min-height:52px!important;flex-wrap:nowrap}#chips{flex:0 1 auto!important;margin-left:auto}#tip b:first-child:not(:has(+.ln)):has(+small){display:none}#tip b+small+br{display:none}
+ #hand .card.sel{transform:translateY(-10px)}#hand .card .art{height:calc(var(--ch)*.84 - 66px)}#hand .n6 .art{height:calc(var(--ch)*.84 - 60px)}#hand .card .num{padding-top:3px;font-size:31px}#hand .n6 .num{font-size:26px}#hand .n7 .num{font-size:23px!important}#hand .n8 .num{font-size:21px!important}#hand .n7 .num svg{display:inline!important}
+ #hand .card .num.two{font-size:18px!important;line-height:.88;padding-top:1px;gap:0}#hand .card:has(.num.two) .art{height:calc(var(--ch)*.84 - 76px)}
+ #tip .fz{zoom:.8}}
+@media(max-width:700px) and (max-height:700px){#hand .card .art{height:calc(var(--ch)*.84 - 70px)}#hand .n6 .art{height:calc(var(--ch)*.84 - 66px)}#hand .card:is(:has(.num.two),:has(.ctr)) .art{height:calc(var(--ch)*.84 - 80px)}}
+.sand #sb{min-width:0}
+@media(max-width:380px){#hand .n8 .num{font-size:18px!important}#hand .n8 .num.two{font-size:16px!important}}
+#tip .wg,#tip .wg+br{display:none}#tip b:has(+.wg){display:block}
+@media(max-width:400px){#sb{min-width:118px}#sb span,#sb b{gap:8px}}
+@media(max-height:680px){#intent{height:42px}#intent b{font-size:20px}#intent small{font-size:12px}#say{height:46px;margin-bottom:4px}#stat{min-height:48px!important}}
+/* wide screens: the card text shows on the card you point at */
+@media(min-width:701px){.card .tx{visibility:hidden}.card:is(:hover,.sel,:focus-visible) .tx{visibility:visible}}
+@media(prefers-reduced-motion:reduce){#sb.pop{animation:none}}
 </style></head><body>
 <div id="app">
  <div id="top"><div id="sb"></div><div id="hp"></div><div class="sp"></div>
   <button class="ic" id="btim"></button><button class="ic" id="bsnd" aria-label="Sound on or off"></button><button class="ic" id="bhelp" aria-label="How to play">?</button></div>
- <div id="court"><canvas id="cv"></canvas><div id="score" role="img"></div><button id="intent" class="fr" aria-live="polite"></button><svg id="tail" aria-hidden="true" shape-rendering="crispEdges"></svg><div id="map" class="fr"></div><div id="bag"></div><div id="tip" class="fr"></div><div id="vs"></div><div id="ban"><div></div></div></div>
+ <button id="intent" class="fr" aria-live="polite"></button>
+ <div id="court"><canvas id="cv"></canvas><div id="map" class="fr"></div><div id="bag"></div><div id="vs"></div><div id="ban"><div></div></div></div>
  <div id="rally"><div><div class="hb"><span id="mn"></span><b id="kn"></b></div><div class="bar"><i id="kf"></i><i id="kt"></i><i id="ks"></i></div></div><div><div class="hb"><b id="fn"></b><span id="fnm"></span></div><div class="bar"><i id="ff"></i><i id="fp"></i><i id="qt"></i></div></div><div id="ends"></div></div>
  <div id="dojo" role="group" aria-label="What to practice"></div>
  <div id="stat"><div id="stam"></div><button id="bst" aria-label="Boost"></button><button id="met"></button><div id="chips"></div></div>
+ <div id="say"><div id="tip" class="fr"></div></div>
  <div id="hw"><div id="hand"></div></div>
  <div id="foot"><button id="pile"></button><button class="btn alt" id="bleave">Leave</button><div class="sp"></div><button class="btn alt" id="bswap">More cards</button><button class="btn" id="bend">End turn</button></div>
  <div id="meet"></div>
@@ -575,17 +581,22 @@ const LANE = { open: 2, wrong: 4, ang: 2, jam: 3 };
 /* ---------- serve and swing meters ---------- */
 
 // Serve Meter: one timed hit. at = the scores a free serve opens the point at: 0 is the start of the match, 1 to 3 are 15, 30 and 40. Every other serve comes from a serve card.
-// open: the bars the opening serve can use from the third cup on. A fault costs nothing: the second serve goes in, without a bonus
+// open: the bars the opening serve can use once serve types are unlocked, and the step each one joins at. calm: how much of its drift the opening serve has at the first two of those steps.
+// A fault costs nothing: the second serve goes in, without a bonus. plus: an upgraded serve card has a wider ACE! zone, in %, and less drift. Its Damage stays the same
 const SERVE = {
   at: [0],
-  open: ['std', 'tops', 'jammer', 'breaker'],
+  open: { std: 3, tops: 3, jammer: 4, breaker: 6 },
+  calm: { 3: 0.4, 4: 0.7 },
+  plus: { ace: 4, drift: 0.5 },
   safe: { cov: 2 },
   names: { in: 'It’s in!', body: 'Body Serve!', deep: 'Deep serve!', ace: 'ACE!', safe: 'Safe serve!', fault: 'Second serve!' }
 };
 
-// One bar each. zones: left to right, width in %. ms: one sweep across. ease: slow, fast, slow. slim: a shorter bar, in %. all: what every clean hit gives, on top of the zone's own.
+// One bar each. zones: left to right, width in %. ms: one sweep across. ease: slow, fast, slow. all: what every clean hit gives, on top of the zone's own.
 // dmg goes on the card's own hit, or on your first shot after the opening serve. off: turns they take 50% more. wide: pulls them Wide. tame: takes the sting out of their next shot
 // drift: how far the ACE! zone and the fault next to it wander once serve types are unlocked, in %. The first half of the first sweep always holds still
+// Three tiers, opened one after another by DRAFTS. Early ones keep the standard order, with wide zones and no drift. Middle ones move you, them or the gold, and drift a little.
+// Late ones are fast, thin or wild, and their ACE! pays several things at once
 // beat, bp and crack only count once the Metronome, Boost and Shields are unlocked
 const SERVES = {
   rookie: { ms: 1500, zones: [['fault', 8], ['in', 84], ['fault', 8]], win: { in: { dmg: 1 } } },
@@ -594,17 +605,17 @@ const SERVES = {
     win: { body: { cov: 3, jam: 3 }, deep: { dmg: 4 }, ace: { dmg: 5, stam: 1, bp: 1, crack: 1 } }
   },
   flat: {
-    drift: 6, ms: 1200, zones: [['fault', 18], ['body', 20], ['deep', 18], ['fault', 8], ['ace', 5], ['fault', 31]],
+    drift: 8, ms: 1200, zones: [['fault', 18], ['body', 20], ['deep', 18], ['fault', 8], ['ace', 5], ['fault', 31]],
     win: { body: { jam: 3 }, deep: { dmg: 4 }, ace: { dmg: 10, crack: 1 } }
   },
-  tee: { drift: 5, ms: 1200, zones: [['fault', 31], ['deep', 16], ['ace', 6], ['deep', 16], ['fault', 31]], win: { deep: { dmg: 2 }, ace: { dmg: 4, free: 1 } } },
-  gamble: { drift: 5, ms: 900, zones: [['fault', 23], ['deep', 22], ['fault', 10], ['ace', 6], ['fault', 39]], win: { deep: { dmg: 6, bp: 1 }, ace: { dmg: 9, bp: 1, crack: 1 } } },
+  tee: { drift: 4, ms: 1200, zones: [['fault', 31], ['deep', 16], ['ace', 6], ['deep', 16], ['fault', 31]], win: { deep: { dmg: 2 }, ace: { dmg: 4, free: 1 } } },
+  gamble: { drift: 8, ms: 900, zones: [['fault', 23], ['deep', 22], ['fault', 10], ['ace', 6], ['fault', 39]], win: { deep: { dmg: 6, bp: 1 }, ace: { dmg: 9, bp: 1, crack: 1 } } },
   kick: {
-    drift: 4, ms: 1250, zones: [['fault', 7], ['body', 54], ['deep', 18], ['ace', 6], ['fault', 15]], all: { off: 2 },
+    drift: 3, ms: 1250, zones: [['fault', 7], ['body', 54], ['deep', 18], ['ace', 6], ['fault', 15]], all: { off: 2 },
     win: { body: { jam: 6 }, deep: { dmg: 3 }, ace: { dmg: 6, crack: 1 } }
   },
   slider: {
-    drift: 6, ms: 1250, zones: [['fault', 12], ['body', 26], ['deep', 32], ['ace', 6], ['fault', 24]], all: { wide: 1 },
+    drift: 4, ms: 1250, zones: [['fault', 12], ['body', 26], ['deep', 32], ['ace', 6], ['fault', 24]], all: { wide: 1 },
     win: { body: { jam: 3 }, deep: { dmg: 2 }, ace: { dmg: 5 } }
   },
   tops: {
@@ -612,21 +623,21 @@ const SERVES = {
     win: { body: { jam: 2 }, deep: { dmg: 2 }, ace: { dmg: 4 } }
   },
   under: { ms: 1300, zones: [['body', 44], ['deep', 44], ['ace', 12]], all: { cov: 4, tame: 1 }, win: { body: {}, deep: { dmg: 1 }, ace: { dmg: 2 } } },
-  jammer: { drift: 8, ms: 1250, zones: [['fault', 5], ['body', 42], ['ace', 6], ['body', 42], ['fault', 5]], all: { jam: 4 }, win: { body: {}, ace: { dmg: 5, crack: 1 } } },
+  jammer: { drift: 4, ms: 1250, zones: [['fault', 5], ['body', 42], ['ace', 6], ['body', 42], ['fault', 5]], all: { jam: 4 }, win: { body: {}, ace: { dmg: 5, crack: 1 } } },
   pump: {
-    ms: 1300, ease: 1, zones: [['fault', 8], ['body', 28], ['deep', 26], ['fault', 7], ['ace', 8], ['fault', 23]],
+    drift: 5, ms: 1300, ease: 1, zones: [['fault', 8], ['body', 28], ['deep', 26], ['fault', 7], ['ace', 8], ['fault', 23]],
     win: { body: { jam: 3 }, deep: { dmg: 3 }, ace: { dmg: 2, draw: 2, calm: 1 } }
   },
   sv: {
-    drift: 5, ms: 1250, zones: [['fault', 8], ['body', 36], ['deep', 28], ['ace', 6], ['fault', 22]], all: { net: 1 },
+    drift: 3, ms: 1250, zones: [['fault', 8], ['body', 36], ['deep', 28], ['ace', 6], ['fault', 22]], all: { net: 1 },
     win: { body: { cov: 5 }, deep: { stam: 1 }, ace: { dmg: 4, cov: 5, stam: 1 } }
   },
   breaker: {
-    drift: 5, ms: 1250, zones: [['fault', 8], ['body', 34], ['deep', 30], ['fault', 7], ['ace', 6], ['fault', 15]], all: { crack: 1 },
+    drift: 7, ms: 1250, zones: [['fault', 8], ['body', 34], ['deep', 30], ['fault', 7], ['ace', 6], ['fault', 15]], all: { crack: 1 },
     win: { body: { jam: 2 }, deep: { dmg: 2 }, ace: { dmg: 2, crack: 2 } }
   },
   saver: {
-    drift: 3, ms: 1700, slim: 76, zones: [['fault', 18], ['body', 26], ['deep', 24], ['fault', 8], ['ace', 5], ['fault', 19]],
+    ms: 1600, zones: [['fault', 5], ['body', 48], ['deep', 34], ['ace', 7], ['fault', 6]],
     win: { body: { jam: 2 }, deep: { stam: 1 }, ace: { stam: 2 } }
   }
 };
@@ -778,8 +789,8 @@ const DEFEND = {
 // hit: extra Damage on that shot, plus 1 for every step
 // Rare buffs: once a match, the last rival of a cup does something new for one turn, the first time they drop to 30 (at: the call it waits for). You see it before you play
 const BUFFS = {
-  charge: { n: 'Winding up', txt: 'a harder next shot', say: n => `their next shot deals ${n} more Damage`, hit: 2 },
-  read: { n: 'Reading you', txt: 'open lanes give no bonus for a turn', say: () => 'open lanes give no bonus this turn. Go right at them, or wrong-foot them' }
+  charge: { n: 'Winding up', txt: 'a harder next shot', say: n => [`Their next shot deals +${n}.`], hit: 2 },
+  read: { n: 'Reading you', txt: 'open lanes give no bonus for a turn', say: () => ['Open lanes give no bonus.', 'Hit right at them instead.'] }
 };
 
 /* ---------- metronome and court ---------- */
@@ -794,22 +805,20 @@ const YN = ['Net', 'Baseline', 'Deep'];
 
 // side: F forehand, B backhand, E either wing (always the opposite of your last one), null footwork
 // counter: hit CRISP!, this card is a COUNTER! once Shields are in play
-// What a Guard card can pay on top. dfl: 1 Stamina or 1 card next turn, if you Deflect their shot. cross: Damage on your next shot at an open lane.
-// bounce: the most that leftover Guard hits back with. Two of the same don't add up, so stacking Guard can't stall a match
 const CARDS = {
   fh: { n: 'Forehand Drive', c: 1, meter: 1, bar: 'drive', side: 'F', p: 6, art: 'fh', spin: 'top', txt: '6 Damage.' },
   bh: { n: 'Backhand Drive', c: 1, meter: 1, bar: 'pair', side: 'B', p: 5, art: 'bh', spin: 'top', alt: 8, txt: '5 Damage. 8 if your last card was a Forehand.' },
-  split: { n: 'Split Step', c: 1, side: null, cov: 5, cross: 2, art: 'ready', txt: '5 Guard. Your next shot at an open lane deals +2 Damage.' },
+  split: { n: 'Split Step', c: 1, side: null, cov: 5, art: 'ready', txt: '5 Guard.' },
   slice: {
-    n: 'Defensive Slice', c: 1, meter: 1, bar: 'swipe', swipe: 'slice', side: 'B', cov: 4, flo: 1, dfl: 'stam', counter: 1, art: 'bh', spin: 'slice',
-    txt: '4 Guard. Enemy’s next shot is 25% weaker. Deflect it: +1 Stamina next turn.'
+    n: 'Defensive Slice', c: 1, meter: 1, bar: 'swipe', swipe: 'slice', side: 'B', cov: 4, flo: 1, counter: 1, art: 'bh', spin: 'slice',
+    txt: '4 Guard. Enemy’s next shot is 25% weaker.'
   },
   io: {
     n: 'Inside-Out Forehand', c: 2, meter: 1, bar: 'whip', side: 'F', p: 8, off: 2, counter: 1, art: 'fh', spin: 'top',
     txt: '8 Damage. Enemy takes 50% more for 2 turns.'
   },
   dtl: { n: 'Down-the-Line Winner', c: 1, meter: 1, bar: 'line', side: 'B', p: 7, counter: 1, art: 'bh', spin: 'top', txt: '7 Damage.' },
-  smash: { n: 'Overhead Smash', c: 2, meter: 1, bar: 'sky', side: 'F', p: 13, counter: 1, art: 'up', spin: 'smash', txt: '13 Damage.' },
+  smash: { n: 'Overhead Smash', c: 2, meter: 1, bar: 'sky', side: 'F', p: 12, counter: 1, art: 'up', spin: 'smash', txt: '12 Damage.' },
   lob: { n: 'Topspin Lob', c: 1, meter: 1, bar: 'swipe', swipe: 'lob', side: 'F', p: 4, cov: 4, counter: 1, art: 'fh', spin: 'lob', txt: '4 Damage. 4 Guard.' },
   unit: { n: 'Early Unit Turn', c: 0, side: null, draw: 1, bonus: 3, art: 'ready', txt: 'Draw 1. Your next shot gets +3 Damage.' },
   angle: { n: 'Cross-Court Angle', c: 1, meter: 1, bar: 'corners', side: 'E', p: 6, safe: 1, art: 'fh', spin: 'top', txt: '6 Damage. No angled reply when you hit an open lane.' },
@@ -823,11 +832,11 @@ const CARDS = {
     txt: '18 Damage. Costs 1 less if the enemy is at the Net.'
   },
   moon: {
-    n: 'Moonball', c: 1, meter: 1, bar: 'swipe', swipe: 'moon', side: 'E', cov: 7, reset: 1, bounce: 4, counter: 1, art: 'up', spin: 'lob',
-    txt: '7 Guard. Both players reset to Center Baseline. Leftover Guard hits back, up to 4 Damage.'
+    n: 'Moonball', c: 1, meter: 1, bar: 'swipe', swipe: 'moon', side: 'E', cov: 7, reset: 1, counter: 1, art: 'up', spin: 'lob',
+    txt: '7 Guard. Both players reset to Center Baseline.'
   },
   tween: { n: 'The Tweener', c: 1, meter: 1, bar: 'gap', side: 'E', p: 7, alt: 16, art: 'tween', spin: 'slice', txt: '7 Damage. 16 if you’re Deep with 0 Guard.' },
-  swing: { n: 'Swinging Volley', c: 1, meter: 1, bar: 'volley', side: 'F', p: 9, counter: 1, art: 'fh', spin: 'smash', txt: '9 Damage.' },
+  swing: { n: 'Swinging Volley', c: 1, meter: 1, bar: 'volley', side: 'F', p: 8, counter: 1, art: 'fh', spin: 'smash', txt: '8 Damage.' },
   punch: {
     n: 'Two-Handed Counterpunch', s: 'Counter-punch', c: 1, meter: 1, bar: 'punch', side: 'B', p: 6, plus4: 4, counter: 1, art: 'bh', spin: 'top',
     txt: '6 Damage. +4 if your Guard stopped any of the last shot.'
@@ -850,7 +859,7 @@ const CARDS = {
     n: 'Heavy Kick Serve', c: 1, side: 'F', serve: 1, p: 4, art: 'up', spin: 'kick',
     txt: '4 Damage. Enemy takes 50% more for 2 turns. BODY makes their next shot 6 weaker.'
   },
-  slider: { n: 'Wide Slider', c: 1, side: 'B', serve: 1, p: 9, art: 'up', spin: 'slice', txt: '9 Damage. Pulls them Wide, so your next attack can wrong-foot them.' },
+  slider: { n: 'Wide Slider', c: 1, side: 'B', serve: 1, p: 8, art: 'up', spin: 'slice', txt: '8 Damage. Pulls them Wide, so your next attack can wrong-foot them.' },
   tops: { n: 'Topspin Safe Serve', c: 1, side: 'F', serve: 1, p: 4, art: 'up', spin: 'kick', txt: '4 Damage. 3 Guard. Hard to miss.', met: 'Builds 1 extra Rhythm.' },
   under: {
     n: 'Underarm Serve', c: 0, side: null, serve: 1, p: 1, art: 'ready', spin: 'drop',
@@ -879,7 +888,7 @@ const CARDS = {
   inin: {
     n: 'Inside-In Surprise', c: 1, meter: 1, bar: 'inside', side: 'B', p: 5, combo: 2, art: 'bh', spin: 'top', txt: '5 Damage. If you already played 2 cards this turn, draw 1 and gain 1 Stamina.'
   },
-  breathe: { n: 'Reset & Breathe', c: 0, side: null, cov: 4, tidy: 1, dfl: 'draw', art: 'ready', txt: '4 Guard. Remove a Status card, or discard 1 card. Deflect their shot: draw 1 more next turn.' },
+  breathe: { n: 'Reset & Breathe', c: 0, side: null, cov: 4, tidy: 1, art: 'ready', txt: '4 Guard. Remove a Status card, or discard 1 card.' },
   // Status cards: rivals put these in your discard pile. Playing one only removes it for the match
   dead: { n: 'Dead Ball', c: 1, side: null, st: 1, art: 'ready', txt: 'Takes up space in your hand. Play it to remove it.' },
   offb: { n: 'Off Balance', c: 1, side: null, st: 1, art: 'ready', txt: 'While this is in your hand, your Guard cards give 2 less. Play it to remove it.' },
@@ -893,21 +902,21 @@ const BUILDERS = ['zone', 'spin', 'feet', 'clean', 'sweet', 'csmash', 'inin', 'b
 const PLUS = {
   fh: { p: 9, txt: '9 Damage.' },
   bh: { p: 7, alt: 11, txt: '7 Damage. 11 if your last card was a Forehand.' },
-  split: { cov: 8, cross: 3, txt: '8 Guard. Your next shot at an open lane deals +3 Damage.' },
-  slice: { cov: 7, txt: '7 Guard. Enemy’s next shot is 25% weaker. Deflect it: +1 Stamina next turn.' },
+  split: { cov: 8, txt: '8 Guard.' },
+  slice: { cov: 7, txt: '7 Guard. Enemy’s next shot is 25% weaker.' },
   io: { p: 11, txt: '11 Damage. Enemy takes 50% more for 2 turns.' },
   dtl: { p: 10, txt: '10 Damage.' },
-  smash: { p: 17, txt: '17 Damage.' },
+  smash: { p: 15, txt: '15 Damage.' },
   lob: { p: 6, cov: 6, txt: '6 Damage. 6 Guard.' },
-  unit: { bonus: 6, txt: 'Draw 1. Your next shot gets +6 Damage.' },
+  unit: { bonus: 5, txt: 'Draw 1. Your next shot gets +5 Damage.' },
   angle: { p: 9, txt: '9 Damage. No angled reply when you hit an open lane.' },
   drop: { p: 10, alt: 22, txt: '10 Damage. 22 if the enemy is Deep.' },
   knife: { p: 6, cov: 7, txt: '6 Damage. 7 Guard. Enemy’s next shot is 25% weaker.' },
   chip: { c: 0 },
   pass: { p: 23, txt: '23 Damage. Costs 1 less if the enemy is at the Net.' },
-  moon: { cov: 10, bounce: 6, txt: '10 Guard. Both players reset to Center Baseline. Leftover Guard hits back, up to 6 Damage.' },
+  moon: { cov: 10, txt: '10 Guard. Both players reset to Center Baseline.' },
   tween: { p: 9, alt: 21, txt: '9 Damage. 21 if you’re Deep with 0 Guard.' },
-  swing: { p: 12, txt: '12 Damage.' },
+  swing: { p: 11, txt: '11 Damage.' },
   punch: { p: 9, txt: '9 Damage. +4 if your Guard stopped any of the last shot.' },
   wrong: { p: 11, alt: 22, txt: '11 Damage. 22 if you hit the lane they just left.' },
   half: { p: 9, txt: '9 Damage. CRISP! also gives 5 Guard.' },
@@ -922,25 +931,14 @@ const PLUS = {
   clean: { c: 0 },
   csmash: { c: 0 },
   inin: { p: 8, txt: '8 Damage. If you already played 2 cards this turn, draw 1 and gain 1 Stamina.' },
-  breathe: { cov: 7, txt: '7 Guard. Remove a Status card, or discard 1 card. Deflect their shot: draw 1 more next turn.' }
+  breathe: { cov: 7, txt: '7 Guard. Remove a Status card, or discard 1 card.' }
 };
 
-// Upgraded serves hit harder. The bar stays the same
-for (const [k, p] of Object.entries({
-  flat: 18,
-  tee: 8,
-  gamble: 4,
-  kick: 7,
-  slider: 12,
-  tops: 7,
-  under: 3,
-  jammer: 9,
-  pump: 8,
-  sv: 8,
-  breaker: 7,
-  saver: 5
-})) {
-  PLUS[k] = { p, txt: CARDS[k].txt.replace(/^\d+/, p) };
+// Upgraded serves are steadier, not harder: the same Damage on an easier bar, see SERVE.plus
+for (const k in CARDS) {
+  if (CARDS[k].serve) {
+    PLUS[k] = { txt: CARDS[k].txt + ' Wider, steadier ACE!' };
+  }
 }
 
 for (const k in CARDS) {
@@ -998,8 +996,10 @@ const TWISTS = {
 };
 
 // BONUS: paid when there is no rare drop left. TOUGH: every trophy you defend makes rivals tougher when you come back, up to max titles
-// EXTRA: what the Pro Shop sells between rounds from the second cup on, as often as you can pay. The free prep is separate
-const EXTRA = { up: 25, cut: 20, item: 15, ice: 20, serve: 30 };
+// EXTRA: what the Pro Shop sells between rounds from the second cup on, as often as you can pay. UPSTEP: every upgrade you buy makes the next one in the same cup cost this much more, see price().
+// The free prep is separate
+const UPSTEP = 20;
+const EXTRA = { up: 30, cut: 20, item: 15, ice: 20, serve: 30 };
 const BONUS = 40;
 const TOUGH = { hp: 0.06, dmg: 0.04, max: 10 };
 const TOURHP = 3;
@@ -1085,15 +1085,14 @@ const sid = (t, k) => (t === 1 ? 't1' : 'c' + t) + k;
 // The trophy number a scene belongs to, or 0
 const cupOf = id => +(/^c(\d)/.exec(id) || [0, 0])[1];
 
-// Playbook Draft pools, opened by your first three trophies. Serve types come with the second, and everything about Shields and Boost with the third. The later steps add the riskiest serves
+// Playbook Draft pools, opened by your first three trophies, and the serves that come with them. They grow slowly on purpose:
+// 1: shots close to a plain drive, and quiet tactics. 2: touch, volleys, a smash, and the steady serves. 3: everything about Shields and Boost, the cards that pay big when the moment is right,
+// and the serves that move people around. 4: the wild serves, from your fourth trophy on
 const DRAFTS = {
-  1: ['dtl', 'lob', 'knife', 'drop', 'pass', 'moon', 'angle', 'zone', 'spin', 'feet', 'breathe', 'loose'],
-  2: [
-    'unit', 'chip', 'tween', 'smash', 'swing', 'punch', 'wrong', 'clean', 'inin', 'half', 'sweet', 'tops', 'under', 'jammer', 'kick', 'slider', 'pump', 'sv',
-    'saver'
-  ],
-  3: ['dip', 'atp', 'csmash', 'wind', 'breaker'],
-  4: ['flat', 'tee', 'gamble']
+  1: ['dtl', 'angle', 'lob', 'knife', 'zone', 'spin', 'feet', 'breathe'],
+  2: ['moon', 'unit', 'chip', 'smash', 'punch', 'clean', 'inin', 'loose', 'tops', 'under', 'saver'],
+  3: ['half', 'swing', 'drop', 'pass', 'wrong', 'tween', 'dip', 'atp', 'csmash', 'sweet', 'wind', 'jammer', 'slider', 'sv', 'kick', 'tee'],
+  4: ['flat', 'gamble', 'pump', 'breaker']
 };
 
 // The pools a career with un - 1 trophies can draw from
@@ -1566,13 +1565,13 @@ const LESSONS = [
     hands: DOJO.flatMap(c => c.sets),
     spots: DOJO.flatMap((c, i) => c.sets.map((_, j) => ({ cat: i, y: c.y?.[j] ?? 1 })))
   },
-  // Serve School: three serves, three very different bars. on: what Fuzzy says over each bar
+  // Serve School: the three steady serves, all on the bar you know. on: what Fuzzy says over each bar
   {
-    t: 'Serve School', d: 'Three serves, three different bars', hp: 90, sh: 0, hands: [['tops', 'jammer', 'gamble']],
+    t: 'Serve School', d: 'Three easy serves, one bar you know', hp: 90, sh: 0, hands: [['tops', 'under', 'saver']],
     on: {
-      tops: '<b>The safe one.</b> Wide zones, hardly any gray. Small bonus, easy to get.',
-      jammer: '<b>Same bar, new order.</b> The gold sits in the middle here, and it wanders. Track it, then hit!',
-      gamble: '<b>The big one.</b> Fast and thin, huge payoff. Yellow is a great serve too!'
+      tops: '<b>The safe one.</b> Your usual bar, with hardly any gray. It brings 3 Guard along.',
+      under: '<b>The sneaky one.</b> No gray at all. It lands soft, and so does their next shot.',
+      saver: '<b>The breather.</b> Slow and easy. Yellow gives 1 Stamina, gold gives 2.'
     }
   }
 ].map(l => ({
@@ -1717,14 +1716,14 @@ const TIERS = [
 const STEP = [
   null,
   { fee: 0, pay: [30, 40], k: 1, d: 1 },
-  { fee: 0, pay: [35, 45], k: 1.28, d: 1.05 },
-  { fee: 0, pay: [40, 50], k: 1.33, d: 0.94 },
-  { fee: 20, pay: [45, 60], k: 2.1, d: 1.5, ease: 2 },
-  { fee: 30, pay: [65, 90], k: 2.56, d: 1.63, ease: 1, drop: 1 },
-  { fee: 45, pay: [95, 130], k: 2.95, d: 1.76, drop: 1 },
-  { fee: 60, pay: [120, 160], k: 3.3, d: 1.85, drop: 1 },
-  { fee: 0, pay: [0, 0], k: 1.7, d: 1.15 },
-  { fee: 0, pay: [240, 300], k: 3.2, d: 1.76 }
+  { fee: 0, pay: [35, 45], k: 1.06, d: 0.88 },
+  { fee: 0, pay: [40, 50], k: 1.1, d: 0.81 },
+  { fee: 20, pay: [45, 60], k: 1.6, d: 1.25, ease: 2 },
+  { fee: 30, pay: [65, 90], k: 1.92, d: 1.3, ease: 1, drop: 1 },
+  { fee: 45, pay: [95, 130], k: 2.2, d: 1.38, drop: 1 },
+  { fee: 60, pay: [120, 160], k: 2.45, d: 1.44, drop: 1 },
+  { fee: 0, pay: [0, 0], k: 1.24, d: 0.91 },
+  { fee: 0, pay: [240, 300], k: 2.42, d: 1.43 }
 ];
 
 // Prize money by hard: a rougher venue pays a bit more
@@ -1824,7 +1823,7 @@ const CAREER = [
 const BATTLE = [
   'khp', 'fhp', 'sh', 'brk', 'bp', 'boost', 'ctr', 'turn', 'stam', 'cov', 'me', 'op', 'off', 'ff', 'bonus', 'lastCard', 'draw', 'disc',
   'done', 'out', 'hand', 'mi', 'rhythm', 'pat', 'last', 'pt', 'shot', 'coin', 'fresh', 'blk', 'moved', 'back', 'pow', 'cnt', 'struck', 'amp',
-  'from', 'ang', 'jam', 'mir', 'buff', 'buffed', 'def', 'dfl', 'cross', 'bounce', 'srv', 'free', 'tame', 'swing', 'loose', 'wob', 'risen'
+  'from', 'ang', 'jam', 'mir', 'buff', 'buffed', 'def', 'srv', 'free', 'tame', 'swing', 'loose', 'wob', 'risen'
 ];
 
 /* ---------- between matches: the shop at each venue, and the toys lying around ---------- */
@@ -1900,7 +1899,7 @@ for (const r of TIERS[MANOR].rooms) {
   LEG[r.n] = r.s;
 }
 
-// What Fuzzy says the first time each kind of timing comes up (see SWING.shape), and the first time you hold a COUNTER card with Shields around
+// What Fuzzy says the first time each kind of timing comes up (see SWING.shape)
 const HINT = {
   box: 'Tap when the ball is in the gold!',
   ring: 'Volley! Tap when the circles match!',
@@ -1908,9 +1907,7 @@ const HINT = {
   fall: 'Smash! Tap when the ball drops into the gold!',
   dial: 'Whip it! Tap when the needle is in the gold!',
   hold: 'Charge it! Hold, then let go in the gold!',
-  swipe: 'Touch shot! Swipe the card along the path. Stay in the gold!',
-  COUNTER: 'Cards with a flag can COUNTER! Hit one CRISP! to crack 2 Shields and cut their next shot in half. I’ll hold the frame together!',
-  AUTO: 'Cards with a flag can COUNTER! They crack 2 Shields and cut their next shot in half. I’ll hold the frame together!'
+  swipe: 'Touch shot! Swipe the card along the path. Stay in the gold!'
 };
 
 // Fuzzy's advice. STYLES: what the cards you play say about you. WHY: the reason that goes with each pick, x holds the numbers. advise() and its helpers choose which
@@ -1942,12 +1939,12 @@ const WHY = {
   card: x => (x.counter ? 'It can COUNTER!, and your deck is short on those.' : x.guard ? 'Your deck could use more Guard.' : 'It’s the strongest one here for your deck.')
 };
 
-// Pro Shop: one free prep between matches
+// Pro Shop: one free prep when you arrive at a venue, and one before a final
 // Fuzzy explains the Club Hub one part at a time, once per career: first the Pro Shop, then racket and gear. A link brings each tip back
 const TIPS = {
   SHOP: [
     'Ask Fuzzy: why upgrade or cut?',
-    '<b>Upgrade</b> makes a card stronger every time you draw it. <b>Cut</b> takes out a weak card, so your best shots come up more often!'
+    '<b>Upgrade</b> makes a card stronger every time you draw it. <b>Cut</b> takes out a weak card, so your best shots come up more often! You get a free pick before every final, and one when you arrive at a new cup.'
   ],
   GEAR: [
     'Ask Fuzzy: how do rackets and gear work?',
@@ -2793,6 +2790,21 @@ const zoneAt = (z, x) => {
 // d: how far the gold has drifted by now
 const swingZone = (id, x, loose, d = 0, bar) => zoneAt(slide(swingBar(id, loose, bar), 'crisp', d), x);
 
+// The bar of a serve card. Upgraded: gold takes a little from both sides, and wanders less
+const serveBar = (id, up) => {
+  const b = SERVES[id] || SERVES.std;
+  if (!up) return b;
+  const zones = b.zones.map(a => [...a]);
+  const i = zones.findIndex(a => a[0] === 'ace');
+  const by = [zones[i - 1], zones[i + 1]].filter(Boolean);
+  for (const a of by) {
+    const w = Math.min(SERVE.plus.ace / by.length, a[1] - 3);
+    a[1] -= w;
+    zones[i][1] += w;
+  }
+  return { ...b, zones, drift: (b.drift || 0) * SERVE.plus.drift };
+};
+
 // What a surface does, in words. shields: whether they are in play yet
 const surfTxt = (s, shields) => (!shields && SURF[s].soft) || SURF[s].txt;
 
@@ -3078,13 +3090,13 @@ class Game {
     return this.drill || this.side ? 'hard' : this.surfAt(this.t, this.m);
   }
 
-  // What is in play: tac = Shields, Counters and Boost, from the fourth cup on. met = the Metronome, from the second one on if you took it up
+  // What is in play: tac = Shields, Counters and Boost, from the fourth cup on. met = the Metronome, if you took it up. One bonus at a time: it runs until Boost takes over for good
   get tac() {
     return this.drill && !this.sand ? this.drill === DRILLS[4] : this.rank > 3;
   }
 
   get met() {
-    return this.drill ? this.drill === DRILLS[2] : !!this.metro && this.rank > 1;
+    return this.drill ? this.drill === DRILLS[2] : !!this.metro && this.rank > 1 && this.un < 4 && !this.tac;
   }
 
   // How hard timing is here: 0 at the first cup, 1 at the second, 2 from then on
@@ -3290,9 +3302,6 @@ class Game {
       buff: '',
       buffed: 0,
       def: null,
-      dfl: [],
-      cross: 0,
-      bounce: 0,
       srv: null,
       free: 0,
       tame: 0,
@@ -3348,17 +3357,18 @@ class Game {
 
   // How far the ACE! zone has wandered after t sweeps. It holds still for the first half of the first one, then swings wider and wider
   serveDrift(t) {
-    const d = this.serves || this.drill ? this.bar.drift || 0 : 0;
+    const calm = this.srv.card || this.drill ? 1 : SERVE.calm[this.lvl()] || 1;
+    const d = this.serves || this.drill ? (this.bar.drift || 0) * calm : 0;
     return t < 0.5 ? 0 : d * Math.min(1, (t - 0.5) / 1.2) * Math.sin((t - 0.5) * 3.6);
   }
 
-  // The very first match of a career has the rookie bar, then it is the standard one until serve types are unlocked. After that it changes from match to match
+  // The very first match of a career has the rookie bar, then it is the standard one until serve types are unlocked. After that it changes from match to match, and more bars join in as you climb
   get rookie() {
     return this.t === 1 && !this.m && this.un < 2;
   }
 
   serveOpen() {
-    const l = SERVE.open;
+    const l = Object.keys(SERVE.open).filter(k => SERVE.open[k] <= this.lvl());
     this.srv = {
       id: this.rookie ? 'rookie' : this.serves ? l[(Math.random() * l.length) | 0] : 'std',
       pt: this.pt,
@@ -3484,7 +3494,7 @@ class Game {
   }
 
   get bar() {
-    return SERVES[this.srv.id] || SERVES.std;
+    return serveBar(this.srv.id, CARDS[this.srv.card]?.up);
   }
 
   // d: how far the ACE! zone has wandered by now
@@ -3668,13 +3678,11 @@ class Game {
     if (this.def && !DEFEND.games[this.def.k]) {
       this.def = null;
     }
-    this.dfl = Array.isArray(this.dfl) ? this.dfl : [];
-    this.cross = this.cross || 0;
-    this.bounce = this.bounce || 0;
     if (!BUFFS[this.buff]) {
       this.buff = '';
     }
     this.khp = Math.min(this.khp, this.kmax);
+    this.fhp = Math.min(this.fhp, this.foe.hp);
     this.bp = Math.min(BPMAX, this.bp || 0);
     this.boost = Math.min(BOOST, this.boost || 0, this.bp);
     if (!PATS[this.pat]) {
@@ -3720,8 +3728,6 @@ class Game {
     if (this.turn === 1 && this.matchAnswer() === 'grinder') {
       this.cov = 2;
     }
-    this.dfl = [];
-    this.bounce = 0;
     this.ctr = false;
     this.struck = false;
     this.cnt = 0;
@@ -3917,9 +3923,6 @@ class Game {
     ) {
       d = c.alt;
     }
-    if ((z === 'open' || z === 'wrong') && !c.serve) {
-      d += this.cross;
-    }
     if (c.plus4 && this.blk) {
       d += c.plus4;
     }
@@ -4017,14 +4020,6 @@ class Game {
       this.me.x = 1;
     }
     this.cov += step;
-    if (z === 'open' || z === 'wrong') {
-      this.cross = 0;
-    }
-    this.cross = Math.max(this.cross, c.cross || 0);
-    this.bounce = Math.max(this.bounce, c.bounce || 0);
-    if (c.dfl && !this.dfl.includes(c.dfl)) {
-      this.dfl.push(c.dfl);
-    }
     if (c.net) {
       this.me.y = 0;
     }
@@ -4284,6 +4279,14 @@ class Game {
     return true;
   }
 
+  // What a perfect defense does right now, in words. Shields that are down for this turn are back up before their shot lands
+  get goldPays() {
+    if (this.sand) return 'COUNTER!';
+    const sh = this.brk === 1 ? this.foe.sh : this.brk ? 0 : this.sh;
+    const hit = sh ? `cracks ${DEFEND.crack} Shield` : `hits back for ${Math.min(this.fhp, this.cutBy('perfect'))}`;
+    return hit + (this.tac && this.bp < BPMAX ? ', +1 Boost' : '');
+  }
+
   // A perfect defense hits back: at their Shields if there are any, else at their HP
   parry(d) {
     const o = { by: 'me', d: 0, bp: 0, crack: 0, broke: false, call: '' };
@@ -4305,20 +4308,6 @@ class Game {
     }
     o.win = !!this.over;
     this.emit('parry', o);
-    if (this.scored && !this.over) {
-      this.refresh();
-    }
-  }
-
-  // Leftover Guard hits back, up to what the card says. Small enough to go straight to their HP
-  rebound(n) {
-    const d = Math.min(this.fhp, n);
-    if (!d) return;
-    this.fhp -= d;
-    if (!this.fhp) {
-      this.over = 'win';
-    }
-    this.emit('parry', { by: 'me', d, bp: 0, crack: 0, broke: false, call: this.score(), win: !!this.over, bounce: 1 });
     if (this.scored && !this.over) {
       this.refresh();
     }
@@ -4419,11 +4408,7 @@ class Game {
       if (q === 'perfect' && !this.over) {
         this.parry(this.cutBy(q));
       }
-      if (d && !this.over) {
-        this.rebound(Math.min(this.bounce, this.cov));
-      }
     }
-    const pays = !this.over && (q === 'good' || q === 'perfect') ? this.dfl : [];
     if (this.off) {
       this.off--;
     }
@@ -4432,18 +4417,6 @@ class Game {
       this.endMatch();
     } else {
       this.newTurn();
-      this.refund(pays);
-    }
-  }
-
-  // What cards pay for a Deflect, at the start of the next turn. paid: for the screen to show
-  refund(l) {
-    this.paid = l;
-    if (l.includes('stam')) {
-      this.stam++;
-    }
-    if (l.includes('draw')) {
-      this.drawN(1);
     }
   }
 
@@ -4708,7 +4681,7 @@ class Game {
   }
 
   // ---- the visit to a venue: it opens with its Local Pro Shop. What you did there stays in trips until the cup is over ----
-  // stop: 'shop' once you have walked in. end: Endurance more or less for this cup. coin: a toy has paid out. rack: gear for sale
+  // stop: 'shop' once you have walked in. end: extra Endurance for this cup. ups: upgrades bought in this cup. coin: a toy has paid out. rack: gear for sale
   get trip() {
     return this.trips[this.t] || {};
   }
@@ -4729,7 +4702,12 @@ class Game {
     return this.un > 1 && this.t !== HIVE && this.stage === 'hub' && !this.m && !this.trip.stop;
   }
 
-  // The Local Pro Shop: the usual free prep, and one local piece of gear for sale. Coming back to a cup you left finds the same piece
+  // The last match of a cup is next. Reaching it brings a free prep
+  get lastRound() {
+    return this.m === this.rounds() - 1;
+  }
+
+  // The Local Pro Shop: a free prep, and one local piece of gear for sale. Coming back to a cup you left finds the same piece
   stopShop() {
     if (!this.stopDue) return false;
     const l = this.kits();
@@ -4811,7 +4789,8 @@ class Game {
   winMatch() {
     this.earn();
     this.m++;
-    this.shop = true;
+    // a free prep comes with walking into a venue, see stopShop(), and with reaching the final. Not with every win
+    this.shop = this.lastRound;
     this.learnSwing();
     // the Hornet Club hands out no gear
     if (this.t === HIVE) {
@@ -4884,21 +4863,22 @@ class Game {
     return [...FIRST, ...SECOND].filter(t => this.open(t) && !this.trophy(t));
   }
 
-  // The draft after each of your first three trophies (step t): two different COUNTER cards, and one Power, payoff or tactic (always a Power or payoff until you own one).
+  // The draft after each of your first three trophies (step t): two different shots in the first one and two different COUNTER cards after that, and one Power, payoff or tactic (always a Power or payoff until you own one).
   // The second draft adds one more tactic. From then on there is also a new serve. The third is about Shields and Boost, so its counters come from all the pools so far
   options(t) {
     const have = new Set(this.deck.map(baseOf));
     const fresh = l => shuffle(l.filter(c => !have.has(c) && this.useful(c)));
     const all = fresh(DRAFTS[t]);
     const pool = all.filter(c => !CARDS[c].serve);
+    const main = c => (t > 1 ? CARDS[c].counter : CARDS[c].p);
     const b = c => BUILDERS.includes(c);
     const d = [];
     const size = draftSize(t);
     const add = c => c && !d.includes(c) && d.length < size && d.push(c);
-    (t > 2 ? [...pool.filter(c => CARDS[c].counter), ...fresh(poolOf(t)).filter(c => CARDS[c].counter)] : pool.filter(c => CARDS[c].counter)).slice(0, 2).forEach(add);
-    add(BUILDERS.some(c => have.has(c)) ? pool.find(c => !CARDS[c].counter) : pool.find(b));
+    (t > 2 ? [...pool.filter(main), ...fresh(poolOf(t)).filter(main)] : pool.filter(main)).slice(0, 2).forEach(add);
+    add(BUILDERS.some(c => have.has(c)) ? pool.find(c => !main(c)) : pool.find(b));
     if (t === 2) {
-      add(pool.find(c => !CARDS[c].counter && !b(c) && !d.includes(c)));
+      add(pool.find(c => !main(c) && !b(c) && !d.includes(c)));
     }
     add(all.find(c => CARDS[c].serve));
     pool.forEach(add);
@@ -4956,17 +4936,16 @@ class Game {
     return c;
   }
 
-  // ---- Coach's Bag: one perk per career, right after the racket pick. Every pick is rolled and used up in one step, so a refresh can't repeat it ----
-  greens() {
-    return this.upgradable().filter(c => STARTER.includes(c));
-  }
-
+  // ---- Coach's Bag: one perk per career, right after the racket pick. Every pick is rolled and used up in one step, so a refresh can't repeat it.
+  // Gear, an item or some Endurance. Upgrades have to be earned on tour ----
   openBag(k) {
     if (!this.bag) return null;
     const any = l => l[(Math.random() * l.length) | 0];
     let o;
-    if (k === 'up') {
-      o = this.improve(any(this.greens()));
+    if (k === 'rest') {
+      this.note({ end: 1 });
+      this.hp++;
+      o = { kind: 'rest' };
     } else if (k === 'risk') {
       this.hp = Math.max(1, this.hp - 1);
       o = { kind: 'gear', id: any(this.kits()) };
@@ -4979,11 +4958,6 @@ class Game {
     this.got = null;
     this.base = { deck: [...this.deck], gear: [...this.gear] };
     return o;
-  }
-
-  improve(c) {
-    this.deck[this.deck.indexOf(c)] = c + '+';
-    return { kind: 'up', id: c };
   }
 
   // Never your last two COUNTER cards
@@ -5016,7 +4990,10 @@ class Game {
   settleUp(k, paid) {
     if (paid) {
       if (this.closed(k)) return false;
-      this.cash -= EXTRA[k];
+      this.cash -= this.price(k);
+      if (k === 'up') {
+        this.note({ ups: (this.trip.ups || 0) + 1 });
+      }
       return true;
     }
     if (!this.shop) return false;
@@ -5037,6 +5014,11 @@ class Game {
     }
   }
 
+  // What a paid extra costs right now
+  price(k) {
+    return EXTRA[k] + (k === 'up' ? UPSTEP * (this.trip.ups || 0) : 0);
+  }
+
   get extras() {
     return this.t > 1 && this.t !== HIVE && this.m > 0 && this.stage === 'hub';
   }
@@ -5052,11 +5034,11 @@ class Game {
           : k === 'item' && this.items.length >= SLOTS
             ? 'Your bag is full'
             : k === 'serve' && !this.newServes(1)
-              ? 'You own every serve'
+              ? 'No new serve for now'
               : k === 'ice' && this.hp >= this.hpmax
                 ? 'Endurance is full'
-                : this.cash < EXTRA[k]
-                  ? `You need $${EXTRA[k]}`
+                : this.cash < this.price(k)
+                  ? `You need $${this.price(k)}`
                   : '';
   }
 
@@ -5075,10 +5057,10 @@ class Game {
     return true;
   }
 
-  // Serve cards you don't own yet, to pick one from: bought between rounds, or free with a trophy from the Emerald Lawn on. The riskiest ones wait until then. Rolled in the same step as the payment or the win
+  // Serve cards you don't own yet, to pick one from: bought between rounds, or free with a trophy from the fourth one on. Always a plain one from a pool you have opened, see DRAFTS. Rolled in the same step as the payment or the win
   newServes(n) {
     const have = new Set(this.deck.map(baseOf));
-    const l = shuffle(SERVECARDS.filter(k => !have.has(k) && (this.lvl() > 3 || !DRAFTS[4].includes(k)) && (this.un > 3 || k !== 'breaker'))).slice(0, n);
+    const l = shuffle(SERVECARDS.filter(k => !have.has(k) && poolOf(this.un).includes(k))).slice(0, n);
     return l.length ? l : null;
   }
 
@@ -5159,13 +5141,13 @@ function cardWorth(g, id, h = habits(g)) {
   const n = k => c[k] || 0;
   const block = h.defense === 'miss' ? 1 : h.defense === 'good' ? 0.6 : 0.8;
   let v = n('p') + n('cov') * block - c.c * 5;
-  v += Math.max(0, n('alt') - n('p')) * 0.35 + n('plus4') * 0.5 + n('cross') * 0.7 + n('bonus') * 0.8 + n('bounce') * 0.4 + n('gain') * 0.5;
-  v += n('draw') * 3 + n('off') * 2.5 + n('flo') * 3 + n('bp') * 3 + n('xcrack') * 2 + n('loose') * 2 + n('tidy') + (c.dfl ? 1.5 : 0) + (c.id === 'csmash' ? 7 : 0);
+  v += Math.max(0, n('alt') - n('p')) * 0.35 + n('plus4') * 0.5 + n('bonus') * 0.8 + n('gain') * 0.5;
+  v += n('draw') * 3 + n('off') * 2.5 + n('flo') * 3 + n('bp') * 3 + n('xcrack') * 2 + n('loose') * 2 + n('tidy') + (c.id === 'csmash' ? 7 : 0);
   if (c.pw) {
     v += 4 + n('v') * 1.5;
   }
   if (c.serve) {
-    v += 4;
+    v += c.up ? 5.5 : 4;
   }
   if (c.counter && g.un > 3) {
     v += 3;
@@ -5248,7 +5230,7 @@ function deckAdvice(g) {
   ].filter(Boolean);
 }
 
-// The free prep between matches
+// The free prep on arrival and before a final
 function prepAdvice(g) {
   if (!g.shop) return null;
   if (g.hp <= 1 && g.hp < g.hpmax) return { k: 'ice', why: WHY.ice() };
@@ -5259,14 +5241,14 @@ function prepAdvice(g) {
 function buyAdvice(g) {
   if (!g.extras) return null;
   const fee = nextFee(g);
-  const can = k => !g.closed(k) && g.cash - EXTRA[k] >= fee;
+  const can = k => !g.closed(k) && g.cash - g.price(k) >= fee;
   if (g.hp <= 1 && !g.closed('ice')) return { k: 'ice', why: WHY.ice() };
   if (g.m === g.rounds() - 1 && !g.items.length && can('item')) return { k: 'item', why: WHY.item() };
   const serves = g.deck.filter(c => CARDS[c].serve).length;
   if (can('serve') && g.deck.length < 16 && (!serves || (serves < 3 && habits(g).style === 'server'))) return { k: 'serve', why: WHY.serve({ n: serves }) };
-  const x = topOf(deckAdvice(g).filter(a => a.k !== 'trade' && can(a.k)), a => a.gain / EXTRA[a.k]);
+  const x = topOf(deckAdvice(g).filter(a => a.k !== 'trade' && can(a.k)), a => a.gain / g.price(a.k));
   if (x && x.gain > 0) return x;
-  return { k: 'save', why: fee && g.cash < fee + EXTRA.up ? WHY.save({ fee }) : WHY.poor() };
+  return { k: 'save', why: fee && g.cash < fee + g.price('up') ? WHY.save({ fee }) : WHY.poor() };
 }
 
 // The racket wall, between cups
@@ -5530,7 +5512,10 @@ function migrateSave(save) {
   // Sponsor Contracts, Club Events, side hustles and calls to Grandma are gone, with what they gave and what they cost
   if (s.trips) {
     s.trips = Object.fromEntries(
-      Object.entries(s.trips).filter(([, v]) => isObj(v)).map(([t, { bet, dbl, end, ...x }]) => [t, end > 0 ? { ...x, end } : x])
+      Object.entries(s.trips).filter(([, v]) => isObj(v)).map(([t, { bet, dbl, end, ups, ...x }]) => [
+        t,
+        { ...x, ...(end > 0 && { end }), ...(ups > 0 && { ups: whole(ups, 0, 99, 0) }) }
+      ])
     );
   }
   for (const k of ['deals', 'owed', 'event', 'past', 'next']) {
@@ -11091,7 +11076,7 @@ const tagT = c =>
 
 // A card's text. The Metronome line only shows once the Metronome is unlocked
 const textOf = c =>
-  c.txt + (c.tm && !auto ? ' ' + c.tm : '') + (c.met && game && (game.metro || game.met) ? ' ' + c.met : '');
+  c.txt + (c.tm && !auto ? ' ' + c.tm : '') + (c.met && game && game.met ? ' ' + c.met : '');
 
 // The path of a touch shot, for an svg
 const pathOf = (W, cls = '') => `<polyline class="${cls}" points="${Array.from({ length: 41 }, (_, i) => W.at(i / 40).map(n => n.toFixed(1)).join()).join(' ')}"/>`;
@@ -11102,7 +11087,7 @@ const mini = (c, lo, bar) =>
     ? `<svg class="swg" viewBox="-8 -8 216 126" aria-hidden="true">${pathOf(SWIPES[c.swipe])}</svg>`
     :
   c.serve || (c.meter && !auto)
-    ? `<i class="mbar" aria-hidden="true">${(c.serve ? SERVES[c.id].zones : swingBar(c.up ? c.id + '+' : c.k, lo, bar)).map(([k, w]) => `<i class="${k}" style="width:${w}%"></i>`).join('')}</i>`
+    ? `<i class="mbar" aria-hidden="true">${(c.serve ? serveBar(c.id, c.up).zones : swingBar(c.up ? c.id + '+' : c.k, lo, bar)).map(([k, w]) => `<i class="${k}" style="width:${w}%"></i>`).join('')}</i>`
     : '';
 
 // Whether Shields, Counters and Boost are part of this career yet
@@ -11175,7 +11160,7 @@ function lanesUp(show, inc) {
       ? {
           z,
           hot: ui.lane ?? game.auto(),
-          t: z.map(k => [k === 'body' ? 'JAM' : '+' + (game.pressure(c.up ? c.id + '+' : c.k, k) - b), replyOf(c, k)])
+          t: z.map(k => [k === 'body' ? 'JAM' : '+' + (game.pressure(c.up ? c.id + '+' : c.k, k) - b), courtStage.h < 200 ? '' : replyOf(c, k)])
         }
       : null;
   courtStage.ran = on && game.from != null && !game.brk ? [game.from, game.op.x] : null;
@@ -11190,7 +11175,7 @@ function lanesUp(show, inc) {
       : null;
 }
 
-// The second line of a lane label. Nothing when their next shot doesn't change or won't come
+// The second line of a lane label. A low court has no room for it, and the shot box shows the change anyway. Nothing when their next shot doesn't change or won't come
 const replyOf = (c, k) =>
   game.brk === 2
     ? ''
@@ -11237,109 +11222,6 @@ function peek(q = 'plain') {
 /* ---------- HUD ---------- */
 const courtStage = new Stage($('cv'));
 
-// The shot box sits above the opponent, or beside them when the court is low, and its tail ends at their head
-function place() {
-  const el = $('intent');
-  if (!courtStage.w || !el.firstChild) return;
-  const [x, y] = courtStage.head('op');
-  const s = courtStage.sc();
-  const min = $('bag').children[innerWidth > 700 ? 3 : 4] ? 102 : $('bag').firstChild ? 62 : 6;
-  // the label steps aside when the opponent is out in its corner
-  const sc = $('score');
-  const gq = Math.max(2.5, courtStage.k * 0.19);
-  const out =
-    (y < 62 && x + 9 * s > courtStage.w - 62)
-    || (y + 37 * s - gq * 10.5 < 62 && x + 11 * s + gq * 14 > courtStage.w - 58);
-  sc.style.cssText =
-    (game.drill || game.side ? 'display:none;' : '')
-    + (out ? `top:auto;bottom:9px;right:${$('map').offsetWidth + 21}px` : '');
-  el.classList.remove('tight', 'tiny');
-  el.style.maxWidth = '';
-  let w = el.offsetWidth;
-  let h = el.offsetHeight;
-  let X = Math.max(min, Math.min(courtStage.w - w - (out ? 6 : 66), x - w / 2));
-  let Y = y - h - 15;
-  const side = Y < 6;
-  if (side) {
-    const r = x - 17 * s - 8;
-    if (r - w < min) {
-      el.style.maxWidth = Math.max(110, r - min) + 'px';
-      w = el.offsetWidth;
-      h = el.offsetHeight;
-    }
-    // no room for everything: leave out the hint, a tap still shows it
-    const sum = el.querySelector('.sum');
-    if (
-      h > courtStage.h - 10
-      || (sum && sum.scrollWidth > sum.clientWidth + 1)
-      || (game.side && game.aims && h > courtStage.head('me')[1] - 8)
-    ) {
-      el.classList.add('tight');
-      w = el.offsetWidth;
-      h = el.offsetHeight;
-    }
-    if (h > courtStage.h - 10) {
-      el.classList.add('tiny');
-      w = el.offsetWidth;
-      h = el.offsetHeight;
-    }
-    X = Math.max(min, r - w);
-    Y = 6;
-  }
-  // while you aim, it makes room for the lane labels
-  if (courtStage.aim) {
-    const lx = courtStage.p(-3.3, courtStage.a.op.tv < 4 ? 9 : 4.6)[0] - 34;
-    if (Y + h > courtStage.p(-3.3, courtStage.a.op.tv < 4 ? 9 : 4.6)[1] - 30) {
-      X = Math.max(min, Math.min(X, lx - w));
-    }
-  }
-  X = Math.round(X);
-  Y = Math.round(Y);
-  el.style.left = X + 'px';
-  el.style.top = Y + 'px';
-  if (out && Y + h > courtStage.h - 64 && X + w > courtStage.w - $('map').offsetWidth - 74) {
-    sc.style.visibility = 'hidden';
-  }
-  // stepped pixels from the box edge to the head: ink first, then the box colour on top
-  const U = 3;
-  const a = side
-    ? [X + w, Math.max(Y + 15, Math.min(Y + h - 18, y + 10 * s))]
-    : [Math.max(X + 16, Math.min(X + w - 16, x)), Y + h];
-  const b = side ? [x - 9 * s, y + 10 * s] : [x, y + 1 * s];
-  const n = Math.max(2, Math.round(Math.abs(side ? b[0] - a[0] : b[1] - a[1]) / U));
-  const R = (i, m, c) => {
-    const e = Math.max(0, i) / (n - 1);
-    const o = Math.round(((side ? b[1] - a[1] : b[0] - a[0]) * e) / U) * U;
-    const p = (side ? a[0] : a[1]) + i * U;
-    const z = (side ? a[1] : a[0]) + o - m * U - U / 2;
-    return `<rect x="${side ? p : z}" y="${side ? z : p}" width="${side ? U : (2 * m + 1) * U}" height="${side ? (2 * m + 1) * U : U}" fill="${c}"/>`;
-  };
-  const W = i => Math.round((1 - i / (n - 1)) * 2);
-  let o = '';
-  if (!side || b[0] > a[0] + U) {
-    for (let i = 0; i < n; i++) {
-      o += R(i, W(i) + 1, INK);
-    }
-    o += R(n, 0, INK);
-    for (let i = -1; i < n; i++) {
-      o += R(i, W(Math.max(0, i)), side ? '#fff' : '#d5deea');
-    }
-  }
-  put($('tail'), o);
-  boxAt = [el.offsetWidth, el.offsetHeight].join();
-}
-
-// The size the shot box had when place() last ran. hud() places it on every change, so this only has to catch the rest,
-// such as the font arriving late. Off the court, or at a size that is already placed, there is nothing to do
-let boxAt = '';
-
-new ResizeObserver(() => {
-  const el = $('intent');
-  if (mode === 'play' && el.style.opacity > 0 && el.offsetWidth && [el.offsetWidth, el.offsetHeight].join() !== boxAt) {
-    place();
-  }
-}).observe($('intent'));
-
 function hud() {
   if (!game || !ui.view || !courtStage.w) return;
   $('court').classList.toggle('short', courtStage.h < 260);
@@ -11349,23 +11231,20 @@ function hud() {
   courtStage.sv = { me: ui.view.cov, op: ui.view.sh };
   courtStage.nog = !f.sh;
 
-  // which match this is, and your Endurance
+  // which match this is, the umpire's last call, and the Endurance you have left
+  const n = callAt(ui.view.fhp, f.hp);
+  const cup = !yard() && !game.drill;
   put(
     $('sb'),
     yard()
       ? `<span>${game.side ? 'Side mission' : 'Prologue'}</span><b>The Nest</b>`
-      : `<span>${game.drill ? 'Fuzzy’s Dojo' : TIERS[game.t].s || TIERS[game.t].n}</span><b>${game.sand ? game.dojo.n : game.drill ? 'Lesson ' + lessonNo() : f.round}</b>`
+      : `<span>${game.drill ? 'Fuzzy’s Dojo' : TIERS[game.t].s || TIERS[game.t].n}${cup ? `<i class="lives" role="img" aria-label="${game.hp} of ${game.hpmax} Endurance"><u></u>${game.hp}</i>` : ''}</span>`
+        + `<b>${game.sand ? game.dojo.n : game.drill ? 'Lesson ' + lessonNo() : f.round}${cup && n ? `<i class="sc" role="img" aria-label="Score ${CALLS[n]}">${CALLS[n]}</i>` : ''}</b>`
   );
   if (game.sand) {
     dojoHud();
   } else {
-    put(
-      $('hp'),
-      '<span>Endurance</span>'
-        + Array.from({ length: game.hpmax }, (_, i) => `<i class="${i < game.hp ? '' : 'x'}"></i>`).join('')
-    );
-    $('hp').className = game.hpmax > 6 ? 'many' : '';
-    $('hp').setAttribute('aria-label', `${game.hp} of ${game.hpmax} Endurance`);
+    put($('hp'), '');
   }
   $('app').className = `${game.tac ? '' : 'notac'} ${game.met ? '' : 'nomet'}`;
   $('court').classList.toggle('yard', yard());
@@ -11402,15 +11281,8 @@ function hud() {
   courtStage.brk = ui.view.brk;
   courtStage.a.op.rest = ui.view.brk ? 'hurt' : '';
 
-  // the line under the bars
-  const come = (t, i) =>
-    t >= game.khp
-      ? '<b class="r">Next shot loses it!</b>'
-      : t
-        ? `${t} getting through`
-        : i
-          ? '<span class="b">Fully guarded</span>'
-          : '';
+  // the line under the bars: only what you can't see on the bars or in the shot box
+  const lethal = t => (t >= game.khp ? '<b class="r">Next shot loses it!</b>' : '');
   let msg = '';
   let gold = '';
   if (v) {
@@ -11431,17 +11303,7 @@ function hud() {
       } else if (v.dmg) {
         o.push(v.dmg + ' damage');
       }
-      if (v.thr !== thr || (!v.dmg && !v.crack)) {
-        o.push(
-          v.thr >= game.khp
-            ? '<b class="r">next shot loses it!</b>'
-            : v.inc || v.thr
-              ? `<span class="${v.thr > thr ? 'r' : 'b'}">${v.thr ? `${thr > v.thr ? 'only ' : ''}${v.thr} gets through` : 'fully guarded'}</span>`
-              : v.broke || game.brk === 2
-                ? ''
-                : '<span class="b">nothing comes back</span>'
-        );
-      }
+      o.push(lethal(v.thr));
     }
     // the guaranteed numbers stand first. What a CRISP! hit adds comes apart, in gold
     if (!auto && CARDS[game.hand[ui.hover >= 0 ? ui.hover : ui.sel]]?.meter) {
@@ -11460,10 +11322,8 @@ function hud() {
   } else if (show) {
     msg =
       game.brk === 2
-        ? '<b class="g">BROKEN: takes 1.5x damage, skips a turn</b>' + (thr ? ` ${come(thr, 1)}` : '')
-        : game.brk === 1
-          ? `<b class="g">Still BROKEN: 1.5x damage.</b> ${come(thr, inc)}`
-          : come(thr, inc);
+        ? '<b class="g">BROKEN: takes 1.5x damage</b>'
+        : lethal(thr) || (game.brk ? '<b class="g">Still BROKEN: takes 1.5x damage</b>' : '');
   }
   put($('ends'), msg);
 
@@ -11476,27 +11336,9 @@ function hud() {
     $('bst'),
     `<span class="t">Boost${B ? ' x' + (B + 1) : ''}<span>${Array.from({ length: BPMAX }, (_, i) => i + 1)
       .map(i => `<i class="${i <= game.bp ? (i > game.bp - B ? 'use' : 'on') : ''}"></i>`)
-      .join('')}</span></span><small>+1 per COUNTER!</small>`
+      .join('')}</span></span>`
   );
   $('bst').setAttribute('aria-label', `Boost level ${B}, ${game.bp} Boost Points. Each COUNTER! earns 1`);
-
-  // score label
-  {
-    const n = callAt(ui.view.fhp, f.hp);
-    const c = $('score');
-    if (game.drill || game.side) {
-      c.style.display = 'none';
-    } else {
-      put(
-        c,
-        `<small>${LEG[f.round]}</small><b class="s${n}">${n ? CALLS[n] : 0}</b>`
-          + `<span>${Array.from({ length: game.rounds() }, (_, i) => i)
-            .map(i => `<i class="${i < game.m || (i === game.m && n === 4) ? 'on' : i === game.m ? 'at' : ''}"></i>`)
-            .join('')}</span>`
-      );
-      c.setAttribute('aria-label', `Score ${n ? CALLS[n] : 0}, round ${game.m + 1} of ${game.rounds()}`);
-    }
-  }
 
   // Stamina and Metronome
   $('stam').textContent = `${game.stam || 0} Stamina`;
@@ -11514,35 +11356,12 @@ function hud() {
     );
   }
 
-  // small labels: what is active right now
+  // the Powers you have in play
   const ch = [];
-  if (game.lvl() === 4 && !game.side && show && !game.drill && !game.struck && !game.brk && game.sh) {
-    ch.push(`<span class="chip">1st attack cracks ${icoD}</span>`);
-  }
-  if (game.bonus + game.serveDmg) {
-    ch.push(`<span class="chip g">+${game.bonus + game.serveDmg} next shot</span>`);
-  }
-  if (game.cross) {
-    ch.push(`<span class="chip g">+${game.cross} open lane</span>`);
-  }
-  if (game.loose && !auto) {
-    ch.push('<span class="chip g">Loose Grip</span>');
-  }
-  if (
-    !ui.lock
-    && !game.over
-    && (game.aims ? game.from != null : game.moved)
-    && game.hand.some(c => CARDS[c].id === 'wrong')
-  ) {
-    ch.push(`<span class="chip g">${f.s} moved</span>`);
-  }
   if (game.pow && game.pow.length) {
     ch.push(
       `<button class="chip pw" data-p aria-label="Active Powers: ${game.pow.map(p => CARDS[p].n).join(', ')}">${game.pow.map(p => `<img src="${kitArt(baseOf(p))}" alt="">`).join('')}</button>`
     );
-  }
-  if (show && game.need) {
-    ch.push(`<span class="chip">Next: ${WING[game.need]}</span>`);
   }
   put($('chips'), ch.join(''));
 
@@ -11552,52 +11371,22 @@ function hud() {
   el.style.opacity = mode === 'play' && mv ? (ui.busy ? 0.3 : 1) : 0;
   el.style.pointerEvents = mv ? '' : 'none';
   if (mv) {
-    const st = [];
-    if (game.buff) {
-      st.push(`<span class="chip r">${BUFFS[game.buff].n}: ${game.buff === 'charge' ? `+${game.buffUp}` : 'open lanes +0'}</span>`);
-    }
-    if (game.amp) {
-      st.push(`<span class="chip r">Shots +${game.amp}</span>`);
-    }
-    if (ui.view.off) {
-      st.push(`<span class="chip g">Takes +50%: ${ui.view.off}</span>`);
-    }
-    if (ui.view.ff) {
-      st.push('<span class="chip g">Shot -25%</span>');
-    }
-    if (game.ang) {
-      st.push(`<span class="chip r">Angled +${game.ang}</span>`);
-    }
-    if (game.jam) {
-      st.push(`<span class="chip g">Jammed -${game.jam}</span>`);
-    }
-    if (game.prompt && !auto) {
-      st.push(`<span class="chip dfd">Deflect: ${DEFEND.games[game.prompt].n}</span>`);
-    }
-    const ex = [
-      (game.side || game.t === HIVE) && mv.multi && `${mv.multi} hits of ${inc % mv.multi ? 'about ' + Math.round(inc / mv.multi) : inc / mv.multi}`,
-      game.foe.drunk && game.turn % 2 === 0 && 'they bumped into each other',
-      mv.wide && !game.hush && 'pulls you Wide',
-      mv.up && !game.hush && !game.brk && game.tac && `+${mv.up} Shield${mv.up > 1 ? 's' : ''}`,
-      mv.grow && !game.hush && `later shots get +${mv.grow} Damage`,
-      mv.st && !game.hush && `gives you “${CARDS[mv.st].n}”`
-    ]
-      .filter(Boolean)
-      .join(', ');
+    // one number: the HP it costs you after Guard, and what the card you hold would make of it
+    const now = game.through();
+    const then = v && !v.win ? v.thr : now;
+    const cost = n => (n ? `${icoH}-${n}` : `${icoC}0`);
+    const num =
+      then !== now
+        ? `<span class="iv ${then ? '' : 'ok'}"><small>-${now}${icoTo}</small>${cost(then)}</span>`
+        : `<span class="iv ${now ? '' : 'ok'}">${cost(now)}</span>`;
     put(
       el,
       game.brk === 2
-        ? `<b class="pr" style="font-size:26px">BROKEN!</b>Skips this turn`
-        : `<span class="v" style="align-items:center">`
-            + `${courtStage.aim && v && !v.win && v.inc !== inc ? `<span class="${v.inc > inc ? 'pr' : 'co'}"><span class="was">${inc}</span>${icoTo}${icoP}${v.inc}</span>` : `<span class="pr">${icoP}${inc}</span>`}</span>`
-            + `<b style="margin-top:4px">${mv.n}</b>`
-            + `${game.ctr ? '<b class="co">Countered!</b>' : ''}${inc ? lossSum(inc) : ''}`
-            + `${ex ? `<span class="d">${ex[0].toUpperCase() + ex.slice(1)}</span>` : ''}`
-            + `${st.length ? `<span style="display:flex;gap:5px;margin-top:4px;flex-wrap:wrap">${st.join('')}</span>` : ''}`
+        ? '<span class="it"><b>BROKEN!</b><small>No shot this turn</small></span>'
+        : `<span class="it"><b>${mv.n}</b><small>${shotNote(mv)}</small></span>${num}`
     );
-    place();
+    el.setAttribute('aria-label', game.brk === 2 ? 'BROKEN. No shot this turn' : `Next shot: ${mv.n}. ${now ? `Costs you ${now} HP` : 'Fully guarded'}. ${shotNote(mv)}`);
   }
-  $('tail').style.opacity = courtStage.aim ? 0 : el.style.opacity;
 
   // the mini court
   const cell = (k, p, c) => {
@@ -11656,6 +11445,21 @@ function hud() {
   $('bend').disabled = game.dojo?.def ? false : ui.lock || game.over;
 }
 
+// The one thing to know about the next shot besides its number, in plain words. Tap the box for the rest
+function shotNote(mv) {
+  const quiet = game.hush;
+  return (
+    (game.ctr && 'Countered: half Damage')
+    || (game.buff && (game.buff === 'charge' ? `Winding up: +${game.buffUp} this turn` : 'Open lanes give no bonus this turn'))
+    || (mv.st && !quiet && `Adds a “${CARDS[mv.st].n}” card to your deck`)
+    || (mv.up && !quiet && !game.brk && game.tac && `Wins back ${mv.up} Shield${mv.up > 1 ? 's' : ''}`)
+    || (mv.grow && !quiet && `Their later shots get +${mv.grow}`)
+    || (mv.multi && `${mv.multi} small hits`)
+    || (game.foe.drunk && game.turn % 2 === 0 && 'They bumped into each other')
+    || 'Lands when you end your turn'
+  );
+}
+
 // Where a shot of d Damage ends up: Guard (a green shield) takes its share first, and only the rest costs HP (a red heart)
 function lossSum(d, more = '') {
   const guard = Math.max(0, game.cov + game.pw('zone') - game.rattled());
@@ -11666,15 +11470,6 @@ function lossSum(d, more = '') {
   );
 }
 
-// A tag of its own beside or under the Damage, so a Shield count never reads as Damage
-const crackTag = id => {
-  const n = game.cracks(id);
-  return n ? `<i class="crk">${icoD}-${n}</i>` : payTag(CARDS[id]) ? `<i class="crk pay">${payTag(CARDS[id])}</i>` : '';
-};
-
-// What a Guard card can pay on top of its Guard, in gold like every other bonus
-const payTag = c => (c.dfl ? { stam: '+Refund', draw: '+Draw' }[c.dfl] : c.cross ? '+Aim' : c.bounce ? '+Rebound' : '');
-
 // The lanes the minimap points to: behind them if they just ran, else the farthest. Both sides when they wait in the middle
 function bestLanes(z) {
   const w = z.indexOf('wrong');
@@ -11684,38 +11479,24 @@ function bestLanes(z) {
   return [0, 1, 2].filter(l => far(l) === m);
 }
 
-// The minimap's words: what they are doing, where that leaves room, what it is worth
+// The minimap's words: which lane is open and what it is worth
 function aimSay(z, best) {
   const wrong = z[best[0]] === 'wrong';
   const n = wrong ? LANE.wrong : game.openUp;
-  return (
-    (game.brk ? `Stuck ${XN[game.op.x]}` : wrong ? `Ran from ${XN[best[0]]}` : `${XN[game.op.x]} lean`)
-    + `<b class="k ${wrong ? 'wrong' : ''}">${icoTo}${best.length > 1 ? 'Sides' : XN[best[0]]} open</b>`
-    + `${n < 0 ? n : '+' + n} Damage`
-  );
+  return `<b class="k ${wrong ? 'wrong' : ''}">${best.length > 1 ? 'Sides' : XN[best[0]]} open</b>${n < 0 ? n : '+' + n} Damage`;
 }
 
-// The number on a card is what one hit gives right now, however you time it. The small gold one is what a CRISP! hit adds, once no Shields are in the way
+// One number per effect: what a hit of this card is worth now, before Shields. It turns grey while Shields hold it back; the line under the HP bars has the exact Damage
 function nums(id) {
   const c = CARDS[id];
-  const up = c.meter && !auto ? game.timingUp('crisp', id) : 0;
-  const gold = n => (n > 0 ? `<i class="up2">+${n}</i>` : '');
   const o = [];
   if (c.p) {
     const b = game.pressure(id);
-    const x = game.brk;
-    const bare = x || !game.sh || (game.sure(id) && game.sh <= 2);
-    const d = (bare && !x ? b : game.land(b)) + (b ? game.sting : 0);
-    if (game.pierce(id)) {
-      o.push(`<span class="up">${icoP}${b + game.sting}${gold(up)}</span>`);
-    } else {
-      o.push(
-        `<span class="${x ? 'up' : 'pr'}">${icoP}${d}${bare || !b ? '' : `<small>(${b})</small>`}${gold(x ? Math.floor((b + up) * DAZED) - Math.floor(b * DAZED) : bare ? up : 0)}</span>`
-      );
-    }
+    const held = !game.brk && game.sh > 0 && !game.pierce(id) && !(game.sure(id) && game.sh <= 2);
+    o.push(`<span class="${game.brk ? 'up' : held ? 'held' : 'pr'}">${icoP}${game.brk ? game.land(b) : b}</span>`);
   }
   if (c.cov) {
-    o.push(`<span class="bk">${icoC}${game.cover(id)}${c.p ? '' : gold(up)}</span>`);
+    o.push(`<span class="bk">${icoC}${game.cover(id)}</span>`);
   }
   if (c.pw || c.st) {
     o.push(`<span class="lab">${c.pw ? 'Power' : 'Status'}</span>`);
@@ -11774,10 +11555,10 @@ function hand(deal) {
       return (
         `<button class="card ${kind(c)} ${beat ? 'beat' : game.hot(c) ? 'gold' : ''} ${game.can(id) || (game.swing && game.cost(id) <= game.stam) ? '' : 'no'} ${i === ui.sel ? 'sel' : ''} ${game.hand.length > 5 ? 'n6' : ''} ${game.hand.length > 6 ? 'n7' : ''} ${game.hand.length > 7 ? 'n8' : ''} ${c.up ? 'upg' : ''}"`
         + ` data-i="${i}" style="${deal ? `animation-delay:${i * 45}ms` : 'animation:none'}"`
-        + ` aria-label="${c.n}, costs ${k} Stamina. ${textOf(c)}${c.meter && !auto ? ' Timed swing.' : ''}${game.cracks(id) ? ` Cracks ${game.cracks(id)} Shield${game.cracks(id) > 1 ? 's' : ''}.` : ''}${ct ? (auto ? ' Counters this shot.' : ' Counters this shot if you hit it CRISP!') : ''}${beat ? ' Builds 1 Rhythm.' : game.hot(c) ? ' Metronome: free and 50% stronger.' : ''}${game.hits(id) > 1 ? ` Hits ${game.hits(id)} times.` : ''}">${beat ? '<span class="plus">+1</span>' : ''}`
+        + ` aria-label="${c.n}, costs ${k} Stamina. ${textOf(c)}${c.meter && !auto ? ' Timed swing.' : ''}${game.cracks(id) ? ` Cracks ${game.cracks(id)} Shield${game.cracks(id) > 1 ? 's' : ''}.` : ''}${ct ? (auto ? ' Counters this shot.' : ' Counters this shot if you hit it CRISP!') : ''}${beat ? ' Builds 1 Rhythm.' : game.hot(c) ? ' Metronome: free and 50% stronger.' : ''}${game.hits(id) > 1 ? ` Hits ${game.hits(id)} times.` : ''}">`
         + `${ct ? '<span class="ctr">COUNTER!</span>' : ''}`
-        + `<span class="cost ${k < c.c ? 'free' : ''}">${k}</span>${artOf(c)}${mini(c, game.loose, c.meter ? game.barId(id) : '')}</span>`
-        + `<span class="nm">${nameT(c)}</span><span class="num ${c.p && c.cov ? 'two' : ''}">${nums(id)}${crackTag(id)}</span>`
+        + `<span class="cost ${k < c.c ? 'free' : ''}">${k}</span>${artOf(c)}</span>`
+        + `<span class="nm">${nameT(c)}</span><span class="num ${c.p && c.cov ? 'two' : ''}">${nums(id)}</span>`
         + `${game.hits(id) > 1 ? `<span class="xn">×${game.hits(id)}</span>` : ''}<span class="tx">${textOf(c)}</span></button>`
       );
     })
@@ -11817,6 +11598,9 @@ function tip() {
     + `<button class="btn" id="bplay" ${game.can(id) ? '' : 'disabled'}>${game.can(id) ? (c.serve ? 'Serve' : 'Play') : 'No Stamina'}</button>`;
   $('bplay').onclick = () => play(ui.sel);
 }
+
+// A callout: a title, then one rule per line
+const rules = (h, ...l) => `<b>${h}</b>${l.filter(Boolean).map(x => `<span class="ln">${x}</span>`).join('')}`;
 
 function info(html) {
   const t = $('tip');
@@ -12008,7 +11792,7 @@ function learned(t, g = game) {
 function firstCounter() {
   if (tutState || !game.tac || game.over || !game.hand.some(c => game.counters(c)) || learned('COUNTER')) return false;
   store();
-  fuzzySays(HINT[auto ? 'AUTO' : 'COUNTER'], 9000);
+  fuzzySays(rules('COUNTER! cards', auto ? 'They crack 2 Shields.' : 'Hit one CRISP! to crack 2 Shields.', 'Their next shot is cut in half.', 'You earn 1 Boost.'), 9000);
   return true;
 }
 
@@ -12019,7 +11803,7 @@ function firstBuff() {
   ui.buffed = game.turn;
   snd.no();
   say('op', b.n + '!', 1300, 1);
-  fuzzySays(`<b>${b.n}!</b> ${who(game.foe, 1)} is up to something: ${b.say(game.buffUp)}. It’s only for this turn.`, 7000);
+  fuzzySays(rules(b.n + '!', ...b.say(game.buffUp), 'It only lasts this turn.'), 7000);
   return true;
 }
 
@@ -12027,9 +11811,8 @@ function firstBuff() {
 function firstAim() {
   if (tutState || game.over || !game.aims || learned('AIM')) return false;
   store();
-  fuzzySays(
-    `<b>New: aim your shots!</b> Pick an attack card, then tap a lane. Open lanes hit harder, but the next shot comes back harder too. Hit right at ${who(game.foe)} to jam it.`
-  );
+  const f = game.foe;
+  fuzzySays(rules('Aim your shots', 'Pick a red card, then a lane.', 'Open lane: both hit harder.', `At ${f.the ? 'them' : f.s}: a weaker reply.`));
   return true;
 }
 
@@ -12048,10 +11831,7 @@ function firstRun() {
     return false;
   }
   store();
-  fuzzySays(
-    `${who(game.foe, 1)} just ran! The arrows show where from. Hit back into that lane to <b>WRONG-FOOT</b> them: +${LANE.wrong} Damage, and no harder reply.`,
-    9000
-  );
+  fuzzySays(rules('They just ran!', 'The arrows show where from.', `Hit that lane: +${LANE.wrong} Damage.`, 'Their reply gets no harder.'), 9000);
   return true;
 }
 
@@ -12059,7 +11839,7 @@ function firstRun() {
 function firstScore() {
   if (tutState || game.un > 1 || game.t > 1 || !game.pt || game.over || learned('SCORE')) return false;
   store();
-  fuzzySays('The umpire calls 15, 30, 40 and GAME as each quarter of their HP goes. Empty it all to win!', 7000);
+  fuzzySays(rules('15!', 'Each quarter of their HP is a call.', '15, 30, 40, then GAME: you win!'), 7000);
   return true;
 }
 
@@ -12069,10 +11849,7 @@ function firstServe() {
   const c = game.hand.find(x => CARDS[x].serve);
   if (!c || learned('SCARD')) return false;
   store();
-  fuzzySays(
-    `<b>${CARDS[c].n}</b> is a serve card! Play it and the Serve Meter opens with its own zones. Where you hit it decides what it does.`,
-    8000
-  );
+  fuzzySays(rules(CARDS[c].n, 'A serve card opens the Serve Meter.', 'The zone you hit adds a bonus.'), 8000);
   return true;
 }
 
@@ -12082,10 +11859,7 @@ function firstStatus() {
   const c = game.hand.find(x => CARDS[x].st);
   if (!c || learned('STATUS')) return false;
   store();
-  fuzzySays(
-    `<b>${CARDS[c].n}</b> came from ${who(game.foe)}! Status cards get in your way. Spend 1 Stamina to clear one for good.`,
-    8000
-  );
+  fuzzySays(rules(CARDS[c].n, `It came from ${who(game.foe)}.`, 'Status cards get in your way.', 'Play it once to clear it.'), 8000);
   return true;
 }
 
@@ -12329,10 +12103,6 @@ async function pump() {
       game.swept = 0;
     }
     hex();
-    (game.paid || []).forEach((k, i) =>
-      setTimeout(() => mode === 'play' && courtStage.float('me', k === 'stam' ? '+1 Stamina' : '+1 card', '#ffe14a'), i * 350)
-    );
-    game.paid = [];
     if (!(firstBuff() || firstAim() || firstCounter() || firstServe() || firstStatus())) {
       firstScore();
     }
@@ -12502,7 +12272,7 @@ function serveMeter() {
     e.innerHTML =
       `<h2>${card ? CARDS[card].n : rook || game.srv.id === 'std' ? 'Your serve' : 'Your serve: ' + { tops: 'Topspin', jammer: 'Body-Jam', breaker: 'Shield-Breaker' }[game.srv.id]}</h2>`
       + `${line ? `<div class="srvl">${fuzzy()}<span>${line}</span></div>` : ''}`
-      + `<div id="meter"${B.slim ? ` style="width:${B.slim}%;margin-inline:auto"` : ''}>${B.zones.map(([k, w]) => `<i class="z ${k}" style="width:${w}%">${lab(k, w)}</i>`).join('')}`
+      + `<div id="meter">${B.zones.map(([k, w]) => `<i class="z ${k}" style="width:${w}%">${lab(k, w)}</i>`).join('')}`
       + `<u></u></div>`
       + `<div class="key" aria-live="polite">${rook ? '<span>In the box is +1 Damage on your first shot.</span>' : serveKey()}</div>`
       + `<div class="acts"><button id="sgo">Tap anywhere to hit!</button>`
@@ -13048,7 +12818,7 @@ function swipe(id) {
       return `<path class="ar" d="M${x - 11 * i - 8 * j} ${y - 11 * j + 8 * i}L${x} ${y}L${x - 11 * i + 8 * j} ${y - 11 * j - 8 * i}"/>`;
     })();
     e.innerHTML =
-      `<h2>${c.n}<small>${W.txt}</small></h2><div class="tm"><u></u></div>`
+      `<h2>${c.n}<small>${W.txt}</small></h2>${first ? '<p class="srvl">Swipe the card along the path. Stay in the gold!</p>' : ''}<div class="tm"><u></u></div>`
       + `<div class="fld"><svg viewBox="-10 -6 220 122" aria-hidden="true"><g style="--g:${2 * run.gold}px;--y:${2 * run.clean}px">${pathOf(W, 'ed')}${pathOf(W, 'cl')}${pathOf(W, 'cr')}</g>${arrow}<polyline class="tr"/></svg>`
       + `<div class="crd ${kind(c)} ${c.up ? 'upg' : ''}">${artOf(c)}</span></div></div>`;
     e.style.top = $('stat').offsetTop + 'px';
@@ -13073,9 +12843,7 @@ function swipe(id) {
       crd.style.transform = `translate(${M.x + x * M.k - M.fx}px,${M.y + y * M.k - M.fy}px)`;
     };
     put(a);
-    if (first) {
-      fuzzySays(`<b>Touch shot!</b> Hold the card and swipe it along the path. Stay in the gold for a CRISP!`);
-    }
+    $('tip').style.display = 'none';
     const settle = () => finish('auto');
     const quit = () => {
       end = true;
@@ -13440,14 +13208,15 @@ function defend() {
     // the shot as it is announced comes first. What the prompt can take off stands apart, in gold
     const sum = q => {
       const d = game.after(q, full);
-      const more = q ? '' : `<span class="au">Deflect: -${[game.cutBy('good'), ...game.dfl.map(p => ({ stam: '+1 Stamina', draw: '+1 card' })[p])].join(', ')}</span><span class="au">Gold: -${game.cutBy('perfect')} and COUNTER!</span>`;
+      const more = !q ? `<span class="au">Deflect: -${game.cutBy('good')}</span><span class="au">Gold: -${game.cutBy('perfect')}, ${game.goldPays}</span>` : '';
       return lossSum(d, `<span>${icoP}${d < full ? `${full}${icoTo}${d}` : `Shot ${full}`}</span>`).replace(/<\/span>$/, more + '</span>');
     };
     e.id = 'def';
     e.setAttribute('role', 'dialog');
     e.setAttribute('aria-label', `Deflect: ${G.n}`);
     e.innerHTML =
-      `<h2>${game.move.n}!<small>${G.txt}</small></h2>${sum('')}`
+      `<h2>${game.move.n}!<small>${G.txt}</small></h2>`
+      + `${first ? `<p class="srvl">${{ tap: 'Tap 1, 2, 3, 4', paddle: 'Drag under the ball', grid: 'Start at the orange dot' }[k]} to soften the shot. A miss costs nothing extra.</p>` : ''}${sum('')}`
       + `${k === 'paddle' ? '' : '<div class="tm"><i></i><u></u></div>'}<div class="fld"></div>`;
     e.style.top = $('stat').offsetTop + 'px';
     if (game.sand) {
@@ -13455,10 +13224,7 @@ function defend() {
       e.style.bottom = $('foot').offsetHeight + 'px';
     }
     $('app').append(e);
-    if (first) {
-      const how = { tap: 'Tap 1, 2, 3, 4 to soften the shot.', paddle: 'Drag the paddle under the ball.', grid: 'Drag along the shape, from the orange dot.' }[k];
-      fuzzySays(`<b>Deflect it!</b> ${how} ${k === 'paddle' ? 'Catch it in the gold' : 'Finish while the bar is gold'} for a COUNTER! A miss costs nothing extra.`);
-    }
+    $('tip').style.display = 'none';
     let end = false;
     let t = -350;
     let last = _p();
@@ -13640,13 +13406,13 @@ async function call(t) {
     b.innerHTML = `${t}!<small>${SURF[TOWER[n]].n}</small>`;
     // once the call is off the screen, so you see the floor change first
     const g = game;
-    setTimeout(() => game === g && !g.over && mode === 'play' && fuzzySays(`<b>${SURF[TOWER[n]].n}!</b> ${FLOORS[n]}`, 7000), 1300);
+    setTimeout(() => game === g && !g.over && mode === 'play' && fuzzySays(rules(SURF[TOWER[n]].n + '!', FLOORS[n]), 7000), 1300);
   }
   if (n === 4) {
     courtStage.cheer = now() + 1300;
   }
   {
-    const c = $('score');
+    const c = $('sb');
     c.classList.remove('pop');
     void c.offsetWidth;
     c.classList.add('pop');
@@ -13733,7 +13499,7 @@ async function run(e) {
     snd.ctr();
     courtStage.hit(6);
     courtStage.pose('me', 'fh', 'focus', 300);
-    say('me', e.bounce ? 'Rebound!' : 'COUNTER!', 900, 1);
+    say('me', 'COUNTER!', 900, 1);
     await courtStage.ball([a.u, a.v + 1], [b.tu, b.tv + 0.8], { ...STY.top, ms: 260 * fast, fat: 1.6, col: '#ffc91f' });
     courtStage.puff([b.tu, b.tv + 0.8, 0.8]);
     courtStage.pose('op', 'idle', 'hurt', 400);
@@ -14234,7 +14000,7 @@ function lesson() {
         () => card('bh', 'Metronome! This one’s on me: any attack is free and hits 50% harder. Then you get a new pattern.'),
         () => card('fh', 'Last beat: F. An off-beat card costs you nothing, it just holds your place.'),
         () => card('bh', 'F is done! Now B is flashing, so play a Backhand.'),
-        () => card('fh', 'First beat: F. The +1 on a card means it fits the beat.')
+        () => card('fh', 'First beat: F. A glowing card fits the beat.')
       ][game.hand.length - 1]()
     );
   }
@@ -14244,9 +14010,9 @@ function lesson() {
       ? card(
           id,
           {
-            tops: 'New serves! Each one has its own bar. Start with the safe one.',
-            jammer: 'Good! Now a tricky one. Its gold zone moves while you wait.',
-            gamble: 'Last one: thin gold, big reward. Go for it!'
+            tops: 'New serves! Same bar, new ideas. Start with the safe one.',
+            under: 'Good! This one can’t miss. It’s all about their next shot.',
+            saver: 'Last one: it costs nothing, and yellow or gold pays Stamina back!'
           }[CARDS[id].id]
         )
       : { act: 'next', done: 1, t: 'That’s serving! Look at the bar first, then pick your zone. Miss, and the second serve still gives what the card says.', el: $('foe') };
@@ -14282,33 +14048,6 @@ function allow(act, id) {
   if (s && s.act === act && (act !== 'card' || s.id === id)) return true;
   nudge();
   return false;
-}
-
-// Where Fuzzy's box hides the least of the players and the shot box
-function clearSpot(ct, bh, low) {
-  low = Math.max(9, low);
-  const z = courtStage.sc();
-  const r = ['me', 'op'].map(k => {
-    const [x, y] = courtStage.head(k);
-    return [x - 12 * z, y + ct.top - 4, 24 * z, 41 * z];
-  });
-  const it = $('intent').getBoundingClientRect();
-  if (it.width) {
-    r.push([it.left, it.top, it.width, it.height]);
-  }
-  let best = low;
-  let cost = 1e9;
-  for (let y = low; y >= Math.min(low, ct.top + 9); y -= 6) {
-    let c = 0;
-    for (const [, b, w, h] of r) {
-      c += w * Math.max(0, Math.min(y + bh + 6, b + h) - Math.max(y - 4, b));
-    }
-    if (c < cost - 1) {
-      cost = c;
-      best = y;
-    }
-  }
-  return best;
 }
 
 function tutor() {
@@ -14362,8 +14101,7 @@ function tutor() {
     s.el.scrollIntoView({ block: 'nearest' });
     q = s.el.getBoundingClientRect();
   }
-  const tp = $('tip');
-  const box = s.el.id === 'bplay' ? tp.getBoundingClientRect() : null;
+  const box = s.el.id === 'bplay' ? $('tip').getBoundingClientRect() : null;
   const m = 7;
   const x = Math.round(q.left - m);
   const y = Math.round(q.top - m);
@@ -14384,15 +14122,9 @@ function tutor() {
   r.className = s.lo || s.act === 'boost' || s.act === 'next' ? 'lo' : '';
   {
     const bh = b.offsetHeight;
-    const ct = $('court').getBoundingClientRect();
-    const roof = $('hand').getBoundingClientRect().top - 18;
-    b.style.top =
-      (s.lo
-        ? y + h + 18 + bh > roof
-          ? Math.max(9, y - 18 - bh)
-          : y + h + 18
-        : clearSpot(ct, bh, (tp.style.display === 'flex' ? tp.getBoundingClientRect().top : ct.bottom) - bh - 13))
-      + 'px';
+    // above the hand, or below what Fuzzy points at when that sits in the same spot
+    const under = s.el.closest('#stat,#say');
+    b.style.top = (under ? y + h + 14 : Math.max($('ends').getBoundingClientRect().top, $('say').getBoundingClientRect().bottom - bh - 6)) + 'px';
   }
   Object.assign(r.style, { display: 'block', left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
 }
@@ -14476,7 +14208,7 @@ const beltTag = b => `<i class="belt" style="--c:${b.c}" role="img" aria-label="
 // The way in: pick a category, or one of the lessons
 function practice(back) {
   const m = () => practice(back);
-  const open = COURSE.slice(0, Math.max(1, reached()));
+  const open = COURSE.slice(0, Math.max(1, reached())).filter(n => n !== DRILLS[2] || reached() < 4);
   const n = +prefs.get('dojo-visits') || 0;
   prefs.set('dojo-visits', n + 1);
   mode = 'dojo';
@@ -14558,7 +14290,7 @@ function dojoTab(cat) {
   sandState.run = 0;
   hud();
   if (DOJO[cat].def) {
-    fuzzySays('<b>Coach hits, you Deflect.</b> Pick a game. The balls keep coming until you tap Stop. You can’t lose anything in here.', 9000);
+    fuzzySays(rules('Coach hits, you Deflect', 'Pick a game below.', 'Tap Stop to end it. You can’t lose.'), 9000);
   }
 }
 
@@ -14581,7 +14313,7 @@ async function feed(k) {
   stopFeed();
   if (auto) {
     snd.no();
-    return fuzzySays('<b>Timing is on Auto</b>, so these would Deflect themselves. Tap Timing at the top to turn it On, then try again.');
+    return fuzzySays(rules('Timing is on Auto', 'These would Deflect themselves.', 'Tap Timing at the top to turn it On.'));
   }
   const g = game;
   const st = sandState;
@@ -15324,7 +15056,7 @@ const adviceName = (a, paid) =>
     serve: () => 'Learn a new serve',
     rack: () => `Buy ${KIT[a.id].n}`,
     save: () => 'Save your money'
-  })[a.k]() + (paid && EXTRA[a.k] ? ` for $${EXTRA[a.k]}` : '');
+  })[a.k]() + (paid && EXTRA[a.k] ? ` for $${game.price(a.k)}` : '');
 
 // One pick with its reason. The button goes to the card it is about
 const pickBox = (a, paid) =>
@@ -15468,7 +15200,10 @@ function askFuzzy(back) {
 
 /* ---------- Pro Shop ---------- */
 const shopBox = () => {
-  if (!game.shop) return note || (game.m && game.stage === 'hub') ? `<p class="used">Shop pick used${note ? `<b>${note}</b>` : ''}</p>` : '';
+  if (!game.shop) {
+    const wait = game.m && !game.lastRound;
+    return note || (game.m && game.stage === 'hub') ? `<p class="used">${wait ? 'Next free shop pick: before the final' : 'Shop pick used'}${note ? `<b>${note}</b>` : ''}</p>` : '';
+  }
   const here = game.trip.stop === 'shop' && !game.m ? SHOPS[game.t] : 0;
   const pool = game.tradePool().length;
   const cuts = game.cuttable().length;
@@ -15494,11 +15229,11 @@ const done = (t, s) => {
   hub();
 };
 
-// Paid extras, between the rounds of a tour event
+// Paid extras, between the rounds of a cup
 let bought = '';
 
 const EXTRAS = [
-  ['x0', 'up', 'Upgrade', 'Make one more card stronger'],
+  ['x0', 'up', 'Upgrade', `Make one card stronger. The next one costs $${UPSTEP} more this cup`],
   ['x1', 'cut', 'Cut', 'Remove one more starter card'],
   ['x2', 'item', 'Refill', 'Pick 1 of 2 items for your Sideline Bag'],
   ['x3', 'ice', 'Ice Bath', '+1 Endurance'],
@@ -15523,7 +15258,7 @@ function extras() {
     `<button class="fr xrow ${rec ? 'rec' : ''}" id="${id}" ${no ? 'disabled' : ''}>${img}<span><b>${t}${rec ? FZPICK : ''}</b>${txt}${no ? `<small>${no}</small>` : ''}</span><em>$${pr}</em></button>`;
   const l = rack
     ? b('xr', KIT[rack].n, RACKPAY, KIT[rack].txt, game.cash < RACKPAY ? `You need $${RACKPAY}` : '', `<img src="${kitArt(rack)}" alt="">`, tip?.k === 'rack')
-    : EXTRAS.filter(x => x[1] !== 'serve' || game.un > 2).map(([id, k, t, txt]) => b(id, t, EXTRA[k], txt, game.closed(k), '', tip?.k === k)).join('');
+    : EXTRAS.filter(x => x[1] !== 'serve' || game.un > 2).map(([id, k, t, txt]) => b(id, t, game.price(k), txt, game.closed(k), '', tip?.k === k)).join('');
   const d = document.createElement('div');
   d.className = 'drw';
   d.innerHTML =
@@ -15650,7 +15385,7 @@ function bench(cut, paid) {
   const maxed = [...new Set(game.deck)].filter(c => CARDS[c].up);
   ov(
     pan(
-      `<h2>${cut ? 'Cut a card' : 'Upgrade a card'}${paid ? ` for $${EXTRA[cut ? 'cut' : 'up']}` : ''}</h2>`
+      `<h2>${cut ? 'Cut a card' : 'Upgrade a card'}${paid ? ` for $${game.price(cut ? 'cut' : 'up')}` : ''}</h2>`
         + `<p>${cut ? 'A thinner deck draws your best shots more often.' : 'Pick 1 card. Each copy can be upgraded once, and the gold line shows what it turns into.'}</p>`
         + `${tip ? whyLine(tip.why, adviceName(tip)) : ''}${ids.map((c, i) => mark(cut ? row(c, 'button', `id="o${i}"`).replace('</b>', copies(c).n > 1 ? ` <em>1 of ${copies(c).n}</em></b>` : '</b>') : upRow(c, `id="o${i}"`), c)).join('')}`
         + `${!cut && maxed.length ? `<p><b>Already upgraded:</b> ${maxed.map(c => CARDS[c].n + (copies(c).n > 1 ? ` x${copies(c).n}` : '')).join(', ')}.</p>` : ''}`
@@ -15676,7 +15411,7 @@ const optRow = (icon, t, txt, id, off = '') =>
 // What the bag gave you
 function gained(o, next) {
   const T = {
-    up: () => [`${CARDS[o.id].n} upgraded!`, row(o.id + '+')],
+    rest: () => ['+1 Endurance!', '<p>You can lose one more match before you win your first cup.</p>'],
     gear: () => [`You got ${KIT[o.id].n}!`, kitRow(o.id) + bagLine(o.id)],
     item: () => [
       `You got ${ITEMS[o.id].n === 'Energy Shot' ? 'an' : 'a'} ${ITEMS[o.id].n}!`,
@@ -15705,12 +15440,12 @@ function coachBag(next) {
     pan(
       `<h2>Coach’s Bag</h2><p>Coach has something for your first tournament. Pick 1.</p>`
         + `${optRow('bag', 'Play it safe', 'Get 1 random item for your Sideline Bag.', 'g0')}`
-        + `${optRow('up', 'Extra practice', 'Upgrade 1 random starter card.', 'g1')}`
+        + `${optRow('banana', 'A proper breakfast', '+1 Endurance for your first cup.', 'g1')}`
         + `${optRow('risk', 'Take a gamble', 'Lose 1 Endurance to get 1 random piece of gear.', 'g2')}`
     )
   );
   on('g0', () => take('safe'));
-  on('g1', () => take('up'));
+  on('g1', () => take('rest'));
   on('g2', () => take('risk'));
 }
 
@@ -15758,7 +15493,7 @@ function swap() {
 }
 
 function sure(cut, c, paid) {
-  const pr = paid ? ` for $${EXTRA[cut ? 'cut' : 'up']}` : '';
+  const pr = paid ? ` for $${game.price(cut ? 'cut' : 'up')}` : '';
   const safe = paid
     ? game.base.deck.includes(c)
       ? '<p>You keep this even if you get knocked out.</p>'
@@ -15975,7 +15710,7 @@ const bagTab = () =>
   `${locker()}${tipBox('GEAR') || gearTip()}`
   + (game.un > 3 ? `<div class="wallr"><p>${game.eq ? `<b>${WALL[game.eq].n}.</b> ${WALL[game.eq].txt}` : '<b>Racket wall.</b> Loud frames with a catch, for your fourth cup on.'}</p>`
     + (game.stage === 'tour' ? '<button class="btn alt" id="rw">Racket wall</button>' : '') + '</div>' : '')
-  + (game.un > 1 ? `<div class="lrow"><p><b>Metronome.</b> Play 3 beats in order, and your next attack is free and 50% stronger. Optional.</p><button class="btn alt" id="mto" aria-pressed="${!!game.metro}">${game.metro ? 'On' : 'Off'}</button></div>` : '')
+  + (game.un > 1 && game.un < 4 ? `<div class="lrow"><p><b>Metronome.</b> Play 3 beats in order, and your next attack is free and 50% stronger. Optional. Boost replaces it after your third trophy.</p><button class="btn alt" id="mto" aria-pressed="${!!game.metro}">${game.metro ? 'On' : 'Off'}</button></div>` : '')
   + (game.un >= PRO.from ? `<div class="lrow"><p><b>Pro difficulty.</b> From your fourth cup on, rivals have ${pct(PRO.hp)} more HP and deal ${pct(PRO.dmg)} more Damage. Same prizes. Optional.</p><button class="btn alt" id="prd" aria-label="Pro difficulty" aria-pressed="${!!game.pro}">${game.pro ? 'On' : 'Off'}</button></div>` : '')
   + `${bagBox()}<div class="acts"><button class="btn" id="dk">View Deck <small>${game.deck.length} cards</small></button></div>`;
 
@@ -16119,11 +15854,11 @@ const OFFERS = {
   },
   5: {
     h: 'New from your third cup on', say: 'Time you had more than one serve. Come and hit a few.',
-    txt: '<p><b>New serves.</b> Every serve has its own bar. Easy ones are wide. Bold ones are thin, fast, and worth it. Miss, and you still get what the card says.</p><p><b>Moving gold.</b> From here on, some gold zones start to wander. Watch first, then hit.</p>'
+    txt: '<p><b>New serves.</b> The first ones use the bar you know, with wide zones. Trickier ones come with later trophies. Miss, and you still get what the card says.</p><p><b>Moving gold.</b> From here on, some gold zones start to wander, just a little at first. Watch, then hit.</p>'
   },
   2: {
     h: 'New from your fourth cup on', say: 'Shields, Counters and Boost. Want a quick lesson?',
-    txt: '<p><b>Shields</b> are the gold diamonds. They stop most Damage until you crack them. Your first attack each turn cracks 1.</p>'
+    txt: '<p><b>Shields</b> are the gold diamonds. They stop most Damage until you crack them. Your first attack each turn cracks 1.</p><p><b>One bonus at a time.</b> Boost takes over from the Metronome from here on.</p>'
   }
 };
 
@@ -16317,8 +16052,8 @@ async function begin(fresh) {
   if (game.sand) {
     return fuzzySays(
       game.dojo.def
-        ? '<b>Coach hits, you Deflect.</b> Pick a game. The balls keep coming until you tap Stop. You can’t lose anything in here.'
-        : '<b>Swing away!</b> Played cards come right back. Switch what you practice with the buttons below the court.',
+        ? rules('Coach hits, you Deflect', 'Pick a game below.', 'Tap Stop to end it. You can’t lose.')
+        : rules('Swing away!', 'Played cards come right back.', 'The buttons switch what you practice.'),
       9000
     );
   }
@@ -16329,10 +16064,8 @@ async function begin(fresh) {
   if (first || (!firstBuff() && !firstAim() && !firstCounter() && !firstServe() && !tutState && game.turn === 1 && !game.m && game.lvl() === 4)) {
     fuzzySays(
       game.lvl() === 1
-        ? '<b>Your turn!</b> Pick a red card, then tap a lane. An open lane hits harder, but the next shot comes back harder too. Hit right at '
-            + (f.the ? 'them' : f.s)
-            + ' to jam it.'
-        : '<b>Shields up!</b> The gold diamonds stop most Damage. Your first attack each turn cracks 1, and a COUNTER! cracks 2 more.'
+        ? rules('Your turn!', 'Pick a red card, then a lane.', 'Open lane: both hit harder.', `At ${f.the ? 'them' : f.s}: a weaker reply.`)
+        : rules('Shields up!', 'Gold diamonds stop most Damage.', 'Your first attack each turn cracks 1.', 'A COUNTER! cracks 2 more.')
     );
   }
 }
@@ -16385,7 +16118,7 @@ const cup = t => `<div class="cup"><img src="${cupArt(t)}" alt="${TIERS[t].n} tr
 // What each of the first three trophies opens up, by step
 const UNLOCKS = {
   2: '<div class="up1">Unlocked: the Trophy Map, +1 Endurance</div><p style="margin-top:8px">Pick your own route from here. There’s a bonus too: the Metronome, if you want it.</p>',
-  3: '<div class="up1">Unlocked: new serves, +1 Endurance</div><p style="margin-top:8px">Each one has its own bar, its own risk and its own reward.</p>',
+  3: '<div class="up1">Unlocked: new serves, +1 Endurance</div><p style="margin-top:8px">The easy ones come first. Trickier ones follow with later trophies.</p>',
   4: '<div class="up1">Unlocked: Shields, Counters and Boost</div><p style="margin-top:8px">Rivals get tougher, and so do you. Three more venues open too. These charge an entry fee.</p>'
 };
 
@@ -16898,10 +16631,10 @@ function help(back) {
   ov(
     pan(
       `<h2>How to play</h2>`
-        + `<p>Each match is one battle. Take your opponent’s HP to 0 to win it. The umpire calls 15, 30, 40 and GAME as each quarter of it goes. If your HP hits 0 first, you lose ${LOSS} Endurance and go back to the Club Hub to try again.</p>
+        + `<p>Each match is one battle. Take your opponent’s HP to 0 to win it. The umpire calls 15, 30, 40 and GAME as each quarter of it goes. If your HP hits 0 first, you lose ${LOSS} Endurance and go back to the Club Hub to try again. The ball at the top shows how much you have left. The box above the court shows their next shot and the HP it will cost you.</p>
 <h3>Your serve</h3>`
         + `<p>Every match opens with your serve. Tap anywhere, or press Space, while the marker is over the zone you want. ${u > 1 || (game && !game.drill && game.m > 0) ? `BODY gives Guard and a weaker first shot at you. DEEP adds ${SERVES.std.win.deep.dmg} Damage to your first shot. The gold sliver is an ACE! with a miss zone next to it. Miss, and your second serve goes in without a bonus. Safe Serve skips the bar for +${SERVE.safe.cov} Guard.` : 'Get it in the box for +1 Damage on your first shot.'}</p>`
-        + `${u > 2 ? '<p>From your third cup on, the bar changes from match to match, and some ACE! zones wander. Read it before you hit.</p><h3>Serve cards</h3><p>Playing a serve card opens the Serve Meter right away, with that card’s own zones. A clean hit deals its Damage at once and counts as an attack. It has no lane. Miss the zones and your second serve still gives everything printed on the card.</p>' : ''}
+        + `${u > 2 ? '<p>From your third cup on, the bar can change from match to match, and some ACE! zones wander, a little more with each cup. Read it before you hit.</p><h3>Serve cards</h3><p>Playing a serve card opens the Serve Meter right away, with that card’s own zones. A clean hit deals its Damage at once and counts as an attack. It has no lane. Miss the zones and your second serve still gives everything printed on the card. Steady serves come first, trickier ones with later trophies. An upgraded serve has a wider ACE! zone that wanders less, and the same Damage.</p>' : ''}
 <h3>Your turn</h3>`
         + `<p>Draw 5 cards and spend 3 Stamina, or 4 on the first turn of a match. Guard stops damage until your next turn. Tap a card to preview it, tap again to play it. On a keyboard, use 1 to 9 for cards${from(4, ', B to Boost')} and E to end the turn.</p>
 <h3>Aiming</h3>`
@@ -16911,19 +16644,19 @@ function help(back) {
         + `<dt>At their body</dt><dd>No bonus. Their next shot is ${LANE.jam} weaker, once per turn.</dd><dt>Wrong-foot</dt>`
         + `<dd>+${LANE.wrong} Damage when you hit the lane they just ran out of. No harder reply.</dd></dl>
 <h3>Timing your shots</h3>`
-        + `<p>Every stroke is timed. Tap anywhere, or press Space.</p><dl><dt>Drives</dt><dd>A strike zone slides over the ball. Tap when the ball is in the gold. Every shot has its own pattern, and it’s printed on the card.</dd>`
+        + `<p>Every stroke is timed. Tap anywhere, or press Space.</p><dl><dt>Drives</dt><dd>A strike zone slides over the ball. Tap when the ball is in the gold. Every shot has its own pattern. Tap a card to see it.</dd>`
         + `<dt>Touch shots</dt><dd>Slices, lobs, moonballs and drop shots. Swipe the card along the path, and stay in the gold. On a keyboard, they are timed like a drive.</dd>`
         + `<dt>Volleys</dt><dd>A circle grows. Tap when it sits on the gold circle. At the Net, every drive is a volley.</dd>`
         + `<dt>Power shots</dt><dd>Each has its own swing. Overhead Smash: tap when the falling ball is in the gold. Inside-Out Forehand: stop the needle. Counter-Smash: hold to charge, let go in the gold. Around the Post: stop the marker in a tiny gold zone.${from(2, ' On the needle and the marker, the gold starts to wander after your first trophy.')}</dd></dl>`
-        + `<p><b>A card always gives the number printed on it</b>, however you time it. Good timing adds: CLEAN (yellow) +${SWING.add.clean}, CRISP! (gold) +${SWING.add.crisp}, or +${SWING.bars.precise.crisp} on Around the Post. On a card that only blocks, it adds Guard. The small gold number on a card is its CRISP! bonus. Upgraded cards have a wider gold zone. Practice it all in Fuzzy’s Dojo.</p>
+        + `<p><b>A card always gives the number printed on it</b>, however you time it. Good timing adds: CLEAN (yellow) +${SWING.add.clean}, CRISP! (gold) +${SWING.add.crisp}, or +${SWING.bars.precise.crisp} on Around the Post. On a card that only blocks, it adds Guard. Upgraded cards have a wider gold zone. Practice it all in Fuzzy’s Dojo.</p>
 <h3>Deflect and Counter</h3>`
-        + `<p>When their shot comes, you get a short game. The shot box says which one. Miss it, and the shot lands as announced, never harder. Finish it to <b>Deflect</b>: the shot deals less, and some Guard cards pay you back. Finish it in the gold for a COUNTER!: it deals even less, brings nothing extra, and ${u > 3 ? 'you crack 1 Shield and earn 1 Boost, or hit back if they have no Shields' : 'you hit back'}. The prompt shows the numbers. Fuzzy’s Dojo has all three games under Defense.</p>`
+        + `<p>When their shot comes, you get a short game. Miss it, and the shot lands as announced, never harder. Finish it to <b>Deflect</b>: the shot deals less. Finish it in the gold for a COUNTER!: it deals even less, brings nothing extra, and ${u > 3 ? 'you earn 1 Boost and crack 1 Shield, or hit their HP if they have no Shields up' : 'you hit back'}. The prompt shows the numbers. Fuzzy’s Dojo has all three games under Defense.</p>`
         + `<dl><dt>Tap 1-2-3-4</dt><dd>Tap the circles in order. Keys 1 to 4.</dd><dt>Paddle</dt><dd>Slide under the ball. Arrow keys.</dd><dt>Trace</dt><dd>Draw the shape over the dots. Arrow keys, or 1 to 9.</dd></dl>`
         + `<p><b>Guard or HP?</b> The green shield is your Guard, from the cards you play. It always takes its share first, before any timing. The red heart is the HP you lose. Gold diamonds are Shields, and only rivals have those.</p>`
         + `<p><button class="btn alt" id="htim">Timing: ${auto ? 'Auto' : 'On'}</button>`
         + `<br>On Auto, nothing sweeps: every card gives its printed number, the opening serve is a Safe Serve, and you Deflect every shot, but never in the gold.${from(3, ' Serve cards land in their widest zone, never an ACE!')}${from(4, ' Cards with a flag always COUNTER!')}</p>
 <h3>Your career</h3>`
-        + `<p>Win a cup to earn its trophy. There are eight. Rounds 1 and 2 earn a piece of gear (you can wear ${GEARMAX} at once) and one free Pro Shop visit: Upgrade, Cut${from(2, ', Trade-In')} or Ice Bath. You start with ${START} Endurance. Your first two trophies each bring +1 Endurance. Your first three each bring a new card, and something new to play with. If you run out of Endurance, you restart that cup with the deck and gear you brought to it.</p>
+        + `<p>Win a cup to earn its trophy. There are eight. Rounds 1 and 2 each earn a piece of gear (you can wear ${GEARMAX} at once). Reaching the final brings one free Pro Shop pick: Upgrade, Cut${from(2, ', Trade-In')} or Ice Bath.${from(2, ' Arriving at a venue brings another.')} You start with ${START} Endurance. Your first two trophies each bring +1 Endurance. Your first three each bring a new card, and something new to play with. If you run out of Endurance, you restart that cup with the deck and gear you brought to it.</p>
 <h3>Sideline Bag</h3>`
         + `<p>Each match win earns a random item if one of your 2 slots is empty. Tap an item on the court during your turn, then tap Use. It costs no Stamina and works once.</p>`
         + `<dl>${Object.keys(ITEMS)
@@ -16931,15 +16664,15 @@ function help(back) {
           .map(k => `<dt>${ITEMS[k].n}</dt><dd>${ITEMS[k].txt}</dd>`)
           .join('')}</dl>
 <h3>Coach’s Bag</h3>`
-        + `<p>Coach’s Bag gives a new career 1 perk of your choice.</p>
+        + `<p>Coach’s Bag gives a new career 1 perk of your choice: an item, some Endurance, or gear.</p>
 ${from(
   4,
   `<h3>Counter${L(4)}</h3>`
     + `<p>Some cards carry a flag that says COUNTER! ${auto ? 'Play one' : 'Hit one CRISP!'} to crack 2 Shields, cut their next shot in half, keep its extras away and earn 1 Boost. One card counter per turn. A defense in the gold counters too.</p>`
 )}
-${from(4, `<h3>Break${L(4)}</h3>` + `<p>The gold diamonds are Shields. While they are up, only a quarter of your damage gets in, so cards show what gets in, with the full hit in brackets. The dark tag with the gold diamond is how many Shields the card cracks. Your first attack each turn cracks 1 Shield, whatever the card. At 0 Shields the enemy is BROKEN: they skip their next turn and take 1.5x damage until they get back up.</p>`)}
+${from(4, `<h3>Break${L(4)}</h3>` + `<p>The gold diamonds are Shields. While they are up, only a quarter of your damage gets in, so Damage on cards turns grey. Pick a card, and the line under the HP bars shows what gets in and how many Shields it cracks. Your first attack each turn cracks 1 Shield, whatever the card. At 0 Shields the enemy is BROKEN: they skip their next turn and take 1.5x damage until they get back up.</p>`)}
 ${from(4, `<h3>Boost${L(4)}</h3>` + `<p>Every COUNTER! earns 1 Boost Point, and so do a few cards and items. You can hold 3. Tap Boost to spend 1 or 2 on your next attack for 1 or 2 extra hits. Every extra hit cracks 1 Shield, or save them for a BROKEN enemy.</p>`)}
-${from(
+${u > 3 ? '' : from(
   2,
   `<h3>Metronome, optional${L(2)}</h3>`
     + `<p>Turn it on or off in your Bag. The 3 beats show a pattern: ${PATS.map(p => `${p.n} (${p.w.join(', ')})`)
@@ -16947,7 +16680,7 @@ ${from(
       .replace(
         /, (?=[^,]*\([^)]*\)$)/,
         ' or '
-      )}. F is Forehand, B is Backhand. A card with +1 fits the flashing beat and builds 1 Rhythm. Purple either-wing cards fit any beat. Other cards just hold your place. At 3, your next attack costs 0, hits 50% harder and brings a new pattern.</p>`
+      )}. F is Forehand, B is Backhand. A glowing card fits the flashing beat and builds 1 Rhythm. Purple either-wing cards fit any beat. Other cards just hold your place. At 3, your next attack costs 0, hits 50% harder and brings a new pattern. After your third trophy, Boost replaces it.</p>`
 )}
 ${from(
   2,
@@ -16955,7 +16688,7 @@ ${from(
     + `<p>After Sunnybrook, you choose the order. Tap a venue to see its surface, prize, difficulty and local rival. Rivals get tougher with every trophy you win, wherever you go, so no route is a trap. Three more venues open once you have ${OPENS} of the first three.</p>`
     + `<p>Every venue has a Local Pro Shop: 1 free prep before your first match, and a piece of local gear for sale. And yes, you can poke the things in the venue’s picture.</p>`
     + `<h3>Prize money and Grandma’s Tab</h3>`
-    + `<p>Every cup pays prize money, and more if you have Endurance left. Grandma takes ${TABCUT * 100}% until her Tab of $${TABSUM} is paid. Each fee you pay off adds something to her yard. If you get knocked out after winning a round, you still get part of the prize, at least $${OUTMIN}. Between rounds, the Pro Shop also sells extras as often as you can pay: Upgrade $${EXTRA.up}, Cut $${EXTRA.cut}, an item $${EXTRA.item}, 1 Endurance $${EXTRA.ice}, or, from your third cup on, a new serve card $${EXTRA.serve}.</p>`
+    + `<p>Every cup pays prize money, and more if you have Endurance left. Grandma takes ${TABCUT * 100}% until her Tab of $${TABSUM} is paid. Each fee you pay off adds something to her yard. If you get knocked out after winning a round, you still get part of the prize, at least $${OUTMIN}. Between rounds, the Pro Shop also sells extras as often as you can pay: Upgrade $${EXTRA.up} (each one you buy makes the next $${UPSTEP} dearer until the cup is over), Cut $${EXTRA.cut}, an item $${EXTRA.item}, 1 Endurance $${EXTRA.ice}, or, from your third cup on, a new serve card $${EXTRA.serve}.</p>`
 )}
 ${from(
   4,
@@ -17129,10 +16862,17 @@ $('intent').onclick = e => {
     tp.style.display = 'none';
     return;
   }
+  const full = game.incoming();
   const p = !auto && game.prompt;
   fuzzySays(
-    `<b>${game.move.n}.</b> ${who(game.foe, 1)}’s next shot. It lands when you end your turn. The green shield is your Guard and takes its share first. The red heart is the HP you lose.`
-      + `${p ? ` Then you can Deflect it. <b>${DEFEND.games[p].n}:</b> ${DEFEND.games[p].txt}` : ''}`
+    game.brk === 2
+      ? rules('BROKEN!', 'They skip their next shot.', 'They take 1.5x Damage.')
+      : rules(
+          game.move.n,
+          `Shot ${full}, Guard stops ${full - Math.max(0, full - Math.max(0, game.cov + game.pw('zone') - game.rattled()))}.`,
+          `You lose ${game.through()} HP.`,
+          p && `Deflect: ${DEFEND.games[p].txt.replace('!', '').toLowerCase()}.`
+        )
   );
 };
 
@@ -17140,8 +16880,8 @@ $('met').onclick = () =>
   tutState
   || fuzzySays(
     game.need
-      ? `<b>${PATS[game.pat].n}: ${PATS[game.pat].w.join(', ')}.</b> Play the flashing beat for +1 Rhythm. Other cards just hold your place. After 3 beats, your next attack is free and hits 50% harder.`
-      : '<b>Metronome!</b> Your next attack is free and hits 50% harder. Then you get a new pattern.'
+      ? rules(`Rhythm: ${PATS[game.pat].w.join(', ')}`, 'Play the flashing beat next.', 'Other cards just hold your place.', '3 beats: a free attack, 50% stronger.')
+      : rules('Metronome!', 'Your next attack is free.', 'It hits 50% harder.')
   );
 
 $('bend').onclick = endTurn;
