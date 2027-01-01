@@ -150,6 +150,10 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 .total{display:flex;justify-content:center;align-items:baseline;gap:9px;background:#ffe08a;color:#3b1c0e;border-radius:13px;padding:9px;margin-bottom:8px;font:25px/1 var(--disp)}.total u{text-decoration:none;font-size:20px}.total b:last-child{font-size:31px}
 @media(min-width:820px) and (min-height:521px) and (min-aspect-ratio:1/1){#score{font-size:17px}#score b{font-size:22px}#score em{font-size:16px}@container (max-width:230px){#score span{display:none}#score em{font-size:14px}}}
 @media(min-width:820px) and (max-width:1060px){#view span{display:none!important}}@media(max-height:520px) and (orientation:landscape){#table{gap:2px 12px;padding-block:3px 6px}#ask{gap:0}#prompt{font-size:16px;line-height:1}#score b{font-size:16px}#score em{padding:2px 7px}}
+/* who is waiting at the end of this world */
+#scout{position:absolute;right:8px;top:4px;z-index:3;display:flex;align-items:center;gap:5px;background:#2a120cd9;color:#ffb3a6;border-radius:17px;padding:2px 11px 2px 4px;font:14px/1 var(--disp);box-shadow:0 0 0 2px #ff8f7a80}#scout::after{content:"";position:absolute;inset:-6px -8px -8px}#scout svg{width:30px;height:31px}#scout[hidden]{display:none}.scouting #trait{max-width:calc(100% - 110px)}
+.scoutrow{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:8px 12px 8px 8px;margin-bottom:10px;font-size:15px;line-height:1.25}.scoutrow svg{width:62px;flex:none}.scoutrow b{display:block;font-size:19px;color:#ffb3a6}.scoutrow small{display:block;font-size:14.5px;color:#ffe27a;margin-top:3px}
+@media(min-width:820px) and (min-height:521px) and (min-aspect-ratio:1/1){#scout{right:24px;top:20px;font-size:16px}#scout svg{width:36px;height:37px}.scouting #trait{max-width:calc(100% - 150px)}}
 /* bevels and lifts */
 #lan,#left{background:var(--grain),linear-gradient(#ffffff12,#0000 40%),var(--panel);box-shadow:inset 0 1px 0 #ffffff26,inset 0 -3px 0 #0004,0 3px 6px #0005}
 .slot.full{box-shadow:0 0 0 2px var(--amber),inset 0 1px 0 #ffffff3a,0 4px 6px #0006}#quota{box-shadow:inset 0 3px 5px #0008,0 1px 0 #ffffff1f}#quota i{background:linear-gradient(#f0a02c,#b9690c);box-shadow:inset 0 2px 0 #ffe27a80}#quota.foe i{background:linear-gradient(#ef5560,#a81d28)}
@@ -293,7 +297,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <button class="badge" id="mute" aria-label="Sound"></button>
  </header>
  <section id="shaft" aria-label="The shaft"><canvas id="cv"></canvas>
-  <div id="cols"></div><button id="trait" hidden></button><button id="poke" hidden><b>Tap! -2%</b></button><div id="banner" aria-live="polite"></div><div id="lcard"></div><div id="tally" hidden></div>
+  <div id="cols"></div><button id="trait" hidden></button><button id="scout" hidden></button><button id="poke" hidden><b>Tap! -2%</b></button><div id="banner" aria-live="polite"></div><div id="lcard"></div><div id="tally" hidden></div>
   <button id="surface" hidden></button>
  </section>
  <section id="table" aria-label="The card table">
@@ -332,6 +336,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <li><b>Traits</b> change the rules for one level. You can see them in the dirt and the air. After level 20 there are two at once. Tap the label at the top to read it.</li>
   <li><b>Toys</b> cost gold. Pocky can carry 5. Tap any trick or toy to see what it does.</li>
   <li><b>Bosses:</b> digging you have left when you reach a boss hits it. Barks hurt it too. Bosses patch your holes after every dig, and each one has its own trick. Tap the label at the top to read it.</li>
+  <li><b>Next boss:</b> on the level before a boss, tap the face at the top to see its trick.</li>
   <li><b>Draws</b> are new every dig. Spare ones pay $1 each if the roof holds.</li>
   <li><b>The flag</b> clears the level. The very bottom also pays $10, once per level.</li>
   <li><b>Spare digs</b> pay $15 each when you move on.</li>
@@ -516,6 +521,7 @@ const valueOf=k=>Math.round(fire('onValue',{kind:k,v:LOOT[k].v}).v);
    A boss sleeps in the last rows. Digging power left when Pocky gets there, and any bark in reach, hits it.
    Each has one twist that is live while it is awake. */
 const TWISTS={hide:'hides under one column. Dig there to hit twice as hard!',shell:'has a hard shell that blocks small hits. Save up for one big dig!',noise:'hates noise. The more leftovers you keep, the harder you hit!',heat:'heats up with every card you draw. Dig early to hit harder!'};
+const SCOUT={grumble:['Grumble hides. Dig under him to hit twice as hard!','Pen a mix of suits, to match the sign above him.'],slurp:["Auntie Slurp's shell blocks small hits.",'Save pen cards for one huge dig.'],batilda:['Batilda hates noise. More leftovers hit harder!','Stay just under the roof limit.'],cinder:['Cinder heats up with every draw.','Fill your pen. Pen cards use no draws.'],gloom:['Gloom has 3 hearts and 3 tricks. One dig breaks one heart.','Save your best pen cards for the last heart.']};
 const BOSSES=[{id:'grumble',name:'Grumble',twists:['hide'],hp:140},{id:'slurp',name:'Auntie Slurp',twists:['shell'],hp:140},{id:'batilda',name:'Batilda',twists:['noise'],hp:150},{id:'cinder',name:'Cinder',twists:['heat'],hp:165},{id:'gloom',name:'Gloom',twists:['heat','noise','hide'],hearts:3,digs:2,hp:270}];
 let SHELL=.12; // share of full health that the shell blocks on every dig
 const heartsOf=(b,n)=>{let k=n;while(k>1&&b.hp<=Math.floor(b.max*(k-1)/n))k--;return k};
@@ -941,7 +947,7 @@ function render(){
  if(S.auto)S.hand=grouped(p);
  theme();
  proj=st==='PLAYING'||st==='TARGET_COLUMN'?[...Array(COLS).keys()].map(c=>simulateDig(S.grid,c,playAt(p,c))):[];
- view=outlook(p);renderHud();renderScore(p);
+ view=outlook(p);renderHud();renderScore(p);renderScout();
  // draws left + leftovers: the only two numbers on the table
  const digging=st==='ANIMATING_DIG',lit=!digging&&S.lantern>0,paid=digging&&S.spare>0; // spare draws turn into coins
  $('lan').className=digging?(paid?'paid':'out'):S.lantern<=2?'low':'';
@@ -1011,6 +1017,10 @@ function flyToPile(id,keep){const e=cardEls.get(id);if(!e||reduced||!e.animate)r
 const bump=id=>{const e=$(id);e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')};
 let themed=-1;function theme(){const k=tut!=null?0:worldOf(S.stratum)%BIOMES.length;if(k===themed)return;themed=k;dirty=true;['clay','panel','edge','dull'].forEach((v,i)=>document.documentElement.style.setProperty('--'+v,BIOMES[k].ui[i]))}
 function showLayer(){cardT=performance.now()+(reduced?0:2100);const e=$('lcard'),b=isBoss(S.stratum),w=worldOf(S.stratum)%5,n=stepOf(S.stratum),tr=traits();cardT+=[0,900,2300][tr.length];e.innerHTML=`<span>${b?'Boss!':'Level '+S.stratum}</span><b>${b?bossOf(S.stratum).name:biome().name}</b><p>${[0,1,2,3].map(i=>i<3?`<i class="${i<n?'done':i===n?'here':''}"></i>`:`<i class="den ${n===3?'here':''}">${WHO[BOSSES[w].id]}</i>`).join('')}</p>${tr.map(t=>`<small><b>${t.name}</b>${t.say}</small>`).join('')}`;e.className='';void e.offsetWidth;e.className=['go','go slow','go slow two'][tr.length]}
+/* The boss at the end of this world, shown from the level before so there is time to get ready. */
+const scouted=()=>tut==null&&stepOf(S.stratum)===2?bossOf(S.stratum+1):null;
+function renderScout(){const b=scouted(),e=$('scout'),on=!!b&&!scene&&S.state==='PLAYING';e.hidden=!on;$('shaft').classList.toggle('scouting',on);if(on&&e.dataset.b!==b.id){e.dataset.b=b.id;e.innerHTML=WHO[b.id]+'<span>Next</span>';e.setAttribute('aria-label','Next boss: '+b.name)}}
+const scoutHTML=()=>{const b=scouted();if(!b)return'';const[a,c]=SCOUT[b.id];return`<div class="scoutrow">${WHO[b.id]}<div><b>Next: ${b.name}</b>${a}<small>${c}</small></div></div>`};
 function bossTip(){if(awake()&&S.state==='PLAYING'&&!scene)tip((bossOf(S.stratum).hearts&&!S.boss.turn?'Gloom has 3 hearts. One dig breaks one. ':'')+bossOf(S.stratum).name+' '+TWISTS[twist()],WHO[bossOf(S.stratum).id])}
 function renderHud(){
  {const w=traits(),k=twist(),e=$('trait');e.hidden=!!scene||!w.length&&!k;e.textContent=w.length?w.map(t=>t.name).join(' + '):k?TWIST_NAME[k]+(shown&&(k==='noise'||k==='heat')?': ×'+bossK(shown,0).toFixed(1):k==='shell'?': blocks '+short(S.boss.max*SHELL):''):''}
@@ -1049,7 +1059,7 @@ function renderShop(){
  const full=S.relics.length>=MAX_RELICS,next=S.stratum+1,list=S.offers.filter(id=>!S.relics.includes(id)).map(relicById),b=S.divesLeft*SPARE_DIVE_BONUS,pp=S.paint;
  if(S.swap&&full){const r=relicById(S.swap),c=S.gift?0:cost(r.price);$('shopin').innerHTML=`<p class="swaph">Swap which toy for the ${r.name}?</p>${toyRows(id=>{const d=resale(id)-c;return`<button class="btn" data-out="${id}" ${S.gold+d<0?'disabled':''}>${d<0?'Swap<br>$'+-d:'Swap<br>+$'+d}</button>`})}<div class="row foot"><button class="btn alt grow" data-a="keep">Keep my toys</button></div>`;return}
  $('shopin').innerHTML=`<div class="who shopk">${WHO.bruno}<div>${S.gift?`<b>A present!</b>${bossOf(S.stratum).name} says thank you. ${full?'Swap one of your toys for it, or keep them all.':'Take any toy.'}`:full?"Your pack is full, but we can swap.":list.length?`<b>Bruno's toys</b>A toy helps on every dig.`:'You cleaned me out! Good dog.'}</div><span class="gold">$${S.gold}${S.saved?`<small>+$${S.saved} savings</small>`:''}</span></div>
- <div id="offers">${offers(list)}</div>
+ ${scoutHTML()}<div id="offers">${offers(list)}</div>
  ${list.length&&!S.gift?`<button class="re" data-a="reroll" ${S.gold<rollCost()?'disabled':''}>Show other toys ($${rollCost()})</button>`:''}
  ${pp?`<div class="paintrow"><span>${pp.did!=null?`${label(pp.did)} is ${pp.kind==='gold'?'golden':'rainbow'} now!`:`Paint a card ${pp.kind==='gold'?'golden':'rainbow'}: $${paintCost()}<small>${pp.kind==='gold'?'It digs double.':`It fits any suit. You have ${S.rainbow.length}${S.cap?' of '+S.cap:''}.`}</small>${pp.cards.some(penFit)?`<small class="inpen">Your pen: ${S.pen.map(label).join(' ')}</small>`:''}`}</span>${pp.did!=null?miniCard(pp.did,'disabled'):pp.cards.map(paintCardHTML).join('')}</div>`:''}
  ${S.relics.length?`<details class="pack"><summary>My toys</summary>${toyRows(id=>`<button class="btn alt" data-sellr="${id}">Sell<br>$${resale(id)}</button>`)}</details>`:''}
@@ -1086,6 +1096,7 @@ const TIPS=[
  {id:'pen',when:()=>S.state==='PLAYING'&&S.hand.length>HAND&&S.sel!=null&&S.pen.length<PEN&&seen.includes('left2'),at:'#pen',say:()=>'Or save a card in the pen. It waits there for any later dig!'},
  {id:'power',when:()=>inHand()&&!!view&&shown.power>0&&!shown.cave&&S.turns>1&&seen.includes('dig'),at:'#score',say:()=>'This is how strong your dig is, and what you need to win. Tap it to see how it adds up!'},
  {id:'rain',when:()=>inHand()&&!!shown&&S.hand.some(id=>standIn(id,shown.melds)!=null),at:'#hand .as',say:()=>'Rainbow cards take the suit their Match needs. This one counts as '+LIKES[standIn(S.hand.find(id=>standIn(id,shown.melds)!=null),shown.melds)]+' now.'},
+ {id:'scout',when:()=>S.state==='PLAYING'&&!$('scout').hidden,at:'#scout',say:()=>`${scouted().name} is the next boss! Tap here to see the trick, and get ready.`},
  {id:'penplay',when:()=>inHand()&&S.pen.length>0&&S.turns>0,at:'#pen',say:()=>'Tap a pen card to play it. It does not use a draw. Then drop one card.'},
  {id:'sign',when:()=>inHand()&&shown&&!shown.cave&&S.turns>0,at:signSpot,say:()=>`This sign likes ${LIKES[S.badge[2]]}. Match them, dig here, and they dig double! Tap any sign to read it.`},
  {id:'buried',when:()=>S.state==='PLAYING'&&S.divesLeft<S.divesMax&&goldenTile(),at:goldenTile,say:()=>'Dig up a buried card and it goes in your pen, painted for good.'},
@@ -1741,6 +1752,7 @@ $('deck').onclick=()=>draw('deck');
 $('disc').onclick=()=>{if(S.hand.length>HAND){S.sel!=null?discard(S.sel):tip('Tap a card in your hand first, then drop it here.')}else draw('discard')};
 $('dig').onclick=pressDig;$('shaft').addEventListener('pointerdown',()=>{if(S.state==='ANIMATING_DIG')speed=2.500});$('surface').onclick=()=>{recall=true;$('surface').hidden=true};
 $('pen').onclick=e=>{const b=e.target.closest('[data-pen]');if(b)tapPen(+b.dataset.pen)};
+$('scout').onclick=()=>{const b=scouted();if(b)tip('Next boss! '+SCOUT[b.id].join(' '),WHO[b.id])};
 $('trait').onclick=()=>{const w=traits();w.length?tip(w.map(t=>t.name+': '+t.say).join(' '),true):bossTip()};
 $('sort').onclick=()=>{S.sort=S.sort==='rank'?'suit':'rank';S.auto=true;sfx.tick();save();render()};
 $('tt').onclick=e=>{if(e.target.id==='ttoff'){setTips(false);tip('Tips are off. You can turn them back on under the ? button.',true)}else doneTip();sfx.tick();tipTick()};
