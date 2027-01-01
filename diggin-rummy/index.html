@@ -154,6 +154,12 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 #scout{position:absolute;right:8px;top:4px;z-index:3;display:flex;align-items:center;gap:5px;background:#2a120cd9;color:#ffb3a6;border-radius:17px;padding:2px 11px 2px 4px;font:14px/1 var(--disp);box-shadow:0 0 0 2px #ff8f7a80}#scout::after{content:"";position:absolute;inset:-6px -8px -8px}#scout svg{width:30px;height:31px}#scout[hidden]{display:none}.scouting #trait{max-width:calc(100% - 110px)}
 .scoutrow{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:8px 12px 8px 8px;margin-bottom:10px;font-size:15px;line-height:1.25}.scoutrow svg{width:62px;flex:none}.scoutrow b{display:block;font-size:19px;color:#ffb3a6}.scoutrow small{display:block;font-size:14.5px;color:#ffe27a;margin-top:3px}
 @media(min-width:820px) and (min-height:521px) and (min-aspect-ratio:1/1){#scout{right:24px;top:20px;font-size:16px}#scout svg{width:36px;height:37px}.scouting #trait{max-width:calc(100% - 150px)}}
+/* moving toys */
+#toybar{position:fixed;z-index:95;width:max-content;max-width:min(290px,calc(100vw - 16px));background:var(--grain),#fff7e4;color:#3b1c0e;border-radius:16px;padding:11px 14px 12px;font-size:15.5px;line-height:1.3;box-shadow:0 0 0 3px #5c2814,0 10px 22px #000a;text-align:center}#toybar[hidden]{display:none}#toybar>b{display:block;font-size:20px;color:#b8322a}#toybar p{margin:3px 0 0}#toybar em{display:inline-block;margin-top:7px;font:15px/1 var(--disp);color:#fff;background:#2f8f5b;border-radius:9px;padding:5px 9px}
+#toybar div{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:9px;font:17px/1 var(--disp)}#toybar .btn{min-width:62px;padding:8px}#toybar .btn:disabled{background:#d9c5a4;color:#a08868}
+#relics .held{outline:3px solid #fff;outline-offset:1px}#relics .dragging{z-index:5;transition:none!important;box-shadow:0 8px 14px #0009,0 0 0 2px #ffe27a;cursor:grabbing}
+.slot .cpy{position:absolute;right:-6px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:#fff2d8;box-shadow:0 0 0 2px #7a2f0a;display:grid;place-items:center}.slot .cpy svg{width:17px!important;height:17px!important}
+.mv{grid-column:2/4;display:flex;gap:8px;margin-top:4px}.mv button{flex:1;min-height:44px;border-radius:11px;background:#e9d2a8;color:#5c2814;font-size:18px}.mv button:disabled{opacity:.35}
 /* bevels and lifts */
 #lan,#left{background:var(--grain),linear-gradient(#ffffff12,#0000 40%),var(--panel);box-shadow:inset 0 1px 0 #ffffff26,inset 0 -3px 0 #0004,0 3px 6px #0005}
 .slot.full{box-shadow:0 0 0 2px var(--amber),inset 0 1px 0 #ffffff3a,0 4px 6px #0006}#quota{box-shadow:inset 0 3px 5px #0008,0 1px 0 #ffffff1f}#quota i{background:linear-gradient(#f0a02c,#b9690c);box-shadow:inset 0 2px 0 #ffe27a80}#quota.foe i{background:linear-gradient(#ef5560,#a81d28)}
@@ -310,6 +316,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
  </section>
 </main>
 <div id="peek" role="tooltip" hidden></div>
+<div id="toybar" role="dialog" aria-label="Toy" hidden></div>
 <aside id="help" hidden>
  <div class="sws"><button class="sw" id="music" role="switch" aria-checked="true">Music<i></i></button><button class="sw" id="sounds" role="switch" aria-checked="true">Sounds<i></i></button><button class="sw" id="tips" role="switch" aria-checked="true">Tips<i></i></button></div>
  <h2>How to play</h2>
@@ -334,7 +341,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <li><b>Tricks</b> are free. You pick one after every level, plus one more for every 3 bones you dig up. The same trick again makes it stronger.</li>
   <li><b>Savings:</b> every $10 you keep earns $1 at the next shop, up to $5.</li>
   <li><b>Traits</b> change the rules for one level. You can see them in the dirt and the air. After level 20 there are two at once. Tap the label at the top to read it.</li>
-  <li><b>Toys</b> cost gold. Pocky can carry 5. Tap any trick or toy to see what it does.</li>
+  <li><b>Toys</b> cost gold. Pocky can carry 5. Tap any trick or toy to see what it does, or to move a toy. Order matters to Copycat, who copies the toy to its right.</li>
   <li><b>Bosses:</b> digging you have left when you reach a boss hits it. Barks hurt it too. Bosses patch your holes after every dig, and each one has its own trick. Tap the label at the top to read it.</li>
   <li><b>Next boss:</b> on the level before a boss, tap the face at the top to see its trick.</li>
   <li><b>Draws</b> are new every dig. Spare ones pay $1 each if the roof holds.</li>
@@ -410,7 +417,7 @@ const RELICS=[
  {id:'sausage',tag:'draw',fact:'+3 draws',name:'Sausage Lantern',price:50,desc:'3 more draws on every dig.',
   icon:'<path d="M16 12Q24 2 32 12" fill="none" stroke="#414a54" stroke-width="3"/><rect x="11" y="12" width="26" height="30" rx="5" fill="#ffcf5c" stroke="#5c2814" stroke-width="3"/><path d="M18 34Q14 24 24 20T30 20" stroke="#b8452c" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M19 32Q17 26 24 22" stroke="#f08a66" stroke-width="2" fill="none"/>',
   onDiveStart(x){x.lantern+=3}},
- {id:'badger',tag:'gold',name:'Treasure Magnet',price:55,desc:'Also grabs all treasure in the column to the right.',
+ {id:'badger',nocopy:true,tag:'gold',name:'Treasure Magnet',price:55,desc:'Also grabs all treasure in the column to the right.',
   icon:'<path d="M6 8v16a18 18 0 0 0 36 0V8H30v16a6 6 0 0 1-12 0V8Z" fill="#d8262f" stroke="#5f0d14" stroke-width="2"/><path d="M6 8h12v8H6ZM30 8h12v8H30Z" fill="#e8eef4" stroke="#5f0d14" stroke-width="2"/>',
   onTileDig(x){x.grab(x.r,x.c+1)}},
  {id:'boots',tag:'dig',name:'Big Boots',price:60,desc:'Matches of 4 or more cards dig triple.',
@@ -427,7 +434,7 @@ const RELICS=[
   onLevelStart(x){x.digs+=1}},
  {id:'bank',tag:'gold',fact:()=>'+$'+interest()+' now',name:'Piggy Bank',price:40,desc:'Savings can earn up to $40 a level instead of $5.',
   icon:'<path d="M12 36l-2 7h7l1-4h12l1 4h7l-2-8" fill="#e87a96" stroke="#7d2b46" stroke-width="2"/><ellipse cx="24" cy="26" rx="18" ry="14" fill="#ff9fb8" stroke="#7d2b46" stroke-width="2.500"/><path d="M9 15l-1-8 9 5" fill="#ff9fb8" stroke="#7d2b46" stroke-width="2"/><ellipse cx="8" cy="27" rx="5" ry="5.500" fill="#e87a96" stroke="#7d2b46" stroke-width="2"/><circle cx="17" cy="22" r="2.200" fill="#24110b"/><path d="M22 14h9" stroke="#7d2b46" stroke-width="3" stroke-linecap="round"/>',
-  onInterest(x){x.cap=40}},
+  onInterest(x){x.cap=x.cap<40?40:x.cap+40}},
  {id:'polish',tag:'dig',name:'Gold Polish',price:60,desc:'Golden cards dig four times as deep.',
   icon:'<rect x="9" y="6" width="26" height="36" rx="5" fill="#ffc83d" stroke="#8f5405" stroke-width="2.500" transform="rotate(-9 22 24)"/><path d="M21 14l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z" fill="#fff6cf"/><path d="M39 4l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff" stroke="#8f5405"/>',
   onCalculateMeld(x){if(x.phase==='score')x.chips+=share(x,(m,id)=>golden(id))}},
@@ -454,8 +461,8 @@ const RELICS=[
   onCalculateMeld(x){if(x.phase==='score'&&x.melds.length)x.chips+=Math.max(...x.melds.map(m=>m.cards.reduce((a,id)=>a+chipsOf(id),0)))}},
  {id:'treats',tag:'dig',name:'Tiny Treats',price:45,desc:'A, 2, 3, 4 and 5 dig as deep as a King.',
   icon:'<path d="M7 19h34l-4 24H11Z" fill="#e2322f" stroke="#6d1016" stroke-width="2.500"/><path d="M14 19l1 24M24 19v24M34 19l-1 24" stroke="#fff2d8" stroke-width="4"/><g fill="#d99a4a" stroke="#7a4614" stroke-width="1.800"><circle cx="14" cy="14" r="6"/><circle cx="34" cy="14" r="6"/><circle cx="24" cy="10" r="7"/></g>',
-  onCardValue(x){if(rank(x.id)<6)x.value=13}},
- {id:'rope',tag:'dig',name:'Skipping Rope',price:55,desc:'Matches in a row may skip one number, like 4-5-7.',
+  onCardValue(x){if(rank(x.id)<6)x.value=x.value<13?13:x.value+13}},
+ {id:'rope',nocopy:true,tag:'dig',name:'Skipping Rope',price:55,desc:'Matches in a row may skip one number, like 4-5-7.',
   icon:'<path d="M9 15Q2 45 24 43T39 15" fill="none" stroke="#4fb8ff" stroke-width="4"/><path d="M9 4v13M39 4v13" stroke="#6d1016" stroke-width="9" stroke-linecap="round"/><path d="M9 4v13M39 4v13" stroke="#ff5a6e" stroke-width="5" stroke-linecap="round"/><path d="M17 30l5-8 6 7 5-8" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
   onCalculateMeld(x){if(x.phase==='detect')x.rules.skip=true}},
  {id:'lamp',tag:'draw',name:'Night Lamp',price:55,desc:'Every spare draw digs 4% deeper.',
@@ -463,8 +470,13 @@ const RELICS=[
   onCalculateMeld(x){if(x.phase==='score')x.mult*=1+.04*S.lantern}},
  {id:'sign',tag:'dig',name:'Big Signpost',price:55,desc:'Column signs dig triple.',
   icon:'<path d="M24 10v35" stroke="#6b3a16" stroke-width="6"/><path d="M6 8h28l8 7-8 7H6Z" fill="#ffc83d" stroke="#6b3a16" stroke-width="2.500" stroke-linejoin="round"/><path d="M42 25H16l-7 6 7 6h26Z" fill="#8fdc9a" stroke="#6b3a16" stroke-width="2.500" stroke-linejoin="round"/><path d="M20 19q-7-5-3-8 2-1 3 1 1-2 3-1 4 3-3 8Z" fill="#c3202b"/>',
-  onSign(x){x.k=2}}
+  onSign(x){x.k+=1}},
+ {id:'copycat',tag:'copy',name:'Copycat',price:75,desc:'Copies the toy to its right. Tap your toys to move them.',
+  icon:'<path d="M8 6l9 8h14l9-8 2 20q0 17-18 17T6 26Z" fill="#ff9d4d" stroke="#7a2f0a" stroke-width="2.500" stroke-linejoin="round"/><path d="M11 12l4 4-4 3ZM37 12l-4 4 4 3Z" fill="#ffd0b0"/><path d="M20 15l1 6M24 14v7M28 15l-1 6" stroke="#7a2f0a" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="24" cy="33" rx="9" ry="6.500" fill="#fff2d8"/><circle cx="16" cy="26" r="3" fill="#24110b"/><circle cx="32" cy="26" r="3" fill="#24110b"/><circle cx="17" cy="25" r="1" fill="#fff"/><circle cx="33" cy="25" r="1" fill="#fff"/><path d="M22 30h4l-2 2.500Z" fill="#e3506a"/><path d="M19 34q3 3 5-1 2 4 5 1M9 31l-7-1M9 35l-6 2M39 31l7-1M39 35l6 2" stroke="#7a2f0a" stroke-width="1.700" fill="none" stroke-linecap="round"/>'}
 ];
+/* Copycat repeats the next toy's hooks. Toys marked nocopy do something that cannot happen twice. */
+const copied=(list,i=list.indexOf('copycat'))=>{const r=i<0?null:relicById(list[i+1]);return r&&!r.nocopy?r:null};
+const copySay=()=>{const r=relicById(S.relics[S.relics.indexOf('copycat')+1]),c=copied(S.relics);return c?'Copying '+c.name:r?`Can't copy ${r.name}`:'No toy to its right'};
 /* ============================== TRICKS ==============================
    Free, stackable talents that shape a run. Same hooks as relics, plus the trick's level n (1 to 3).
    Extra hooks: onValue {v} for treasure prices. onCalculateDeadwood also carries max (roof limit) and bark. */
@@ -514,7 +526,7 @@ const svg=r=>`<svg viewBox="0 0 48 48" aria-hidden="true">${r.icon}</svg>`;
    so S.relics and S.tricks stay as they are even if a hook throws. */
 let lent=null;const gear=()=>lent||S;
 function withGear({relics=gear().relics,tricks=gear().tricks},f){const was=lent;lent={relics,tricks};try{return f()}finally{lent=was}}
-function fire(hook,ctx){const G=gear();for(const id of G.relics){const r=relicById(id);if(r&&r[hook])r[hook](ctx)}for(const id in G.tricks){const t=trickById(id);if(t&&t[hook])t[hook](ctx,G.tricks[id])}for(const w of traits())if(w[hook])w[hook](ctx);return ctx}
+function fire(hook,ctx){const G=gear();G.relics.forEach((id,i)=>{const r=id==='copycat'?copied(G.relics,i):relicById(id);if(r&&r[hook])r[hook](ctx)});for(const id in G.tricks){const t=trickById(id);if(t&&t[hook])t[hook](ctx,G.tricks[id])}for(const w of traits())if(w[hook])w[hook](ctx);return ctx}
 const valueOf=k=>Math.round(fire('onValue',{kind:k,v:LOOT[k].v}).v);
 
 /* ============================== BOSSES ==============================
@@ -743,7 +755,7 @@ function credits(hand,play=S.play){
  const q0=q;for(const id in T0)if(trickById(id).plus){tricks={...tricks,[id]:T0[id]};const n=count();if(n.plus>q.plus)out.push({sel:`[data-t="${id}"]`,name:trickById(id).name,cards:[],mult:n.plus-q.plus});q=n}
  put({chips:z.chips,mult:z.mult*half,blast:q0.blast},q0,'#trait',traits().filter(w=>w.onCalculateMeld||w.onCalculateDeadwood).map(w=>w.name).join(' + '));
  const step=(sel,name)=>{const n=count();put(q,n,sel,name);q=n};
- for(const id of R0){relics=[...relics,id];step(`[data-r="${id}"]`,relicById(id).name)}
+ R0.forEach((id,i)=>{if(id==='copycat')return;relics=[...relics,id];step(`[data-r="${id}"]`,relicById(id).name);if(R0[i-1]==='copycat'){relics=[...relics.slice(0,-1),'copycat',id];step('[data-r="copycat"]','Copycat')}});
  for(const id in T0)if(!trickById(id).plus){tricks={...tricks,[id]:T0[id]};step(`[data-t="${id}"]`,trickById(id).name)}
  if(half>1)out.push({name:'No leftovers!',times:2});return out}
 const SIGN=[...SUIT,'★'],times=k=>'×'+(+k.toFixed(k<3?2:1)),short=n=>n>=1000?(n/1000).toFixed(n<10000?1:0)+'k':String(Math.round(n));
@@ -774,15 +786,15 @@ const gain=(a,b)=>({pw:a.p.power?Math.round((b.p.power/a.p.power-1)*100):b.p.pow
 function noteHelp(){const all=outcome();for(const id of S.relics){const d=gain(withGear({relics:S.relics.filter(x=>x!==id)},outcome),all),h=S.help[id]??={n:0,pw:0,g:0,bark:0};h.n++;h.pw+=d.pw;h.g+=d.g;h.bark+=d.bark}}
 const factOf=r=>typeof r.fact==='function'?r.fact():r.fact;
 function helped(id){const r=relicById(id),h=S.help[id],avg=k=>h?Math.round(h[k]/h.n):0,pw=avg('pw'),g=avg('g'),b=avg('bark');
- const made=id==='brush'||id==='drops'?`${grown(id)} painted`:'',worth={brush:26,drops:22,clover:40,sausage:16,glove:14,hat:4,bank:interest()*.8}[id]||0;
- return{pill:made||(id==='bank'?`+$${interest()} a level`:pw>0?`Digs +${pw}%`:g>0?`+$${g} a dig`:b>0?`Barks +${b}%`:factOf(r)&&r.fact!=='Grows'?factOf(r):h?'No help yet':'New'),score:h||worth?worth+pw+g*1.2+b*.2:999}}
+ const made=id==='brush'||id==='drops'?`${grown(id)} painted`:'',worth={brush:26,drops:22,clover:40,sausage:16,glove:14,hat:4,bank:interest()*.8}[id==='copycat'?copied(S.relics)?.id:id]||0;
+ return{pill:made||(id==='copycat'?copySay():id==='bank'?`+$${interest()} a level`:pw>0?`Digs +${pw}%`:g>0?`+$${g} a dig`:b>0?`Barks +${b}%`:factOf(r)&&r.fact!=='Grows'?factOf(r):h?'No help yet':'New'),score:h||worth?worth+pw+g*1.2+b*.2:999}}
 function tryOut(item,trick){
  const L=S.last,fact=factOf(item);if(!L)return{pill:fact||'',score:fact?20:5};
- const a=outcome();const b=withGear(trick?{tricks:{...S.tricks,[item.id]:(S.tricks[item.id]||0)+1}}:{relics:[...S.relics,item.id]},outcome);
- const d=gain(a,b),painted=S.golden.length,rain=S.rainbow.length;
- const need={hat:a.p.cave?50:8,sausage:a.p.melds.length<2?45:26,eyes:a.p.melds.length<2?38:20,clover:48,bank:interest()*1.2,brush:44,drops:S.relics.includes('prism')?60:30,jar:Math.max(8,46-S.stratum*2),bones:Math.max(8,52-S.stratum*2),prism:rain*7,polish:painted*3,glove:isBoss(S.stratum+1)?46:14,woof:d.bark*.4+(a.p.cave?30:6)}[item.id]||0;
- const bonk=L.boss&&d.hurt>0?d.hurt>500?'Reaches the boss!':`+${d.hurt}% bonk`:'',pill=(item.id==='glove'&&bonk)||fact||bonk||(d.rows>0?`+${d.rows} ${d.rows>1?'rows':'row'}`:d.pw>0?`+${d.pw}% digging`:d.g>0?'+$'+d.g:d.bark>0?`+${d.bark}% bark`:'');
- return{pill,last:!!pill&&pill!==fact,score:need+d.pw+Math.max(0,d.rows)*9+Math.max(0,d.g)*.22+d.bark*.15}}
+ const a=outcome();const b=withGear(trick?{tricks:{...S.tricks,[item.id]:(S.tricks[item.id]||0)+1}}:{relics:withToy(S.relics,item.id)},outcome);
+ const d=gain(a,b),nocat=item.id==='copycat'&&!S.relics.some(id=>!relicById(id).nocopy),painted=S.golden.length,rain=S.rainbow.length;
+ const need={hat:a.p.cave?50:8,sausage:a.p.melds.length<2?45:26,eyes:a.p.melds.length<2?38:20,clover:48,bank:interest()*1.2,brush:44,drops:S.relics.includes('prism')?60:30,jar:Math.max(8,46-S.stratum*2),bones:Math.max(8,52-S.stratum*2),copycat:S.relics.some(id=>!relicById(id).nocopy)?14:0,prism:rain*7,polish:painted*3,glove:isBoss(S.stratum+1)?46:14,woof:d.bark*.4+(a.p.cave?30:6)}[item.id]||0;
+ const bonk=L.boss&&d.hurt>0?d.hurt>500?'Reaches the boss!':`+${d.hurt}% bonk`:'',pill=(item.id==='glove'&&bonk)||fact||bonk||(d.rows>0?`+${d.rows} ${d.rows>1?'rows':'row'}`:d.pw>0?`+${d.pw}% digging`:d.g>0?'+$'+d.g:d.bark>0?`+${d.bark}% bark`:nocat?'Needs another toy':'');
+ return{pill,last:!!pill&&pill!==fact&&!nocat,score:need+d.pw+Math.max(0,d.rows)*9+Math.max(0,d.g)*.22+d.bark*.15}}
 function runDig(col,play){
  play=playAt(play,col);S.last={grid:S.grid.map(r=>r.map(t=>({...t}))),hand:[...S.hand],col,lantern:S.lantern,boss:S.boss&&{...S.boss}};if(tut==null)noteHelp();speed=1;S.play=play;S.cave=play.cave;S.spare=play.cave||tut!=null?0:S.lantern*SPARE_DRAW_BONUS;S.gold+=S.spare;if(S.spare)sfx.cash();render();parade(play,()=>dash(col,play))}
 function bossHurt(d,x,y){if(S.boss&&!d&&awake()){sfx.rock();foe.shield=performance.now()+600;floats.push({x,y:y+th,t:'Blocked!',col:'#cfe6ff',big:1,l:1.400});return}if(!d||!S.boss)return;d=Math.round(d);S.boss.hp=Math.max(0,S.boss.hp-d);foe.hurt=performance.now()+450;sfx.bonk();shake=reduced?0:18;floats.push({x,y:y+th,t:'-'+fmt(d),col:'#ff8f7a',big:1,l:1.400});chips(x,y+th*1.500,50,20,'#ffe27a',14);renderHud();if(S.boss.hp<=0){foe.calm=performance.now();banner('You did it!');sfx.gem(5);hearts(2,BOSS_ROW,16);cheer=performance.now()+2500}}
@@ -855,9 +867,13 @@ function nextLayer(){iris(()=>{S.stratum++;startStratum();keepBest();const w=wor
 const resale=id=>Math.floor((S.paid[id]??relicById(id).price)/2);
 function forget(id){S.relics=S.relics.filter(x=>x!==id);delete S.help[id];delete S.grow[id];delete S.paid[id]}
 /* With a full pack, picking a toy first asks which one goes back. The money from the old toy counts toward the new one. */
+/* New toys go last. Copycat goes where it would have helped your last dig the most. */
+function withToy(list,id){if(id!=='copycat')return[...list,id];let best=null;list.forEach((n,i)=>{if(relicById(n).nocopy)return;const l=[...list.slice(0,i),id,...list.slice(i)];let v=0;if(S.last){const o=withGear({relics:l},outcome);v=o.p.power+o.g*10+o.p.blast}if(!best||v>best.v)best={v,l}});return best?best.l:[id,...list]}
+const canMove=()=>tut==null&&!scene&&S.state!=='ANIMATING_DIG'&&S.state!=='GAME_OVER'&&S.relics.length>1;
+function moveToy(id,to){const from=S.relics.indexOf(id);to=Math.max(0,Math.min(S.relics.length-1,to));if(!canMove()||from<0||to===from)return;mark();S.relics.splice(from,1);S.relics.splice(to,0,id);sfx.snap(1.2);save();render()}
 function buy(id,el,out){const r=relicById(id),c=S.gift?0:cost(r.price);if(S.relics.includes(id)||S.gold+(out?resale(out):S.relics.length>=MAX_RELICS?Math.max(...S.relics.map(resale)):0)<c)return;
  if(S.relics.length>=MAX_RELICS&&!out){S.swap=id;sfx.tick();return render()}
- mark();if(out){S.gold+=resale(out);forget(out)}S.gold-=c;S.paid[id]=c||cost(r.price)/2;S.gift=false;S.swap=null;celebrate(el,r);S.relics.push(id);sfx.yip();save();render()}
+ mark();if(out){S.gold+=resale(out);forget(out)}S.gold-=c;S.paid[id]=c||cost(r.price)/2;S.gift=false;S.swap=null;celebrate(el,r);S.relics=withToy(S.relics,id);sfx.yip();save();render()}
 const rollCost=()=>cost(10)*2**(S.rolls||0),paintCost=()=>cost(PAINT_PRICE+10*(S.brushes||0));
 function reroll(){if(S.gold<rollCost())return;mark();S.gold-=rollCost();S.rolls=(S.rolls||0)+1;rollToys();sfx.whoosh();save();render()}
 function sellRelic(id){mark();S.gold+=resale(id);forget(id);sfx.cash();save();render()}
@@ -992,11 +1008,11 @@ function render(){
  const d=$('dig'),hits=Math.round(Math.max(0,...proj.map(q=>q.hurt))),deep=proj.map(q=>q.row),lo=Math.min(...deep),hi=Math.max(...deep);d.disabled=!(st==='TARGET_COLUMN'||playing&&!over);d.className=st==='TARGET_COLUMN'||d.disabled?'':p.cave?(S.risk?'bad':'wait'):p.gin?'gin':'ready';
  d.innerHTML=st==='TARGET_COLUMN'?'Back':p.cave&&!over?(S.risk?'Dig anyway?<small>You lose half the treasure</small>':'DIG<small>The roof would fall</small>'):`DIG<small>${over&&playing?'drop a card first':playing?hits?hits>=S.boss.hp?'This could win!':'Hits for '+fmt(hits):awake()&&hiRow()>=BOSS_ROW?'Too weak for the shell':toFlag(hi)?'Can reach the flag!':view?.win?'Can clear the level!':(lo===hi?hi:lo+' to '+hi)+(hi===1&&lo===1?' row deep':' rows deep'):''}</small>`;
  // relics
- $('relics').innerHTML=(tut==null?`<button class="slot bonechip" data-bone="1" aria-label="Bones">${BONE}${S.bones}/${BONES_PER_TRICK}</button>`:'')+S.relics.map(relicById).map(r=>`<button class="slot full" data-r="${r.id}" aria-label="${r.name}">${svg(r)}${r.count?`<b class="cnt">${r.count()}</b>`:''}</button>`).join('')+Object.keys(S.tricks).map(trickById).map(t=>`<button class="slot trick" data-t="${t.id}" aria-label="${t.name} level ${S.tricks[t.id]}">${svg(t)}<b>${S.tricks[t.id]}</b></button>`).join('');
+ $('relics').innerHTML=(tut==null?`<button class="slot bonechip" data-bone="1" aria-label="Bones">${BONE}${S.bones}/${BONES_PER_TRICK}</button>`:'')+S.relics.map(relicById).map(r=>`<button class="slot full" data-r="${r.id}" aria-label="${r.name}">${svg(r)}${r.count?`<b class="cnt">${r.count()}</b>`:''}${r.id==='copycat'&&copied(S.relics)?`<i class="cpy">${svg(copied(S.relics))}</i>`:''}</button>`).join('')+Object.keys(S.tricks).map(trickById).map(t=>`<button class="slot trick" data-t="${t.id}" aria-label="${t.name} level ${S.tricks[t.id]}">${svg(t)}<b>${S.tricks[t.id]}</b></button>`).join('');
  // columns
  [...$('cols').children].forEach((b,c)=>{const q=proj[c],on=st==='TARGET_COLUMN',read=canReadSigns();b.tabIndex=on||read?0:-1;
   b.innerHTML=on?columnLabel(q,c):'';b.setAttribute('aria-label',read?`Column ${c+1} sign: ${LIKES[S.badge[c]]}`:`Dig column ${c+1}, down to row ${q?q.row:0}`)});
- renderShop();renderOver();renderJeli();teach();tipTick();
+ paintToyBar();renderShop();renderOver();renderJeli();teach();tipTick();
 }
 const BONE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 20a6 6 0 1 1 7-7l18 18a6 6 0 1 1-7 7Z" fill="#fff2d8" stroke="#6b4a2a" stroke-width="2"/></svg>';
 const FLAG='<svg viewBox="0 0 20 18" aria-hidden="true"><path d="M4 1v17" stroke="#fff" stroke-width="2.500"/><path d="M5 1l13 5-13 5Z" fill="#ffd23e"/></svg>';
@@ -1039,7 +1055,7 @@ function pickerTop(){const s=S.stratum,w=worldOf(s),n=stepOf(s),f=FRIENDS[w];
  if(n===0&&f)return`<div class="who">${WHO[f.id]}<div><b>${f.name} joins you!</b>${f.line}</div></div>`;
  if(n===3)return`<div class="who">${WHO[bossOf(s).id]}<div><b>${bossOf(s).name} is your friend now!</b>I know a good trick.</div></div>`;
  const t=n===0?"Everyone goes quiet down here. Stay close.":BANTER[w*3+n-1];return`<div class="who">${n===1?MOLE:WHO[(f||FRIENDS[3]).id]}<div>${t}</div></div>`}
-const TINT={dig:'#ffb648',rock:'#a9b8c6',bark:'#ff9a76',draw:'#ffe06a',gold:'#ffd23e',rain:'#b9a5ff',safe:'#8fd6c4',digs:'#a6dc7a',boss:'#ff8f9e',grow:'#c9a4ee'};
+const TINT={dig:'#ffb648',rock:'#a9b8c6',bark:'#ff9a76',draw:'#ffe06a',gold:'#ffd23e',rain:'#b9a5ff',safe:'#8fd6c4',digs:'#a6dc7a',boss:'#ff8f9e',copy:'#ffc49a',grow:'#c9a4ee'};
 /* A paint offer that is in the pen, or shares a number or suit with a pen card, wears a small tag that says which. */
 function penFit(id){return S.pen.includes(id)?'In pen':S.pen.some(p=>rank(p)===rank(id))?'Same '+RANK[rank(id)]:S.pen.some(p=>suit(p)===suit(id))?'Same '+SUIT[suit(id)]:''}
 function paintCardHTML(id){const f=penFit(id);return miniCard(id,`data-paint="${id}" ${f?`data-fit="${f}"`:''} ${S.gold<paintCost()?'disabled':''}`).replace(/aria-label="([^"]*)"/,(m,l)=>`aria-label="${l}${f==='In pen'?', in your pen':f?', same '+(RANK.includes(f.slice(5))?'number':'suit')+' as a card in your pen':''}"`)}
@@ -1049,11 +1065,11 @@ function offers(list,trick){
  return list.map((o,i)=>{const n=trick?S.tricks[o.id]||0:0;return`<div class="offer${i===top&&list.length>1?' best':''}" style="--t:${TINT[o.tag]};animation-delay:${i*90}ms"><i class="ico">${svg(o)}</i><b>${o.name}${n?` <u>${'★'.repeat(n+1)}</u>`:''}</b><p>${o.desc}</p>${t[i].pill?`<em>${t[i].last?'<s>Last dig:</s> ':''}${t[i].pill}</em>`:''}
  <button class="btn" ${trick?`data-learn="${o.id}"`:`data-buy="${o.id}"`} ${can(o)?'':'disabled'}>${trick?n?'Level up':'Learn':(full?'Swap<br>':'')+(S.gift?'Free!':'$'+cost(o.price))}</button></div>`}).join('')}
 /* The toys Pocky owns, with what each one has done so far. The one that helped least is marked. */
-function toyRows(button){const h=S.relics.map(helped),low=S.relics.length>1?h.reduce((a,x,i)=>x.score<h[a].score?i:a,0):-1;
- return`<div class="toys">${S.relics.map((id,i)=>{const r=relicById(id);return`<div class="toy${i===low?' least':''}">${svg(r)}<b>${r.name}</b><em>${i===low?'<u>Helps least:</u> ':''}${r.count?r.count()+' digging':h[i].pill}</em>${button(id)}</div>`}).join('')}</div>`}
-let shopKey='';
+function toyRows(button,moves){const h=S.relics.map(helped);let low=S.relics.length>1?h.reduce((a,x,i)=>x.score<h[a].score?i:a,0):-1;if(low>=0&&h[low].score>=999)low=-1;
+ return`<div class="toys">${S.relics.map((id,i)=>{const r=relicById(id);return`<div class="toy${i===low?' least':''}">${svg(r)}<b>${r.name}</b><em>${i===low?'<u>Helps least:</u> ':''}${r.count?r.count()+' digging':h[i].pill}</em>${button(id)}${moves&&S.relics.length>1?`<span class="mv"><button data-mv="${id}" data-to="${i-1}" ${i?'':'disabled'} aria-label="Move ${r.name} left">◀\uFE0E</button><button data-mv="${id}" data-to="${i+1}" ${i<S.relics.length-1?'':'disabled'} aria-label="Move ${r.name} right">▶\uFE0E</button></span>`:''}</div>`}).join('')}</div>`}
+let shopKey='',packOpen=false;
 function renderShop(){
- const on=S.state==='SHOP';$('shop').hidden=!on;if(!on){shopKey='';return}
+ const on=S.state==='SHOP';$('shop').hidden=!on;if(!on){shopKey='';packOpen=false;return}packOpen=!!$('shopin').querySelector('.pack')?.open;
  const pick=S.pending>0&&S.trickOffers,key=pick?'t'+S.pending+S.trickOffers:'s'+S.offers;const fresh=key!==shopKey;shopKey=key;$('shopin').className=fresh?'deal':'';
  if(pick){$('shopin').innerHTML=`${pickerTop()}<h2 style="text-align:center;margin:4px 0 12px">Pick a free trick!</h2><div id="offers">${offers(S.trickOffers.map(trickById),1)}</div>`;return}
  const full=S.relics.length>=MAX_RELICS,next=S.stratum+1,list=S.offers.filter(id=>!S.relics.includes(id)).map(relicById),b=S.divesLeft*SPARE_DIVE_BONUS,pp=S.paint;
@@ -1062,7 +1078,7 @@ function renderShop(){
  ${scoutHTML()}<div id="offers">${offers(list)}</div>
  ${list.length&&!S.gift?`<button class="re" data-a="reroll" ${S.gold<rollCost()?'disabled':''}>Show other toys ($${rollCost()})</button>`:''}
  ${pp?`<div class="paintrow"><span>${pp.did!=null?`${label(pp.did)} is ${pp.kind==='gold'?'golden':'rainbow'} now!`:`Paint a card ${pp.kind==='gold'?'golden':'rainbow'}: $${paintCost()}<small>${pp.kind==='gold'?'It digs double.':`It fits any suit. You have ${S.rainbow.length}${S.cap?' of '+S.cap:''}.`}</small>${pp.cards.some(penFit)?`<small class="inpen">Your pen: ${S.pen.map(label).join(' ')}</small>`:''}`}</span>${pp.did!=null?miniCard(pp.did,'disabled'):pp.cards.map(paintCardHTML).join('')}</div>`:''}
- ${S.relics.length?`<details class="pack"><summary>My toys</summary>${toyRows(id=>`<button class="btn alt" data-sellr="${id}">Sell<br>$${resale(id)}</button>`)}</details>`:''}
+ ${S.relics.length?`<details class="pack" ${packOpen?'open':''}><summary>My toys</summary>${toyRows(id=>`<button class="btn alt" data-sellr="${id}">Sell<br>$${resale(id)}</button>`,1)}</details>`:''}
  <div class="row foot">${S.divesLeft>0&&!S.boss?`<button class="btn alt" data-a="dive"><span>Dig for more gold</span><small>uses a $${SPARE_DIVE_BONUS} dig</small></button>`:''}<button class="btn grow" data-a="descend">${isBoss(next)?'Meet the boss!':'Level '+next}${b?`<small>${S.divesLeft} spare ${S.divesLeft===1?'dig':'digs'}: +$${b}</small>`:''}</button></div>`;
 }
 function renderOver(){
@@ -1110,6 +1126,7 @@ const TIPS=[
  {id:'best',when:()=>(picking()||shopping())&&seen.includes('trick'),at:'#offers .best',say:()=>'Not sure? This one suits the way you play.'},
  {id:'shop',when:()=>shopping()&&$('offers'),at:'.shopk .gold',say:()=>'Spend your gold on toys. They work on every dig!'},
  {id:'next',when:()=>shopping()&&seen.includes('shop'),at:'[data-a=descend]',say:()=>S.divesLeft?'Ready? Digs you did not use turn into gold.':'All done? Off to the next level!'},
+ {id:'copycat',when:()=>S.state==='PLAYING'&&S.relics.includes('copycat')&&S.relics.length>1,at:'#relics [data-r=copycat]',say:()=>'Copycat copies the toy to its right. Tap any toy to move it!'},
  {id:'belt',when:()=>S.state==='PLAYING'&&$('relics').children.length>1,at:'#relics [data-r],#relics [data-t]',say:()=>'Your tricks and toys live here. Tap one to see what it does.'},
  {id:'boss',when:()=>S.state==='PLAYING'&&awake(),at:'#quota',say:()=>`This is how tough ${bossOf(S.stratum).name} is. Dig down to bonk! Bosses patch every hole.`}
 ];
@@ -1761,7 +1778,23 @@ setInterval(tipTick,250);
 $('lan').onclick=()=>tip(`You get new draws every dig. Spare ones pay $${SPARE_DRAW_BONUS} each if the roof holds. A new Match gives you 2 more!`,true);
 $('quota').onclick=()=>{if(tut==null)awake()?bossTip():tip(`Fill this bar or reach the flag to clear the level. Each spare dig pays $${SPARE_DIVE_BONUS}.`,true)};
 $('left').onclick=()=>{const p=shown;tip(p.gin?'No leftovers at all. That digs twice as deep!':`Leftovers are cards with no Match. Yours add up to ${p.points}. Over ${p.max}, the roof falls in!`,true)};
-$('relics').onclick=e=>{const b=e.target.closest('[data-r]');const t=e.target.closest('[data-t]');if(t){const k=trickById(t.dataset.t);tip(k.name+' level '+S.tricks[k.id]+': '+k.desc)}if(b){const r=relicById(b.dataset.r);tip(r.name+': '+r.desc)}if(e.target.closest('[data-bone]'))tip(`Every ${BONES_PER_TRICK} bones Pocky digs up teach a free trick.`,true)};
+/* Tap a toy to read it and move it. With a mouse, toys can be dragged too. */
+let toyOpen=null;const toyDrag={};
+function openToy(id){toyOpen=id;$('tip').hidden=$('peek').hidden=true;if(id)sfx.tick();paintToyBar()}
+function paintToyBar(){const B=$('toybar'),e=toyOpen&&!scene&&$('relics').querySelector(`[data-r="${toyOpen}"]`);if(!e||S.state==='ANIMATING_DIG'||S.state==='SHOP'||S.state==='GAME_OVER'){toyOpen=null;B.hidden=true;return}
+ const r=relicById(toyOpen),i=S.relics.indexOf(toyOpen),n=S.relics.length,had=B.contains(document.activeElement)?document.activeElement.dataset.to:null,note=r.count?r.count()+' digging':S.help[r.id]||factOf(r)||r.id==='copycat'?helped(r.id).pill:'';
+ B.innerHTML=`<b>${r.name}</b><p>${r.desc}</p>${note?`<em>${note}</em>`:''}${canMove()?`<div><button class="btn" data-to="-1" ${i?'':'disabled'} aria-label="Move left">◀\uFE0E</button><span>Move</span><button class="btn" data-to="1" ${i<n-1?'':'disabled'} aria-label="Move right">▶\uFE0E</button></div>`:''}`;B.hidden=false;
+ e.scrollIntoView({block:'nearest',inline:'nearest'});$('relics').querySelectorAll('.held').forEach(x=>x.classList.remove('held'));e.classList.add('held');
+ const a=e.getBoundingClientRect(),w=B.offsetWidth,h=B.offsetHeight;B.style.left=Math.max(8,Math.min(innerWidth-w-8,a.left+a.width/2-w/2))+'px';B.style.top=(a.top-h-12>4?a.top-h-12:Math.min(innerHeight-h-4,a.bottom+12))+'px';
+ if(had!=null)(B.querySelector(`[data-to="${had}"]:not(:disabled)`)||B.querySelector('.btn:not(:disabled)'))?.focus({preventScroll:true})}
+$('toybar').onclick=e=>{const b=e.target.closest('[data-to]');if(b&&!b.disabled)moveToy(toyOpen,S.relics.indexOf(toyOpen)+ +b.dataset.to)};
+document.addEventListener('pointerdown',e=>{if(toyOpen&&!e.target.closest('#toybar,#relics [data-r]')){openToy(null);$('relics').querySelectorAll('.held').forEach(x=>x.classList.remove('held'))}},true);
+addEventListener('keydown',e=>{if(toyOpen&&e.key==='Escape'){e.stopImmediatePropagation();openToy(null);render()}},true);
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b||b.disabled)return;const id=b.dataset.mv,v=+b.dataset.to>S.relics.indexOf(id)?1:0;moveToy(id,+b.dataset.to);const q=[...$('shopin').querySelectorAll(`[data-mv="${id}"]`)];(q[v]?.disabled?q[1-v]:q[v])?.focus({preventScroll:true})});
+$('relics').addEventListener('pointerdown',e=>{toyDrag.done=false;const b=e.target.closest('[data-r]');if(!b||e.pointerType==='touch'||e.button||!canMove())return;toyDrag.el=b;toyDrag.x=e.clientX;toyDrag.on=false});
+addEventListener('pointermove',e=>{const b=toyDrag.el;if(!b)return;const dx=e.clientX-toyDrag.x;if(!toyDrag.on&&Math.abs(dx)>7){toyDrag.on=true;openToy(null);b.classList.add('dragging')}if(toyDrag.on)b.style.transform=`translateX(${dx}px) scale(1.15) rotate(4deg)`});
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{const b=toyDrag.el;toyDrag.el=null;if(!b||!toyDrag.on)return;toyDrag.on=false;toyDrag.done=true;const id=b.dataset.r,to=[...$('relics').querySelectorAll('[data-r]')].filter(o=>{const q=o.getBoundingClientRect();return o!==b&&q.left+q.width/2<e.clientX}).length;if(ev==='pointerup'&&b.isConnected&&to!==S.relics.indexOf(id))moveToy(id,to);else render()});
+$('relics').onclick=e=>{const b=e.target.closest('[data-r]');const t=e.target.closest('[data-t]');if(t){const k=trickById(t.dataset.t);tip(k.name+' level '+S.tricks[k.id]+': '+k.desc)}if(b&&!toyDrag.done)openToy(toyOpen===b.dataset.r?null:b.dataset.r);if(e.target.closest('[data-bone]'))tip(`Every ${BONES_PER_TRICK} bones Pocky digs up teach a free trick.`,true)};
 $('shop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.a==='reroll')reroll();else if(d.learn)learn(d.learn,b.closest('.offer'));else if(d.paint)buyPaint(+d.paint);else if(d.out)buy(S.swap,b.closest('.toy'),d.out);else if(d.a==='keep'){S.swap=null;sfx.tick();render()}else if(d.buy)buy(d.buy,b.closest('.offer'));else if(d.sellr)sellRelic(d.sellr);else if(d.a)leaveShop(d.a==='descend')};
 $('over').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='new')iris(()=>{token++;newRun();showLayer()});if(a==='endless'&&!irisBusy){mark();S.endless=true;S.won=false;iris(()=>{S.stratum++;startStratum();showLayer()})}};
@@ -1785,14 +1818,14 @@ $('shop').addEventListener('pointerleave',()=>{if(offered)level(offered);offered
 /* What a column's sign does, and what this hand would gain there. Shown on hover, tap or keyboard focus. */
 const LIKES=['spades','hearts','diamonds','clubs','painted cards'];
 function signInfo(k){const b=cv.getBoundingClientRect(),z=Math.min(tw*.44,34),x=b.left+gx+(k+.5)*tw,y=b.top+gy+z*.12,s=S.badge[k],p=shown&&playAt(shown,k),up=p?.sign!=null&&shown.power?Math.round((p.power/shown.power-1)*100):0;
- return{r:{left:x-z/2,right:x+z/2,top:y-z/2,bottom:y+z/2,width:z},name:SIGN[s]+' sign',text:`Matched ${LIKES[s]} dig ${S.relics.includes('sign')?'triple':'double'} in this column.`,note:up?`+${up}% with this hand`:'',none:up?'':'No bonus with this hand yet'}}
+ return{r:{left:x-z/2,right:x+z/2,top:y-z/2,bottom:y+z/2,width:z},name:SIGN[s]+' sign',text:`Matched ${LIKES[s]} dig ${['','double','triple','four times as deep'][fire('onSign',{k:1}).k]||'double'} in this column.`,note:up?`+${up}% with this hand`:'',none:up?'':'No bonus with this hand yet'}}
 const canReadSigns=()=>S.state==='PLAYING'&&tut==null&&!scene&&!!S.badge;
 let peekT;function tapSign(k){const p=signInfo(k);sfx.tick();$('tip').hidden=true;showPeek(p);clearTimeout(peekT);peekT=setTimeout(()=>$('peek').hidden=true,5000)}
 /* Hover previews: point at a toy, trick, sign, trait or the pen to read about it. */
 function peekAt(e){
- if(tut!=null||scene||drag?.on)return null;const t=e.target.closest?.('[data-r],[data-t],[data-bone],#pen,#trait');
+ if(tut!=null||scene||drag?.on||toyDrag.on||toyOpen)return null;const t=e.target.closest?.('[data-r],[data-t],[data-bone],#pen,#trait');
  const box=(el,name,text,note='')=>({r:el.getBoundingClientRect(),name,text,note});
- if(t?.closest('#relics')){if(t.dataset.r){const r=relicById(t.dataset.r);return box(t,r.name,r.desc,r.count?r.count()+' digging':S.help[r.id]||factOf(r)?helped(r.id).pill:'')}
+ if(t?.closest('#relics')){if(t.dataset.r){const r=relicById(t.dataset.r);return box(t,r.name,r.desc,r.count?r.count()+' digging':S.help[r.id]||factOf(r)||r.id==='copycat'?helped(r.id).pill:'')}
   if(t.dataset.t){const k=trickById(t.dataset.t);return box(t,k.name,k.desc,'Level '+S.tricks[k.id])}
   return box(t,'Bones',`Every ${BONES_PER_TRICK} bones teach a free trick.`,S.bones+' of '+BONES_PER_TRICK)}
  if(t?.id==='trait'){const w=traits();return w.length?box(t,w.map(x=>x.name).join(' + '),w.map(x=>x.say).join(' ')):awake()?box(t,TWIST_NAME[twist()],bossOf(S.stratum).name+' '+TWISTS[twist()]):null}
