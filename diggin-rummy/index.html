@@ -154,6 +154,8 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 #scout{position:absolute;right:8px;top:4px;z-index:3;display:flex;align-items:center;gap:5px;background:#2a120cd9;color:#ffb3a6;border-radius:17px;padding:2px 11px 2px 4px;font:14px/1 var(--disp);box-shadow:0 0 0 2px #ff8f7a80}#scout::after{content:"";position:absolute;inset:-6px -8px -8px}#scout svg{width:30px;height:31px}#scout[hidden]{display:none}.scouting #trait{max-width:calc(100% - 110px)}
 .scoutrow{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:8px 12px 8px 8px;margin-bottom:10px;font-size:15px;line-height:1.25}.scoutrow svg{width:62px;flex:none}.scoutrow b{display:block;font-size:19px;color:#ffb3a6}.scoutrow small{display:block;font-size:14.5px;color:#ffe27a;margin-top:3px}
 @media(min-width:820px) and (min-height:521px) and (min-aspect-ratio:1/1){#scout{right:24px;top:20px;font-size:16px}#scout svg{width:36px;height:37px}.scouting #trait{max-width:calc(100% - 150px)}}
+.total b{text-align:center}.total small{display:block;font:13px/1 "Trebuchet MS",system-ui,sans-serif;margin-top:4px;color:#6b4a2a}.sm>span{text-align:center}.sm small,.sl span small{display:block;font:13px/1.1 "Trebuchet MS",system-ui,sans-serif;color:#a85400;margin-top:3px}
+.rules{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:15px;line-height:1.3}.rules li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:9px;align-items:center}.rules b{background:var(--cream);color:#3b1c0e;border-radius:9px;text-align:center;padding:4px 3px;font-size:15px;line-height:1.1}.rules .c{color:#a85400}.rules .m{color:#c3202b}
 /* moving toys */
 #toybar{position:fixed;z-index:95;width:max-content;max-width:min(290px,calc(100vw - 16px));background:var(--grain),#fff7e4;color:#3b1c0e;border-radius:16px;padding:11px 14px 12px;font-size:15.5px;line-height:1.3;box-shadow:0 0 0 3px #5c2814,0 10px 22px #000a;text-align:center}#toybar[hidden]{display:none}#toybar>b{display:block;font-size:20px;color:#b8322a}#toybar p{margin:3px 0 0}#toybar em{display:inline-block;margin-top:7px;font:15px/1 var(--disp);color:#fff;background:#2f8f5b;border-radius:9px;padding:5px 9px}
 #toybar div{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:9px;font:17px/1 var(--disp)}#toybar .btn{min-width:62px;padding:8px}#toybar .btn:disabled{background:#d9c5a4;color:#a08868}
@@ -1696,19 +1698,22 @@ $('view').onclick=()=>toggleDeck(true);$('deckx').onclick=()=>toggleDeck(false);
 /* ============================== DIGGING POWER ==============================
    The line by the hand says how strong the dig is and what each dig needs. Tapping it shows the sum. */
 const verdict=(p,v)=>p.cave?['bad','Roof falls!']:!v?null:v.win?['good',S.boss?'Wins!':'Clears!']:v.late?null:v.ok?['good','On track']:['need','Need '+fmt(v.need)];
+/* The play in the column where it is strongest: the one the outlook chose, or the best sign once the level is won. */
+const topPlay=p=>view?view.P:tut!=null?p:[...Array(COLS).keys()].map(c=>playAt(p,c)).reduce((a,b)=>b.power>a.power?b:a);
 function renderScore(p){const e=$('score'),on=tut==null&&['PLAYING','TARGET_COLUMN'].includes(S.state);e.hidden=!on;if(!on){$('sumov').hidden=true;return}
- const w=verdict(p,view);e.innerHTML=`<b>${fmt(view?view.P.power:p.power)}</b><span>power</span>${w?`<em class="${w[0]}">${w[1]}</em>`:''}`;e.setAttribute('aria-label',`Digging power ${fmt(view?view.P.power:p.power)}. ${w?w[1]+'. ':''}See how it adds up`)}
-function paintSum(){const v=view,p=v?v.P:shown,hand=S.hand.filter(id=>id!==shown.drop),n=S.divesLeft,digs=n===1?'1 dig':n+' digs',who=S.boss&&bossOf(S.stratum).name,spot=v?` with the ${SIGN[S.badge[v.c]]} sign`:'';
+ const w=verdict(p,view);e.innerHTML=`<b>${fmt(topPlay(p).power)}</b><span>power</span>${w?`<em class="${w[0]}">${w[1]}</em>`:''}`;e.setAttribute('aria-label',`Digging power ${fmt(topPlay(p).power)}. ${w?w[1]+'. ':''}See how it adds up`)}
+const RULES=any=>`<ul class="rules"><li><b class="c">Card</b>its number + ${CARD_CHIPS}. A King is 13.</li><li><b class="c">Double</b>if golden, or if it fits the sign.</li><li><b class="m">Match</b>+${MATCH_MULT}, and +1 for each card past 3.</li>${any?'<li><b>Rainbow</b>takes the suit its Match needs.</li>':''}</ul>`;
+function paintSum(){const v=view,p=topPlay(shown),hand=S.hand.filter(id=>id!==shown.drop),n=S.divesLeft,digs=n===1?'1 dig':n+' digs',who=S.boss&&bossOf(S.stratum).name,spot=v?` with the ${SIGN[S.badge[v.c]]} sign`:'';
  const say=p.cave?`Too many leftovers, so the roof would fall. Get them down to ${p.max}.`:!v?'You already won this level. Dig for more gold!':v.win?(who?`This beats ${who}${spot}!`:`This clears the level${spot}!`)
   :who?`${who} has ${fmt(S.boss.hp)} health and you have ${digs}. ${v.late?'One dig breaks only one heart.':`You need about ${fmt(v.need)} power a dig.`}`
   :n===1?`Last dig! You need about ${fmt(v.need)} power to win.`:`The quickest win takes about ${fmt(v.total)} power. Holes stay open, so that is ${fmt(v.need)} for each of your ${digs}.`;
  const row=(what,c,m,x)=>`<div class="sl"><span>${what}</span>${c?`<b class="c">${c>0?'+':''}${fmt(c)}</b>`:''}${m?`<b class="m">+${m}</b>`:''}${x?`<b class="m">${times(x)}</b>`:''}</div>`;
- let sum=0,mult=BASE_MULT,pts=0,out='',any=false;
+ let sum=0,mult=BASE_MULT,pts=0,each=[],out='',any=false;
  if(p.power>0){for(const c of credits(hand,p)){sum+=c.chips||0;mult+=c.mult||0;if(c.times)mult*=c.times;
-   if(c.card!=null){pts+=c.chips;continue}
-   if(c.cards?.length){out+=row(`<i class="sm">${c.cards.map(id=>{const as=standIn(id,p.melds);any||=as!=null;return miniCard(id,'tabindex="-1"',as)}).join('')}</i>`,pts,c.mult);pts=0;continue}
-   const t=c.sel?.match(/data-([rt])="(.+)"/);if(c.bark)continue;out+=row((t?svg((t[1]==='r'?relicById:trickById)(t[2])):'')+c.name,c.chips,c.mult,c.times)}}
- $('sumin').innerHTML=`<p class="say ${p.cave?'bad':v?.ok?'good':''}">${say}</p>`+(p.power>0?`<div class="total"><b class="c">${fmt(sum)}</b><u>×</u><b class="m">${times(mult).slice(1)}</b><u>=</u><b>${fmt(p.power)}</b></div><div class="sums">${row('Every dig starts with',0,BASE_MULT)}${out}</div><p>More and longer Matches raise the red number.${any?' A rainbow card takes the suit its Match needs.':''}</p>`:'<p>Make a Match to start digging.</p>')}
+   if(c.card!=null){pts+=c.chips;each.push(c.chips);continue}
+   if(c.cards?.length){out+=row(`<i class="sm">${c.cards.map((id,i)=>{const as=standIn(id,p.melds);any||=as!=null;return`<span>${miniCard(id,'tabindex="-1"',as)}<small>${each[i]}</small></span>`}).join('')}</i>`,pts,c.mult);pts=0;each=[];continue}
+   const t=c.sel?.match(/data-([rt])="(.+)"/);if(c.bark)continue;out+=row((t?svg((t[1]==='r'?relicById:trickById)(t[2])):'')+(c.name.endsWith(' sign')?`<span>${c.name}<small>if you dig there</small></span>`:c.name),c.chips,c.mult,c.times)}}
+ $('sumin').innerHTML=`<p class="say ${p.cave?'bad':v?.ok?'good':''}">${say}</p>`+(p.power>0?`<div class="total"><b class="c">${fmt(sum)}<small>cards</small></b><u>×</u><b class="m">${times(mult).slice(1)}<small>Matches</small></b><u>=</u><b>${fmt(p.power)}<small>power</small></b></div><div class="sums">${row('Every dig starts with',0,BASE_MULT)}${out}</div>${RULES(any)}`:'<p>Make a Match to start digging.</p>'+RULES())}
 const sumOpen=()=>!$('sumov').hidden;
 function toggleSum(on){if(on===sumOpen()||on&&(tut!=null||scene||!['PLAYING','TARGET_COLUMN'].includes(S.state)))return;if(on)paintSum();$('sumov').hidden=!on;$('tip').hidden=true;sfx.tick();$(on?'sumx':'score').focus({preventScroll:true})}
 $('score').onclick=()=>toggleSum(true);$('sumx').onclick=()=>toggleSum(false);$('sumov').onclick=e=>{if(e.target===$('sumov'))toggleSum(false)};
