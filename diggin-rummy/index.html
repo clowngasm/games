@@ -1878,7 +1878,7 @@ $('school').onclick=()=>{toggleHelp(false);startSchool()};
 /* ============================== SCORES ==============================
    My runs live on this device. The shared board is a Firebase project that belongs to the game's owner.
    BOARD is its project id; while it is empty the game only keeps and shares scores. The rules that guard it are in firestore.rules. */
-const BOARD='';
+const BOARD='diggin--rummy';
 const BOARD_API='https://firestore.googleapis.com/v1/projects/'+BOARD+'/databases/(default)/documents',GAME_URL='https://clowngasm.github.io/games/diggin-rummy/';
 function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
