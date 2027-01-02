@@ -38,7 +38,11 @@ You and your opponent take turns on the same 8 by 8 board. First one out of HP l
 
 ## Saves
 
-Progress saves automatically in your browser, on that device only. Clearing your browser data erases it.
+Progress saves automatically in your browser, on that device only. Clearing your browser data erases it, so keep a backup:
+
+- **Back up:** open the map's three-line menu and pick **Back up or move save**. Copy the code, or save it as a file.
+- **Move:** open the other copy of the game, go to the same screen (or tap **Already playing? Bring your save** on the first one), then paste the code or open the file. You see both saves side by side before anything is replaced.
+- **Changed your mind:** **Save I replaced** on that screen brings the previous one back.
 
 ## For developers
 
