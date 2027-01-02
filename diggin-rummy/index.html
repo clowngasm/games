@@ -129,12 +129,16 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 .dc small{position:absolute;left:0;right:0;bottom:0;font:11.5px/15px "Trebuchet MS",system-ui,sans-serif;font-weight:700;color:#fff;background:var(--w)}.dc.out::before{content:"";position:absolute;inset:0;background:#fff7e499}.dc.out b,.dc.out small{position:relative}.dc.out small{position:absolute}.dc u{position:absolute;right:3px;top:23px;font-size:11px;text-decoration:none;color:#a35a00}.dc:not(.out) u{top:29px}
 .dc:not(.out){font-size:20px;padding-top:12px}
 @media(min-width:640px){.dsuit{grid-template-columns:repeat(13,minmax(0,1fr))}}@media(max-height:640px) and (max-width:639px){.dc{height:40px}.dc:not(.out){padding-top:9px}.dsuit{gap:4px;padding:6px;margin-top:5px}}
-#collov{z-index:210}#collov .box{width:min(620px,100%)}.SCHOOL #coll{display:none}
+#scov{z-index:210}#scov .box{width:min(480px,100%)}#schead{background:var(--cream);color:#3b1c0e;border-radius:14px;padding:12px;margin-bottom:12px;display:grid;gap:9px;text-align:center}#schead[hidden],#sctabs[hidden]{display:none}#schead>b{font:25px/1.1 var(--disp)}#schead label{font-size:15px}
+#pname{display:block;width:100%;margin-top:4px;min-height:48px;border:3px solid #c9a878;border-radius:13px;background:#fff;color:#3b1c0e;font:22px/1 var(--disp);text-align:center;padding:6px 10px;user-select:text;-webkit-user-select:text}#pname:focus{outline:3px solid var(--amber);border-color:#a5620d}#scsay{margin:0;font-size:15px;line-height:1.3}#scsay:empty{display:none}#schead .row{flex-wrap:nowrap}#schead .btn{padding-inline:8px}
+#sctabs{display:flex;gap:7px;margin-bottom:9px}#sctabs button{flex:1;min-height:44px;border-radius:12px;background:var(--panel);color:var(--ink);font:16px/1 var(--disp);padding:6px}#sctabs [aria-pressed=true]{background:var(--cream);color:#3b1c0e}
+#scin{display:grid;gap:5px}#scin p{margin:0;text-align:center;font-size:16px;padding:14px 8px}.sr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--cream);color:#3b1c0e;border-radius:11px;padding:7px 11px;font:17px/1.15 var(--disp)}.sr.me{background:#ffe08a}.sr i{font-style:normal;color:#a35a00}.sr b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sr span{text-align:right}.sr small{display:block;font:13px/1.2 "Trebuchet MS",system-ui,sans-serif}
+#collov{z-index:210}#collov .box{width:min(620px,100%)}.SCHOOL #coll,.SCHOOL #scores{display:none}
 .cset{background:var(--cream);color:#3b1c0e;border-radius:14px;padding:9px 11px 11px;margin-top:8px}.cset h3{margin:0 0 7px;font:19px/1 var(--disp);display:flex;justify-content:space-between}
 .cset div{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}.cit{position:relative;height:48px;border-radius:12px;background:#e9d2a8;display:grid;place-items:center}.cit svg{width:36px;height:36px}.cit.got{background:var(--t);box-shadow:inset 0 -3px 0 #0002}.cit:not(.got) svg{filter:brightness(0);opacity:.2}.cit[aria-pressed=true]{outline:3px solid #b8322a}
 .cit.won::after{content:"★";position:absolute;right:-3px;top:-6px;font-size:19px;line-height:1;color:#ffc02e;-webkit-text-stroke:4px #5c2814;paint-order:stroke fill}
 #collsay{position:sticky;bottom:-2px;margin:9px 0 0;min-height:62px;background:var(--panel);border-radius:13px;padding:9px 13px;font-size:15px;line-height:1.3}#collsay b{display:block;font:19px/1.15 var(--disp);color:var(--amber)}
-#menu .two{display:grid;gap:inherit}
+#menu .two{display:grid;gap:inherit}#menu .pair{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}#menu .pair:empty{display:none}#menu .pair .btn{padding-inline:4px}@media(max-height:480px){#menu{width:min(400px,76vw)!important}}
 #trait{max-width:calc(100% - 16px);text-align:left;line-height:1.15}#lcard small{background:#1a0d08c4;border-radius:13px;padding:6px 14px 8px}#lcard.two small{margin-top:5px;font-size:14px;line-height:1.2;padding:4px 12px 6px}#lcard.two small b{font-size:16px}@media(max-width:819px),(max-height:520px){#lcard.two p{display:none}}#lcard.two{animation-duration:4.4s!important;top:3%!important}
 #lcard.two>b{font-size:clamp(24px,6vw,44px)}@media(max-height:640px) and (max-width:480px){#lcard.two>b,#lcard.two>span{display:none}#lcard.two{top:34px!important}#lcard.two small{font-size:13px;margin-top:4px;padding:3px 10px 5px}}
 @media(max-height:520px){#sort,#view{margin-block:-5px}}
@@ -352,7 +356,7 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
   <li><b>Holes stay open</b> for your next dig.</li>
   <li><b>Soil:</b> speckled soil is soft, striped clay is harder, and rock is hardest.</li>
  </ul></details>
- <div class="row"><button class="btn" id="helpok">Got it</button><button class="btn alt" id="coll">Collection</button><button class="btn alt" id="school">Puppy School</button><button class="btn alt" id="replay">Story</button><button class="btn alt" id="restart">Restart run</button></div>
+ <div class="row"><button class="btn" id="helpok">Got it</button><button class="btn alt" id="coll">Collection</button><button class="btn alt" id="scores">Scores</button><button class="btn alt" id="school">Puppy School</button><button class="btn alt" id="replay">Story</button><button class="btn alt" id="restart">Restart run</button></div>
 </aside>
 <div id="stage" hidden><canvas id="sc"></canvas><h1 id="logo" aria-label="Diggin' Rummy"></h1><div id="menu"></div><div id="jbadge" role="status" hidden></div><div id="cap" aria-live="polite"></div><button id="skipstory">Skip</button></div><div id="iris" hidden></div>
 <div id="ring" hidden></div><div id="teach" role="dialog" aria-label="Puppy School" aria-live="polite" hidden></div>
@@ -360,6 +364,9 @@ grid-template-areas:"pr pr" "me me" "ha ha" "pi di" "re re"}
 <div id="tip" hidden></div>
 <div id="ttring" hidden></div><div id="tt" role="status" hidden><span></span><p></p><div><button class="btn" id="ttok">OK</button><button id="ttoff">Turn off tips</button></div></div>
 <div class="ov" id="collov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="collh"><div class="row dhead"><h2 id="collh" class="grow">Collection</h2><button class="btn" id="collx">Close</button></div><div id="collin"></div><p id="collsay" aria-live="polite"></p></div></div>
+<div class="ov" id="scov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sch"><div class="row dhead"><h2 id="sch" class="grow">Top diggers</h2><button class="btn" id="scx">Close</button></div>
+ <div id="schead" hidden><b id="scmine"></b><label>Your digger name<input id="pname" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label><p id="scsay" role="status"></p><div class="row"><button class="btn grow" id="scpost">Post score</button><button class="btn grow" id="scshare">Share</button></div></div>
+ <div id="sctabs"></div><div id="scin"></div></div></div>
 <div class="ov" id="jov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="jh"><div class="row dhead"><h2 id="jh" class="grow">Retry a level</h2><button class="btn" data-j="close">Close</button></div><p>You get back what you had when it began, and a new shaft to dig.</p><button class="btn" style="width:100%" data-j="again" id="jagain"></button><div id="jin"></div></div></div>
 <div class="ov" id="sumov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sumh"><div class="row dhead"><h2 id="sumh" class="grow">Digging power</h2><button class="btn" id="sumx">Close</button></div><div id="sumin"></div></div></div>
 <div class="ov" id="deckov" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="deckh"><div class="row dhead"><h2 id="deckh" class="grow">Your 52 cards</h2><button class="btn" id="deckx">Close</button></div><div id="deckin"></div></div></div>
@@ -558,7 +565,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[
 
 function newRun(){
  undos=[];
- S={v:5,cap:RAIN_MAX,brushes:0,rolls:0,made:{},tricks:{},golden:[],rainbow:[],pen:[],grow:{},help:{},paid:{},swap:null,bones:1,pending:0,sort:S?.sort||'rank',state:'GAME_OVER',stratum:1,gold:0,relics:[],stats:{earned:0,best:0,gems:0,gins:0},endless:false};
+ S={v:5,run:newId(),cap:RAIN_MAX,brushes:0,rolls:0,made:{},tricks:{},golden:[],rainbow:[],pen:[],grow:{},help:{},paid:{},swap:null,bones:1,pending:0,sort:S?.sort||'rank',state:'GAME_OVER',stratum:1,gold:0,relics:[],stats:{earned:0,best:0,gems:0,gins:0},endless:false};
  startStratum();
 }
 function startStratum(){
@@ -961,6 +968,7 @@ let view=null;
 const hiRow=()=>Math.max(0,...proj.map(q=>q.row));
 function render(){
  document.body.className=S.state+(tut!=null?' SCHOOL':'')+(jeli?' JELI':'');
+ if(jeli&&tut==null&&!scene&&S.state!=='GAME_OVER')S.easy=true; // a run that ever used Jeli mode goes on its own board
  const st=S.state,playing=st==='PLAYING',p=shown=(st==='ANIMATING_DIG'&&S.play)||currentPlay();
  if(S.auto)S.hand=grouped(p);
  theme();
@@ -1089,7 +1097,8 @@ function renderOver(){
  <h2>${S.won?'The burrow glows again!':'Nap time!'}</h2>
  <p style="font-size:17px">${S.won?'What a good dog, Pocky.':`Pocky got to level ${S.stratum} of ${WIN_STRATUM}${S.boss?`. ${bossOf(S.stratum).name} was tough!`:'.'} Try a new mix of tricks?`}</p>
  <p style="line-height:1.8">Total earned <b>$${S.stats.earned}</b><br>${S.won?`Deepest dig <b>${S.stats.best} rows</b><br>`:''}Treasures found <b>${S.stats.gems}</b></p>
- <div class="row"><button class="btn grow" data-a="new">${S.won||jeli?'New run':'Try again'}</button>${S.won?'<button class="btn alt grow" data-a="endless">Keep digging</button>':''}</div>`;
+ <button class="btn" style="width:100%;margin-bottom:12px" data-a="score">${BOARD?'Post my score':'Share my score'}</button>
+ <div class="row"><button class="btn alt grow" data-a="new">${S.won||jeli?'New run':'Try again'}</button>${S.won?'<button class="btn alt grow" data-a="endless">Keep digging</button>':''}</div>`;
 }
 let banT,tipT;
 /* ============================== TOOLTIPS ==============================
@@ -1503,7 +1512,7 @@ const STORY={intro:[['home','Every night, the Golden Bone kept the burrow warm.'
  end:[['found','Gloom was not mean. Gloom was cold, and all alone.'],['scarf','So Pocky gave him the red scarf.'],['party','There was room in the burrow for everyone.'],['night','And it had never been so warm.','Good night, Pocky']]};
 let tale=null,taleI=0,taleT=0,taleDone=null,irisBusy=false,tw2={w:0,h:0},backs={};
 const flag=(k,v)=>{try{if(v!==undefined)localStorage.setItem(KEY+k,v);return localStorage.getItem(KEY+k)}catch(e){return null}};
-function keepBest(){if(S.won)flag('-won','1');if(S.stratum>+(flag('-best')||0))flag('-best',S.stratum)}
+function keepBest(){noteRun();if(S.won)flag('-won','1');if(S.stratum>+(flag('-best')||0))flag('-best',S.stratum)}
 function iris(cb){
  const e=$('iris');if(irisBusy)return;if(reduced||!e.animate)return cb();irisBusy=true;e.hidden=false;sfx.whoosh();
  const big={width:'230vmax',height:'230vmax'},nil={width:'0px',height:'0px'};
@@ -1515,9 +1524,9 @@ function closeStage(){scene=null;stage.hidden=true;last=0}
 function showTitle(){
  openStage('title');boneTaps=0;showBadge();let n=0;$('logo').innerHTML=["Diggin'",'Rummy'].map(w=>'<span>'+[...w].map(l=>`<i style="animation-delay:${n++*45}ms">${l}</i>`).join('')+'</span>').join('');
  const run=hasRun(),b=+(flag('-best')||0);
- $('menu').innerHTML=`<button class="btn" data-m="play">${run?'Continue':'Play'}</button><div class="two">${run?'<button class="btn alt" data-m="new">New adventure</button>':''}${Object.keys(found).length?'<button class="btn alt" data-m="coll">Collection</button>':''}</div>${b>1||flag('-won')?`<p>${flag('-won')?'★ Golden Bone found':'Best: level '+b}</p>`:''}`;
+ $('menu').innerHTML=`<button class="btn" data-m="play">${run?'Continue':'Play'}</button><div class="two">${run?'<button class="btn alt" data-m="new">New adventure</button>':''}<div class="pair">${Object.keys(found).length?'<button class="btn alt" data-m="coll">Collection</button>':''}${BOARD||myRuns().length?'<button class="btn alt" data-m="scores">Scores</button>':''}</div></div>${b>1||flag('-won')?`<p>${flag('-won')?'★ Golden Bone found':'Best: level '+b}</p>`:''}`;
 }
-$('menu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;if(m==='coll')return toggleColl(true);
+$('menu').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;if(m==='coll')return toggleColl(true);if(m==='scores')return toggleScores(true);
  if(m==='new'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Start over?';sfx.tick();return}
  sfx.yip();iris(()=>{const go=()=>begin(m==='new');flag('-story')?go():playStory('intro',()=>{flag('-story','1');go()})})};
 function begin(fresh){closeStage();if(!schooled)return startSchool();if(fresh||!hasRun()){token++;clearHand();newRun();showLayer()}else{render();bossTip()}}
@@ -1802,7 +1811,7 @@ for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{const b=toy
 $('relics').onclick=e=>{const b=e.target.closest('[data-r]');const t=e.target.closest('[data-t]');if(t){const k=trickById(t.dataset.t);tip(k.name+' level '+S.tricks[k.id]+': '+k.desc)}if(b&&!toyDrag.done)openToy(toyOpen===b.dataset.r?null:b.dataset.r);if(e.target.closest('[data-bone]'))tip(`Every ${BONES_PER_TRICK} bones Pocky digs up teach a free trick.`,true)};
 $('shop').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  if(d.a==='reroll')reroll();else if(d.learn)learn(d.learn,b.closest('.offer'));else if(d.paint)buyPaint(+d.paint);else if(d.out)buy(S.swap,b.closest('.toy'),d.out);else if(d.a==='keep'){S.swap=null;sfx.tick();render()}else if(d.buy)buy(d.buy,b.closest('.offer'));else if(d.sellr)sellRelic(d.sellr);else if(d.a)leaveShop(d.a==='descend')};
-$('over').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='new')iris(()=>{token++;newRun();showLayer()});if(a==='endless'&&!irisBusy){mark();S.endless=true;S.won=false;iris(()=>{S.stratum++;startStratum();showLayer()})}};
+$('over').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='score')toggleScores(true);if(a==='new')iris(()=>{token++;newRun();showLayer()});if(a==='endless'&&!irisBusy){mark();S.endless=true;S.won=false;iris(()=>{S.stratum++;startStratum();showLayer()})}};
 function toggleHelp(on=$('help').hidden){$('help').hidden=!on;$('howto').setAttribute('aria-expanded',on);$('restart').textContent='Restart run';$('restart').dataset.sure=''}
 $('howto').onclick=e=>{e.stopPropagation();toggleHelp()};$('helpok').onclick=()=>toggleHelp(false);
 $('restart').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to restart';return}toggleHelp(false);token++;recall=true;tut=null;HAND=10;newRun();dirty=true};
@@ -1855,7 +1864,7 @@ addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.pid)return;const d
  render()});
 addEventListener('pointercancel',()=>{if(drag){drag.el.classList.remove('drag');drag=null;render()}});
 $('hand').onclick=e=>{const el=e.target.closest('.card');if(el&&!noClick)tapCard(+el.dataset.id)};
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||tut!=null)return;if(!$('jov').hidden){if(e.key==='Escape')$('jov').hidden=true;return}if(collOpen()){if(e.key==='Escape')toggleColl(false);return}if(deckOpen()){if(e.key==='Escape')toggleDeck(false);if(e.key==='Tab')e.preventDefault();return}if(e.key==='Escape'){if(!$('help').hidden)toggleHelp(false);else if(S.state==='TARGET_COLUMN')pressDig()}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||tut!=null)return;if(!$('scov').hidden){if(e.key==='Escape')toggleScores(false);return}if(!$('jov').hidden){if(e.key==='Escape')$('jov').hidden=true;return}if(collOpen()){if(e.key==='Escape')toggleColl(false);return}if(deckOpen()){if(e.key==='Escape')toggleDeck(false);if(e.key==='Tab')e.preventDefault();return}if(e.key==='Escape'){if(!$('help').hidden)toggleHelp(false);else if(S.state==='TARGET_COLUMN')pressDig()}
  if(e.key==='u')undo();if(e.key==='d')draw('deck');if(e.key==='f')$('disc').click();if(e.key==='k')pressDig();if(e.key>='1'&&e.key<='5')pickColumn(+e.key-1)});
 
 // During Puppy School only the thing being taught can be tapped.
@@ -1865,6 +1874,72 @@ for(const ev of['pointerdown','click'])document.addEventListener(ev,e=>{
 $('teach').onclick=e=>{const a=e.target.closest('button')?.dataset.t;if(a==='skip')iris(()=>{endSchool();showLayer()});if(a==='next'){tut++;hearts(dog.col,-1,5);render()}};
 $('replay').onclick=()=>{toggleHelp(false);iris(()=>playStory('intro',()=>render()))};
 $('school').onclick=()=>{toggleHelp(false);startSchool()};
+
+/* ============================== SCORES ==============================
+   My runs live on this device. The shared board is a Firebase project that belongs to the game's owner.
+   BOARD is its project id; while it is empty the game only keeps and shares scores. The rules that guard it are in firestore.rules. */
+const BOARD='diggin--rummy';
+const BOARD_API='https://firestore.googleapis.com/v1/projects/'+BOARD+'/databases/(default)/documents',GAME_URL='https://clowngasm.github.io/games/diggin-rummy/';
+function newId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rankOf=r=>(r.level*2+(r.won?1:0))*1e7+Math.min(9999999,r.gold||0);
+const readRuns=()=>{try{const a=JSON.parse(flag('-runs'));return Array.isArray(a)?a:[]}catch(e){return[]}};
+// Scores from before this list existed only left a best level behind.
+function myRuns(){const a=readRuns(),b=+(flag('-best')||0);return a.length||b<2?a:[{id:'old',level:b,won:!!flag('-won'),gold:null}]}
+const thisRun=()=>({id:S.run,level:S.stratum,won:!!(S.won||S.endless),gold:Math.round(S.stats.earned),easy:!!S.easy});
+function noteRun(){if(tut!=null)return;S.run||=newId();const r=thisRun();if(r.level<2&&S.divesLeft>0)return;
+ const all=readRuns(),same=x=>x.id===r.id&&!!x.easy===r.easy,old=all.find(same);if(old&&rankOf(old)>=rankOf(r))return;
+ flag('-runs',JSON.stringify([...all.filter(x=>!same(x)),r].sort((a,b)=>rankOf(b)-rankOf(a)).slice(0,20)))}
+/* Names: short, plain characters, and no rude words. The word list is encoded to keep it out of sight. */
+const [RUDE,RUDE_WORDS]=atob('ZnVjayBzaGl0IGN1bnQgYml0Y2ggbmlnZyBmYWdnIHB1c3N5IHBlbmlzIHZhZ2luYSB3aG9yZSBzbHV0IHJhcGlzdCBwb3JuIG5hemkgaGl0bGVyIHJldGFyZCBiYXN0YXJkIHdhbmsgZGlsZG8gaml6eiBhc3Nob2xlIHRyYW5ueSBraWtlIGNoaW5rfGFzcyBhcnNlIGNvY2sgZGljayB0aXQgdGl0cyBjdW0gZmFnIHJhcGUgc3BpYyBhbmFsIGFudXMgc2V4IGtrayBjb29uIHR3YXQgcGlzcyBudWRl').split('|').map(t=>t.split(' '));
+const cleanName=t=>String(t).normalize('NFKC').replace(/[^\p{L}\p{N} _.!'-]/gu,'').replace(/\s+/g,' ').trim().slice(0,12).trim();
+function rude(t){const n=t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[013457!]/g,c=>({0:'o',1:'i',3:'e',4:'a',5:'s',7:'t','!':'i'}[c])),flat=n.replace(/[^a-z]/g,'');
+ return RUDE.some(w=>flat.includes(w))||RUDE_WORDS.some(w=>flat===w||n.split(/[^a-z]+/).includes(w))}
+const PUPS=['Biscuit','Waffles','Peanut','Noodle','Pickles','Sprout','Mochi','Pepper','Tater','Bean'];
+const levelText=r=>`Level ${r.level}${r.won?' ★':''}`,ended=()=>S.state==='GAME_OVER'&&tut==null;
+let tab='all',board={},scBusy=false;
+const paintSay=(t='')=>$('scsay').textContent=t;
+function takeName(){const n=cleanName($('pname').value);$('pname').value=n;if(!n){paintSay('Pick a name first.');$('pname').focus();return null}if(rude(n)){paintSay('Pocky is blushing! Try another name.');$('pname').focus();return null}flag('-name',n);return n}
+const posted=()=>flag('-posted')===S.run+':'+rankOf(thisRun());
+function paintScores(){
+ const mine=ended(),r=mine&&thisRun(),runs=myRuns(),easy=jeli||runs.some(x=>x.easy);
+ $('schead').hidden=!mine;if(mine){$('scmine').textContent=`${levelText(r)} · $${r.gold}`;const b=$('scpost');b.hidden=!BOARD;b.disabled=scBusy||posted();b.textContent=posted()?'Posted!':scBusy?'Posting...':'Post score'}
+ const tabs=BOARD?[['all','Everyone'],...(easy?[['jeli','Jeli mode']]:[]),['me','My runs']]:[['me','My runs']];if(!tabs.some(t=>t[0]===tab))tab=tabs[0][0];
+ $('sctabs').hidden=tabs.length<2;$('sctabs').innerHTML=tabs.map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k===tab}">${n}</button>`).join('');
+ const me=flag('-who'),list=tab==='me'?runs.slice(0,10).map(x=>({...x,name:x.easy?'Jeli mode':x.won?'Golden Bone found':'Pocky napped'})):board[tab]?.rows;
+ $('scin').innerHTML=list?list.length?list.map((x,i)=>`<div class="sr${(tab==='me'?mine&&x.id===S.run&&!!x.easy===r.easy:x.who===me)?' me':''}"><i>${i+1}</i><b>${esc(x.name)}</b><span>${levelText(x)}${x.gold==null?'':`<small>$${+x.gold}</small>`}</span></div>`).join(''):`<p>${tab==='me'?'Finish a run to see it here.':'No scores yet. Be the first!'}</p>`
+  :board[tab]?.bad?'<p>The board is out of reach right now.<br><button class="btn" data-tab="'+tab+'" style="margin-top:10px">Try again</button></p>':'<p>Digging up scores...</p>';
+}
+const boardName=k=>k==='jeli'?'jeli':'scores';
+const ask=(path,body)=>fetch(BOARD_API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(9000)}).then(r=>{if(!r.ok)throw Error('Board '+r.status);return r.json()});
+async function loadBoard(k,fresh){
+ if(!BOARD||k==='me'||!fresh&&board[k]?.rows&&Date.now()-board[k].at<60000)return;if(!board[k]?.rows)board[k]={};
+ try{const out=await ask(':runQuery',{structuredQuery:{from:[{collectionId:boardName(k)}],orderBy:[{field:{fieldPath:'rank'},direction:'DESCENDING'}],limit:100}}),had=new Set();
+  // one line per player: their best
+  board[k]={at:Date.now(),rows:out.filter(x=>x.document).map(x=>{const f=x.document.fields,name=cleanName(f.name.stringValue);return{who:f.who.stringValue,name:!name||rude(name)?'Mystery Pup':name,level:+f.level.integerValue,gold:+f.gold.integerValue,won:f.won.booleanValue}}).filter(x=>!had.has(x.who)&&had.add(x.who)).slice(0,50)}
+ }catch(e){if(!board[k]?.rows)board[k]={bad:true}}
+ if(!$('scov').hidden)paintScores();
+}
+async function postScore(){
+ if(scBusy||!BOARD||!ended()||posted())return;const name=takeName();if(!name)return;
+ const r=thisRun(),k=r.easy?'jeli':'all',who=flag('-who')||newId(),key=S.run+':'+rankOf(r);flag('-who',who);scBusy=true;paintSay();paintScores();
+ try{await ask('/'+boardName(k),{fields:{name:{stringValue:name},who:{stringValue:who},level:{integerValue:r.level},gold:{integerValue:Math.min(9999999,r.gold)},won:{booleanValue:r.won},rank:{integerValue:rankOf(r)}}});
+  flag('-posted',key);tab=k;await loadBoard(k,true);const at=board[k].rows?.findIndex(x=>x.who===who)??-1;paintSay(at<0?'Your score is in!':`You're number ${at+1}!`);sfx.gem(5)}
+ catch(e){paintSay('That did not go through. Try again in a bit.');sfx.whoosh()}
+ scBusy=false;paintScores();
+}
+async function shareScore(){
+ const name=takeName();if(!name)return;const r=thisRun();
+ const text=`${name} ${r.won?r.level>WIN_STRATUM?`found the Golden Bone and dug on to level ${r.level}`:'found the Golden Bone':`dug to level ${r.level}`} in Diggin' Rummy${r.easy?' (Jeli mode)':''} and earned $${r.gold}! Can you dig deeper?`;
+ paintSay();try{if(navigator.share){await navigator.share({title:"Diggin' Rummy",text,url:GAME_URL});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+GAME_URL);paintSay('Copied! Paste it to a friend.')}catch(e){paintSay(text+' '+GAME_URL)}
+}
+function toggleScores(on){if(on===!$('scov').hidden||on&&tut!=null)return;
+ if(on){toggleHelp(false);paintSay();$('pname').value=flag('-name')||PUPS[rnd(PUPS.length)]+(1+rnd(99));tab=ended()&&S.easy?'jeli':'all';paintScores();loadBoard(tab)}
+ $('scov').hidden=!on;sfx.tick();(on?$('scx'):scene==='title'?$('menu').querySelector('[data-m=scores]'):ended()?$('overin').querySelector('[data-a=score]'):$('howto'))?.focus({preventScroll:true})}
+$('scores').onclick=()=>toggleScores(true);$('scx').onclick=()=>toggleScores(false);$('scpost').onclick=postScore;$('scshare').onclick=shareScore;
+$('scov').onclick=e=>{const t=e.target.closest('[data-tab]')?.dataset.tab;if(e.target===$('scov'))toggleScores(false);if(t){tab=t;sfx.tick();if(board[t]?.bad)delete board[t];paintScores();loadBoard(t)}};
+$('pname').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 
 /* ============================== BOOT ============================== */
 paintMute();scene='title';

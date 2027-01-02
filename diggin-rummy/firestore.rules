@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{board}/{score} {
+      function known() { return board in ['scores', 'jeli']; }
+      function valid(d) {
+        return d.keys().hasOnly(['name', 'who', 'level', 'gold', 'won', 'rank'])
+          && d.keys().hasAll(['name', 'who', 'level', 'gold', 'won', 'rank'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+          && d.who is string && d.who.size() >= 6 && d.who.size() <= 24
+          && d.level is int && d.level >= 1 && d.level <= 300
+          && d.gold is int && d.gold >= 0 && d.gold <= 9999999
+          && d.won is bool && (d.level < 20 ? !d.won : true) && (d.level > 20 ? d.won : true)
+          && d.rank == (d.level * 2 + (d.won ? 1 : 0)) * 10000000 + d.gold;
+      }
+      allow list: if known() && request.query.limit <= 100;
+      allow create: if known() && valid(request.resource.data);
+      // No updates or deletes: only the owner can remove a score, from the Firebase console.
+    }
+  }
+}
