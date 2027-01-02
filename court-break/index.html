@@ -1784,7 +1784,7 @@ const FIELD = Object.fromEntries(
 /* ---------- Grandma's Tab ---------- */
 
 // Grandma takes this share of every prize until the Tab is paid. One fee at a time, in this order.
-// say: what she says when she takes it. early: the same, before the thing it is for has happened (after: the nest that has to be down first)
+// She only talks about it in the box on the Tour tab, so she stays out of sight until the manor. say: her reason for the fee. early: the same, before the thing it is for has happened (after: the nest that has to be down first)
 // gift: what turns up in her yard once a fee is paid off
 const TABCUT = 0.25;
 const TAB = [
@@ -1847,19 +1847,19 @@ const TOYS = {
   1: [
     {
       id: 'nest', n: 'Hornet’s nest', x: 0.16, up: 4, fx: 'buzz', nest: 1,
-      say: [['fuzzy', 'It’s asleep. Keep it that way.'], ['gran', 'Leave it be, dear. Rent’s due on the first.']]
+      say: [['fuzzy', 'It’s asleep. Keep it that way.'], ['coach', 'That’s a hornet’s nest. I teach tennis. Good talk.']]
     },
     {
       id: 'cart', n: 'Pretzel cart', x: 0.84, fx: 'hop',
-      say: [['fuzzy', '+$5? Nope, Ben ate the change.'], ['gran', 'Those pretzels are older than your racket, dear.']]
+      say: [['fuzzy', '+$5? Nope, Ben ate the change.'], ['ben', 'Not that one. That one’s load-bearing.']]
     }
   ],
   2: [
     { id: 'broom', n: 'Clay brush', x: 0.16, fx: 'dust', say: [['henri', 'Four hours. FOUR HOURS, and you touch the brush.'], ['fuzzy', 'Achoo. It’s in the strings now. It never comes out.']] },
-    { id: 'can', n: 'Watering can', x: 0.84, fx: 'drip', say: [['gran', 'You’re watering dirt, dear.'], ['fuzzy', 'It’s clay. It’s thirsty. Apparently.']] }
+    { id: 'can', n: 'Watering can', x: 0.84, fx: 'drip', say: [['henri', 'Two drops. Not three. I will know.'], ['fuzzy', 'It’s clay. It’s thirsty. Apparently.']] }
   ],
   3: [
-    { id: 'glass', n: 'Glass wall', x: 0.16, fx: 'ping', say: [['fuzzy', 'Ping! Forty-seven floors up. Do not drop this racket.'], ['gran', 'Fingerprints, dear.']] },
+    { id: 'glass', n: 'Glass wall', x: 0.16, fx: 'ping', say: [['fuzzy', 'Ping! Forty-seven floors up. Do not drop this racket.'], ['ballbot', 'FINGERPRINT DETECTED. IT IS A SEVEN OUT OF TEN.']] },
     {
       id: 'vend', n: 'Vending machine', x: 0.84, fx: 'vend', coin: 5,
       say: [['fuzzy', 'It gave you $5 change. You didn’t put anything in!'], ['fuzzy', 'Empty. It says it is sorry. It sounds sorry.']]
@@ -1867,19 +1867,19 @@ const TOYS = {
   ],
   4: [
     { id: 'chair', n: 'Umpire chair', x: 0.17, fx: 'squeak', say: [['marcus', 'WHO is making that noise? Oil it. Oil YOU.'], ['fuzzy', 'Again! Do it again! He’s twitching.']] },
-    { id: 'berry', n: 'Strawberry bowl', x: 0.84, fx: 'hop', say: [['gran', 'Nine dollars for six strawberries. In my day it was six for nine.'], ['fuzzy', 'One of those is a tennis ball. Painted. Don’t swing me at it.']] }
+    { id: 'berry', n: 'Strawberry bowl', x: 0.84, fx: 'hop', say: [['groundsman', 'Nine dollars for six strawberries. The bowl is not included.'], ['fuzzy', 'One of those is a tennis ball. Painted. Don’t swing me at it.']] }
   ],
   5: [
-    { id: 'funnel', n: 'Ship funnel', x: 0.16, fx: 'toot', say: [['fuzzy', 'TOOOOT. Somewhere, a lighthouse feels judged.'], ['gran', 'Was that the boat, dear, or the buffet?']] },
-    { id: 'buffet', n: 'Buffet table', x: 0.82, fx: 'shrimp', say: [['fuzzy', 'Shrimp overboard!'], ['gran', 'Don’t play with your food, dear. Wrap it in a napkin.']] }
+    { id: 'funnel', n: 'Ship funnel', x: 0.16, fx: 'toot', say: [['fuzzy', 'TOOOOT. Somewhere, a lighthouse feels judged.'], ['barnaby', 'Don’t mind the funnel! It only does that when we’re lost.']] },
+    { id: 'buffet', n: 'Buffet table', x: 0.82, fx: 'shrimp', say: [['fuzzy', 'Shrimp overboard!'], ['deckhand', 'That was table four’s shrimp. Table four saw.']] }
   ],
   6: [
-    { id: 'grate', n: 'Subway grate', x: 0.17, fx: 'rumble', say: [['fuzzy', 'That’s the Q train. Or lunch.'], ['gran', 'I lost a hat to one of those in 1961.']] },
-    { id: 'flash', n: 'Flashing camera', x: 0.84, up: 14, fx: 'flash', say: [['fuzzy', 'You blinked. I looked great. Nobody will ever know.'], ['gran', 'Stand up straight, dear.']] }
+    { id: 'grate', n: 'Subway grate', x: 0.17, fx: 'rumble', say: [['fuzzy', 'That’s the Q train. Or lunch.'], ['sal', 'That grate’s got three of my hats. It wears them better.']] },
+    { id: 'flash', n: 'Flashing camera', x: 0.84, up: 14, fx: 'flash', say: [['fuzzy', 'You blinked. I looked great. Nobody will ever know.'], ['heckler', 'Great picture! The racket blinked!']] }
   ],
   7: [
-    { id: 'cooler', n: 'Ice pop cooler', x: 0.17, fx: 'chill', say: [['fuzzy', 'Ahh. Nobody shut the lid. Ever.'], ['gran', 'Close it, dear. You’re cooling the whole country.']] },
-    { id: 'bleacher', n: 'Sun-bleached bleacher', x: 0.82, fx: 'creak', say: [['fuzzy', 'Hot! Hot! Keep the handle off it! Some of us live here!'], ['gran', 'It used to be green, dear. So did I.']] }
+    { id: 'cooler', n: 'Ice pop cooler', x: 0.17, fx: 'chill', say: [['fuzzy', 'Ahh. Nobody shut the lid. Ever.'], ['bruce', 'Lid, mate! You’re letting the summer in.']] },
+    { id: 'bleacher', n: 'Sun-bleached bleacher', x: 0.82, fx: 'creak', say: [['fuzzy', 'Hot! Hot! Keep the handle off it! Some of us live here!'], ['lifeguard', 'Nobody sits there till winter. We lost a towel that way.']] }
   ],
   9: [
     { id: 'gong', n: 'Belltower gong', x: 0.5, fx: 'gong', say: [['fuzzy', 'Did the lightning do that, or did you?'], ['fuzzy', 'Something upstairs just put down a teacup.']] }
@@ -1996,14 +1996,14 @@ const TALK = {
   }
 };
 
-// The nests. Optional, after Coach has explained the new rules, and from the World Tour screen later on. The talk before each one is in SCENES
+// The nests. Optional, after Coach has explained the new rules, and from the World Tour screen later on. news: how Fuzzy tells you about it. The talk before each one is in SCENES
 const NESTSAY = [
   null,
-  { t: 'It’s Back?!', win: 'And stay down! …Please?', lose: 'Nope. Nope. Walking away now.' },
-  { t: 'Why Are There More?!', win: 'Grandma, have you considered moving?', lose: 'You win, nests. Keep the house.' },
-  { t: 'Why Are They Red?!', win: 'Nobody touch the honey. Nobody.', lose: 'I got beaten by hornets that can’t fly straight.' },
-  { t: 'They Were Dead!', win: 'And this time, stay down. I mean it.', lose: 'The hydrangeas are on their own.' },
-  { t: 'It Has Landing Lights!', win: 'It’s down! Wait. One of them is still flying.', lose: 'I’m not explaining this one to Coach.' }
+  { t: 'It’s Back?!', news: 'Psst. It’s me, in the handle. The nest is back, and it brought a friend.', win: 'And stay down! …Please?', lose: 'Nope. Nope. Walking away now.' },
+  { t: 'Why Are There More?!', news: 'I hear buzzing. In stereo. No, wait. There’s a third one.', win: 'Grandma, have you considered moving?', lose: 'You win, nests. Keep the house.' },
+  { t: 'Why Are They Red?!', news: 'Hornets again! They sound different this time. Sort of… spicy?', win: 'Nobody touch the honey. Nobody.', lose: 'I got beaten by hornets that can’t fly straight.' },
+  { t: 'They Were Dead!', news: 'The hornets are back. I thought we’d finished them. I think they thought so too.', win: 'And this time, stay down. I mean it.', lose: 'The hydrangeas are on their own.' },
+  { t: 'It Has Landing Lights!', news: 'That humming is a nest. It’s in tune. I don’t like that it’s in tune.', win: 'It’s down! Wait. One of them is still flying.', lose: 'I’m not explaining this one to Coach.' }
 ];
 
 /* ---------- text: story ---------- */
@@ -14960,8 +14960,8 @@ const tabBox = () => {
   return fee
     ? `<div class="tab"><h3>Grandma’s Tab <span>$${TABSUM - game.tab} owed</span></h3>`
         + `<div class="bar" role="img" aria-label="$${paid} of $${fee.owed} paid"><i style="width:${(100 * paid) / fee.owed}%"></i></div>`
-        + `<p><b>Fee ${i + 1} of ${TAB.length}: ${fee.n}.</b> $${paid} of $${fee.owed} paid. She takes ${TABCUT * 100}% of every prize.</p><p class="q">“${excuse(i)}”</p></div>`
-    : '<div class="tab"><h3>Grandma’s Tab <span>Paid</span></h3><p>All four fees. She checked it twice, then called a man about a house.</p></div>';
+        + `<p><b>Fee ${i + 1} of ${TAB.length}: ${fee.n}.</b> $${paid} of $${fee.owed} paid. She takes ${TABCUT * 100}% of every prize.</p><p class="q">“${excuse(i)}”</p>${giftRow(i)}</div>`
+    : `<div class="tab"><h3>Grandma’s Tab <span>Paid</span></h3><p>All four fees. She checked it twice, then called a man about a house.</p>${giftRow(i)}</div>`;
 };
 
 // Her excuse for a cut. Some fees are charged before the thing they are for has happened
@@ -14971,18 +14971,18 @@ const excuse = i => {
   return l[game.st.mw % l.length];
 };
 
-// A fee paid off puts something new in her yard
-const giftRow = ([a, b]) =>
-  TAB.slice(a, b)
-    .map(f => `<div class="up1">Fee paid off!</div><p><b>${f.n} is settled. New in Grandma’s yard: ${f.gift[0].toLowerCase() + f.gift.slice(1)}.</b> ${f.txt}</p>`)
-    .join('');
+// The last fee you paid off put something new in her yard
+const giftRow = i => {
+  const f = TAB[i - 1];
+  return f ? `<p><b>New in her yard: ${f.gift[0].toLowerCase() + f.gift.slice(1)}.</b> ${f.txt}</p>` : '';
+};
 
-// What a title paid, what Grandma took, and why
+// What a title paid, and what went to the Tab
 const payBox = (p, what = 'Prize money') =>
   `<div class="bill fr"><p><span>${what}</span><span>$${p.won}</span></p>`
-  + `${p.cut ? `<p><span>Grandma’s cut, ${TAB[p.fees[0]].n}</span><span>-$${p.cut}</span></p>` : ''}${p.bonus ? `<p><span>Sponsor bonus</span><span>$${p.bonus}</span></p>` : ''}`
+  + `${p.cut ? `<p><span>Rent for your Tab</span><span>-$${p.cut}</span></p>` : ''}${p.bonus ? `<p><span>Sponsor bonus</span><span>$${p.bonus}</span></p>` : ''}`
   + `<p class="sum"><span>You have</span><span>$${game.cash}</span></p>`
-  + `${p.cut ? `<p class="q">Grandma: “${excuse(p.fees[0])}”</p>` : ''}</div>${giftRow(p.fees)}`;
+  + '</div>';
 
 let note = '';
 let beat = '';
@@ -15688,20 +15688,15 @@ const tabBar = tab => {
   ).join('')}</div>`;
 };
 
-const tabStrip = () =>
-  game.t === HIVE && game.stage !== 'tour' || !tabBox()
-    ? ''
-    : `<button class="tstrip" id="ts1">Grandma’s Tab <i>·</i> ${game.tab < TABSUM ? `$${TABSUM - game.tab} owed <i>·</i> ${TABCUT * 100}% cut` : 'Paid'}<u>▸</u></button>`;
-
 const playTab = () => {
   if (game.stage === 'tour') {
     const l = game.un >= MANOR ? [MANOR] : game.ahead;
     return (
       `${hiveCard()}<div class="next fr"><img src="${trophyArt(l[0] === MANOR ? 0 : l[0] || 0)}" class="px" style="--c:#8fd6f7" alt=""><div><b>${l.length ? 'Pick your next cup' : 'One trophy left'}</b>`
-      + `<p>${l.length ? `${l.length} venue${l.length > 1 ? 's' : ''} open.` : 'Nobody on tour will say where it is.'}</p><button class="btn" id="tomap">Open the Trophy Map</button></div></div>${wornRow()}${tabStrip()}`
+      + `<p>${l.length ? `${l.length} venue${l.length > 1 ? 's' : ''} open.` : 'Nobody on tour will say where it is.'}</p><button class="btn" id="tomap">Open the Trophy Map</button></div></div>${wornRow()}`
     );
   }
-  return `${banner()}${nextUp()}${lossBox()}${perks()}${wornRow()}${shopBox()}${extraBtn()}${tabStrip()}`;
+  return `${banner()}${nextUp()}${lossBox()}${perks()}${wornRow()}${shopBox()}${extraBtn()}`;
 };
 
 const pct = n => Math.round((n - 1) * 100) + '%';
@@ -15715,7 +15710,7 @@ const bagTab = () =>
   + `${bagBox()}<div class="acts"><button class="btn" id="dk">View Deck <small>${game.deck.length} cards</small></button></div>`;
 
 const tourTab = () =>
-  `${game.stage === 'tour' && game.nestUp ? '<button class="tstrip nst" id="hv">Grandma called: the hornets are back<u>▸</u></button>' : ''}`
+  `${game.stage === 'tour' && game.nestUp ? '<button class="tstrip nst" id="hv">Fuzzy hears buzzing: the hornets are back<u>▸</u></button>' : ''}`
   + `${game.t === HIVE && game.stage !== 'tour' ? '<p class="used">No signal under the leaf. The map comes back when you do.</p>' : worldMap() + tabBox()}`
   + `<div class="acts util"><button class="btn alt" id="dr">Dojo</button><button class="btn alt" id="tt">Title</button>`
   + `${game.canLeave ? '<button class="btn alt" id="ot">Leave this cup</button>' : ''}</div>`;
@@ -15753,10 +15748,6 @@ function showTab(tab) {
           beep(660, 0.05);
         })
     );
-  });
-  on('ts1', () => {
-    showTab('tour');
-    document.querySelector('.tab')?.scrollIntoView({ block: 'center' });
   });
   on('tomap', () => showTab('tour'));
   onw('hv', () => (game.nestUp ? sideQuest(calendar) : shrink()));
@@ -16163,7 +16154,7 @@ function sideQuest(next) {
   const k = early ? game.nest : game.nestUp;
   if (!k) return next();
   const n = NESTS[k];
-  const bonus = !early ? `$${NESTPAY} ${tabLv(game.tab) < TAB.length ? 'off Grandma’s Tab' : 'from Grandma'}` : '+1 Endurance for your next tournament';
+  const bonus = !early ? `$${NESTPAY} ${tabLv(game.tab) < TAB.length ? 'off your Tab' : 'in cash'}` : '+1 Endurance for your next tournament';
   // there is no way past a nest: it waits here until you fight it
   const show = () => {
     mode = 'reward';
@@ -16178,7 +16169,18 @@ function sideQuest(next) {
     );
     onw('go', swatNest);
   };
-  scene(n.id, show);
+  const go = () => scene(n.id, show);
+  // the first you hear of a nest is from Fuzzy. Tapping it at Sunnybrook already got you the news
+  if (game.seen.includes(n.id) || game.stage === 'hub') return go();
+  mode = 'reward';
+  ui.lock = true;
+  hand();
+  ov(
+    pan(
+      `<h2>Fuzzy heard something</h2>${talk('fuzzy', 'idle', '', NESTSAY[k].news, '#cdeed0')}<div class="acts"><button class="btn" id="go">Go and look</button></div>`
+    )
+  );
+  onw('go', go);
 }
 
 function swatNest() {
@@ -16206,7 +16208,7 @@ function sideEnd(w) {
   const got = {
     item: () => `<h3 style="margin-bottom:10px">New in your Sideline Bag</h3>${kitRow(p.id)}`,
     end: () => '<p><b>+1 Endurance</b> for your next tournament.</p>',
-    tab: () => `<p>Your bag is full, so Grandma ${p.cut ? `takes <b>$${p.cut}</b> off your Tab` : ''}${p.cut && p.cut < NESTPAY ? ' and ' : ''}${p.cut < NESTPAY ? `pays you <b>$${NESTPAY - p.cut}</b>` : ''}.</p>${giftRow(p.fees)}`
+    tab: () => `<p>Your bag is full, so you get ${p.cut ? `<b>$${p.cut}</b> off your Tab` : ''}${p.cut && p.cut < NESTPAY ? ' and ' : ''}${p.cut < NESTPAY ? `<b>$${NESTPAY - p.cut}</b> in cash` : ''}.</p>`
   };
   ov(
     pan(
@@ -16282,7 +16284,7 @@ const hiveCard = () => {
     `<div class="next fr"><img src="${img}" style="--c:#cdeed0" alt=""><div><b>${t}</b><p>${txt}</p><button class="btn" id="hv">${b}</button></div></div>`;
   if (k) {
     return card(
-      surl(NESTS[k].id), game.un === HIVE ? 'Something is buzzing at Grandma’s' : 'Grandma called', 'The hornets are back. No fee, and no Endurance to lose.', 'Go to Grandma’s'
+      surl(NESTS[k].id), 'Fuzzy hears buzzing', 'The hornets are back. No fee, and no Endurance to lose.', 'Go to the nest'
     );
   }
   if (game.hive < 5) return '';
@@ -16438,7 +16440,7 @@ const nodeCard = t => {
       ? t === HIVE
         ? '<button class="btn wide" id="sting">Get stung again</button>'
         : game.nestUp
-          ? '<button class="btn wide" id="ent">Hornets first: go to Grandma’s</button>'
+          ? '<button class="btn wide" id="ent">Hornets first: go to the nest</button>'
         : `<button class="btn wide" id="ent" ${game.cash < fee ? 'disabled' : ''}>${game.cash < fee ? `You need $${fee}` : `${game.trophy(t) ? 'Defend this trophy' : 'Go there'}${fee ? ` for $${fee}` : ''}`}</button>`
           + (game.cash < fee ? '<p class="sx">Short on cash? Defend a trophy with free entry to earn the fee.</p>' : '')
       : '')
@@ -16551,7 +16553,7 @@ function payday() {
     game.onTour();
     note = '';
     store();
-    // a nest you haven't heard about yet: Grandma calls right away
+    // a nest you haven't heard about yet: Fuzzy tells you right away
     news(() => (game.nestUp ? sideQuest(calendar) : calendar()));
   };
   onw('go', () => (game.clinic ? servePick(out) : out()));
