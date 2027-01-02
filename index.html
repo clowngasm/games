@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arcade Hub</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root {
+    --bg: #22120c;
+    --panel: #4b2313;
+    --clay: #8a4026;
+    --edge: #5c2814;
+    --amber: #ffb833;
+    --amber-dark: #a5620d;
+    --ink: #fff2d8;
+    --dim: #e9c9a6;
+    --cream: #fff7e4;
+    --disp: "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #3d2116, var(--bg) 70%);
+    color: var(--ink);
+    font-family: "Trebuchet MS", system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .hub {
+    width: min(760px, 100%);
+    background: linear-gradient(180deg, #6e331e, var(--panel));
+    border: 5px solid var(--edge);
+    border-radius: 24px;
+    padding: 32px 24px 28px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.12);
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--disp);
+    font-size: clamp(36px, 7vw, 56px);
+    margin: 0 0 6px;
+    color: var(--amber);
+    text-shadow: 0 3px 0 #3b170a, 0 8px 18px rgba(0,0,0,0.5);
+    letter-spacing: 0.5px;
+  }
+  .sub {
+    color: var(--dim);
+    margin: 0 0 28px;
+    font-size: 16px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: linear-gradient(170deg, #fffaf0, #ffeccb);
+    color: #3b1c0e;
+    border-radius: 18px;
+    padding: 22px 20px 20px;
+    box-shadow: 0 6px 0 #c9a878, 0 12px 24px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #c9a878, 0 18px 28px rgba(0,0,0,0.45);
+  }
+  .card:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #c9a878;
+  }
+  .badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    box-shadow: inset 0 -5px 0 rgba(0,0,0,0.15);
+  }
+  .dig { background: #ffb648; }
+  .court { background: #6fd39b; }
+  .pump { background: #2ec4d6; }
+  .sweet { background: #f58fa8; }
+  .card h2 {
+    font-family: var(--disp);
+    font-size: 24px;
+    margin: 2px 0 0;
+    color: #3b1c0e;
+  }
+  .card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: #5c3420;
+    flex: 1;
+  }
+  .play {
+    margin-top: 8px;
+    width: 100%;
+    background: linear-gradient(#ffd766, #ffb02b 60%, #f79f20);
+    color: #2b1408;
+    font-family: var(--disp);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--amber-dark);
+  }
+</style>
+</head>
+<body>
+  <main class="hub">
+    <h1>Mini Arcade</h1>
+    <p class="sub">Pick a game to play right in your browser.</p>
+    <div class="grid">
+      <a class="card" href="./diggin-rummy/">
+        <div class="badge dig" aria-hidden="true">🐶</div>
+        <h2>Diggin' Rummy</h2>
+        <p>Match cards to help Pocky the dachshund dig through 20 levels, dodge cave-ins, and chase the Golden Bone.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="card" href="./court-break/">
+        <div class="badge court" aria-hidden="true">🎾</div>
+        <h2>Court Break</h2>
+        <p>A three-lane tennis roguelike card game. Manage racket durability, outplay rivals, and climb the tournament bracket.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="card" href="./mr-pump-it/">
+        <div class="badge pump" aria-hidden="true">💪</div>
+        <h2>Mr. Pump It</h2>
+        <p>A cartoon rhythm game about Phil, a skinny inflatable. Tap, swipe, and pose on the beat to pump him up for the big competition.</p>
+        <span class="play">Play</span>
+      </a>
+      <a class="card" href="./Sweet%20Spot/">
+        <div class="badge sweet" aria-hidden="true">💎</div>
+        <h2>Sweet Spot</h2>
+        <p>A match-3 tennis RPG. Swap gems, time your hits, and outlast your rivals to win back Pocky from the Kim Chees.</p>
+        <span class="play">Play</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
